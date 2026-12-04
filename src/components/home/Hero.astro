@@ -2,79 +2,71 @@
 /**
  * Homepage hero: a full-width slideshow that scrolls to the right, showing that Codea is more than Codea FR8.
  *
- * Each photo slide can play a short silent video (it plays once; the slide moves on when it ends). To add one, drop the files into public/videos/hero/
- * named after the slide id (e.g. f1.mp4 and, optionally, f1.webm). They are picked up at build time; until then
- * the still photo shows. How the videos are made: docs/hero-videos.md.
- * Videos only play on the visible slide, never with reduced motion, and never without JavaScript.
+ * Each photo slide is a "scene": the photo plus cut-out layers animated with CSS while the slide is visible
+ * (styles and timings in src/styles/home-hero.css; the slideshow itself is carousels() in src/scripts/site.ts).
+ * Layers are positioned in percent of the 1920 × 950 photo, so they stay locked to it at any screen size.
+ * - port: the container ship (cut out) sails toward the viewer; light shimmers on the water; the sun glows
+ * - cybersecurity: a penetration-test panel scans, then its findings flip from Open to Fixed
+ * - F1 car: the car (cut out) races toward the viewer, with speed lines and flickering floodlights
+ * - retail: the kiosk screen shows a real interaction: tap, selection, then an "added to your order" bar
+ * - autonomous car: a scan sweeps the windscreen and detection boxes lock onto the vehicles ahead
+ * - footballer: the player (cut out, pivoting on his hand) swings into the kick and strikes the ball, which
+ *   shoots off; turf sprays and the floodlights flicker
+ * Cut-outs were made from the photos with OpenCV (GrabCut from a traced outline); the football background has
+ * the player and ball painted out underneath them. Nothing animates with reduced motion or without JavaScript.
  * Photos come from the old site's homepage banners (Codea holds the licence). Copy from their captions.
  */
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { getImage } from 'astro:assets';
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { FOUNDED_YEAR, img } from '../../data/site';
 
 type Link = { label: string; href: string };
-type Slide = { id: string; photo?: string; fx?: string; eyebrow: string; title: string; lead: string; primary: Link; secondary: Link };
-
+type Slide = { id: string; eyebrow: string; title: string; lead: string; primary: Link; secondary: Link };
 const slides: Slide[] = [
-  { id: 'port', photo: 'hero/port.jpg', fx: '62%', eyebrow: 'Codea Technologies', title: 'Software that keeps freight and business moving, securely',
+  { id: 'port', eyebrow: 'Codea Technologies', title: 'Software that keeps freight and business moving, securely',
     lead: 'We build Codea FR8, the logistics ERP for forwarders, warehouses and container freight stations. Our engineering and cybersecurity teams build, modernize and protect software for businesses in every industry.',
     primary: { label: 'Book a consultation', href: '/contact/' }, secondary: { label: 'Explore Codea FR8', href: '/solutions/logistics-erp/' } },
   { id: 'cyber', eyebrow: 'Cybersecurity', title: 'Find and fix your security risks before attackers do',
     lead: 'Penetration testing, security assessments, managed SOC, SIEM and compliance. Every engagement ends with a retest of your fixes.',
     primary: { label: 'See penetration testing', href: '/services/cybersecurity/vapt/' }, secondary: { label: 'All security services', href: '/services/cybersecurity/' } },
-  { id: 'f1', photo: 'hero/f1-track.jpg', fx: '55%', eyebrow: 'Engineering teams', title: "Let's build smarter, together",
+  { id: 'f1', eyebrow: 'Engineering teams', title: "Let's build smarter, together",
     lead: 'Skilled engineers who join your team and work your way, from a single project to a long-term partnership. Start with a one-month trial.',
     primary: { label: 'Build your team', href: '/services/staff-augmentation/' }, secondary: { label: 'All services', href: '/services/' } },
-  { id: 'retail', photo: 'hero/retail.jpg', fx: '72%', eyebrow: 'Retail software', title: 'One retail suite for every store and channel',
+  { id: 'retail', eyebrow: 'Retail software', title: 'One retail suite for every store and channel',
     lead: 'Point of sale, loyalty, payments and stocktake with Quiq Retail, ready for e-commerce and m-commerce.',
     primary: { label: 'Explore retail software', href: '/industries/retail/' }, secondary: { label: 'All industries', href: '/industries/' } },
-  { id: 'ai', photo: 'hero/autonomous.jpg', fx: '58%', eyebrow: 'AI & data', title: 'Market-shaping AI, self-optimizing systems',
+  { id: 'ai', eyebrow: 'AI & data', title: 'Market-shaping AI, self-optimizing systems',
     lead: 'Machine learning, computer vision and generative AI, built into the software you already run.',
     primary: { label: 'Explore AI development', href: '/services/ai-development/' }, secondary: { label: 'All services', href: '/services/' } },
-  { id: 'football', photo: 'hero/football.jpg', fx: '62%', eyebrow: 'Computer vision', title: 'AI support for a popular football agency',
+  { id: 'football', eyebrow: 'Computer vision', title: 'AI support for a popular football agency',
     lead: "A personalized computer vision solution, built by Codea's AI team.",
     primary: { label: 'See AI & data services', href: '/services/ai-development/' }, secondary: { label: 'Case studies', href: '/case-studies/' } },
 ];
-
-// Find any video files for each slide, and a poster image the video shows before it starts.
-const videoDir = join(process.cwd(), 'public', 'videos', 'hero');
-const media = await Promise.all(slides.map(async (s) => {
-  if (!s.photo) return null;
-  const sources = (['webm', 'mp4'] as const)
-    .filter((ext) => existsSync(join(videoDir, `${s.id}.${ext}`)))
-    .map((ext) => ({ src: `/videos/hero/${s.id}.${ext}`, type: `video/${ext}` }));
-  const poster = sources.length ? (await getImage({ src: img(s.photo), width: 1920, format: 'webp' })).src : undefined;
-  return { sources, poster };
-}));
-
 const findings = [
   { name: 'SQL injection in search', sev: 'Critical' },
   { name: 'Broken access control (API)', sev: 'High' },
   { name: 'Weak TLS configuration', sev: 'Medium' },
   { name: 'Verbose error messages', sev: 'Low' },
 ];
+const bg = (path: string, first = false) => ({ src: img(path), alt: '', widths: [960, 1440, 1920], sizes: '100vw', loading: first ? 'eager' as const : 'lazy' as const, fetchpriority: first ? 'high' as const : 'auto' as const });
 ---
 <section class="hs" data-carousel data-interval="7000" data-hover-pause=".hs-content .btn-row, .hs-dots" aria-roledescription="carousel" aria-label="What Codea does">
   <ul class="hs-track" data-carousel-track>
     {slides.map((s, i) => {
-      const m = media[i];
       const Heading = i === 0 ? 'h1' : 'h2';
       return (
         <li class:list={['hs-slide', `hs-${s.id}`, { 'is-active': i === 0 }]} data-slide data-title={s.title} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
-          {s.photo ? (
-            <div class="hs-scene" style={`--fx: ${s.fx ?? '50%'}`} aria-hidden="true">
-              {m && m.sources.length > 0 ? (
-                <video class="hs-bg" muted playsinline preload={i === 0 ? 'auto' : 'none'} poster={m.poster} data-slide-video>
-                  {m.sources.map((v) => <source src={v.src} type={v.type} />)}
-                </video>
-              ) : (
-                <Image class="hs-bg" src={img(s.photo)} alt="" widths={[960, 1440, 1920]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
-              )}
+
+          {s.id === 'port' && (
+            <div class="hs-scene" style="--fx: 62%" aria-hidden="true">
+              <Image class="hs-bg" {...bg('hero/port.jpg', true)} />
+              <span class="hs-sun"></span>
+              <span class="hs-shimmer"></span>
+              <Image class="hs-ship" src={img('hero/port-ship.png')} alt="" widths={[400, 660]} sizes="25vw" />
             </div>
-          ) : (
+          )}
+
+          {s.id === 'cyber' && (
             <div class="hs-scene hs-scene-plain" aria-hidden="true">
               <div class="hs-scan">
                 <div class="hs-scan-head"><b>Penetration test · customer portal</b><span class="hs-scan-pill">Retesting</span></div>
@@ -88,9 +80,63 @@ const findings = [
                   ))}
                 </ul>
                 <div class="hs-scan-foot"><span>Findings fixed</span><span class="hs-bar"><i></i></span></div>
+                <span class="hs-beam"></span>
               </div>
             </div>
           )}
+
+          {s.id === 'f1' && (
+            <div class="hs-scene" style="--fx: 55%" aria-hidden="true">
+              <Image class="hs-bg" {...bg('hero/f1-track.jpg')} />
+              <span class="hs-lamp" style="--x: 4%; --y: 8%"></span>
+              <span class="hs-lamp" style="--x: 43.5%; --y: 11%; --d: .4s"></span>
+              <span class="hs-lamp" style="--x: 52%; --y: 1%; --d: .9s"></span>
+              <span class="hs-lamp" style="--x: 72.6%; --y: 33.7%; --d: .2s"></span>
+              <span class="hs-speed"></span>
+              <Image class="hs-car" src={img('hero/f1-car.png')} alt="" widths={[760, 1200]} sizes="60vw" />
+            </div>
+          )}
+
+          {s.id === 'retail' && (
+            <div class="hs-scene" style="--fx: 72%" aria-hidden="true">
+              <Image class="hs-bg" {...bg('hero/retail.jpg')} />
+              <!-- everything inside .hs-kiosk is drawn on the kiosk's screen -->
+              <div class="hs-kiosk">
+                <span class="hs-glare"></span>
+                <span class="hs-select"></span>
+                <span class="hs-touch"></span>
+                <div class="hs-orderbar">
+                  <span class="hs-ob-check"><Icon name="check" /></span>
+                  <span class="hs-ob-text"><b>Salad added</b><small>Your order · 1 item</small></span>
+                  <span class="hs-ob-btn">Pay now</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {s.id === 'ai' && (
+            <div class="hs-scene" style="--fx: 58%" aria-hidden="true">
+              <Image class="hs-bg" {...bg('hero/autonomous.jpg')} />
+              <span class="hs-sweep"></span>
+              <span class="hs-box" style="--x: 62%; --y: 25.7%; --w: 9.9%; --h: 15.4%"></span>
+              <span class="hs-box" style="--x: 46.4%; --y: 29%; --w: 7.6%; --h: 11%; --d: .6s"></span>
+            </div>
+          )}
+
+          {s.id === 'football' && (
+            <div class="hs-scene" style="--fx: 62%" aria-hidden="true">
+              <Image class="hs-bg" {...bg('hero/football-bg.jpg')} />
+              <span class="hs-lamp" style="--x: 12%; --y: 42%"></span>
+              <span class="hs-lamp" style="--x: 22.4%; --y: 42%; --d: .5s"></span>
+              <span class="hs-lamp" style="--x: 85.6%; --y: 41.7%; --d: .3s"></span>
+              <span class="hs-lamp" style="--x: 92%; --y: 35.8%; --d: .8s"></span>
+              <Image class="hs-player" src={img('hero/football-player.png')} alt="" widths={[480, 760]} sizes="30vw" />
+              <span class="hs-flash"></span>
+              <span class="hs-spray"></span>
+              <Image class="hs-ball" src={img('hero/football-ball.png')} alt="" width={146} />
+            </div>
+          )}
+
           <div class="container hs-content">
             <span class="hs-eyebrow">{s.eyebrow}</span>
             <Heading class="hs-title" id={i === 0 ? 'hero-title' : undefined}>{s.title}</Heading>

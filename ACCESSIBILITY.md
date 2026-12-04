@@ -31,8 +31,8 @@ already does, how it was checked, what is still open, and the checklist to follo
 - Built as a horizontal list of slides (`aria-roledescription="carousel"` / `"slide"`, each slide labelled "n of N").
   Without JavaScript it is a swipeable row.
 - Auto-advance stops while keyboard focus is inside, while the pointer is over the slide buttons or dots, and when
-  the tab is hidden. With `prefers-reduced-motion` it never auto-advances, nothing animates and videos don't play.
-- Slide videos are muted, have no meaningful content of their own, and play only on the visible slide.
+  the tab is hidden. With `prefers-reduced-motion` it never auto-advances, nothing animates and every scene shows
+  the original still photo.
 - Hidden slides are `inert`, so Tab only reaches the visible slide's links. Previous, next, pause and the slide
   dots are real buttons with labels.
 - Slide photos are decorative (`alt=""`); every slide's message is in its heading and text.

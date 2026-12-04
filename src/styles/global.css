@@ -261,20 +261,8 @@
   .tag-coral { background: #FDECEC; color: #B8363C; }
   .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
 
-  /* Every clickable card or tile gets the same hover and keyboard-focus feedback: the whole tile takes a
-     clearly darker tint (--tile-hover, or --tile-hover-coral for the coral "featured" tiles), lifts a little
-     and gains a deeper border and shadow. Icons keep their colours. Tiles on navy backgrounds lighten instead
-     (see the area stylesheets). */
   :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a) {
     transition: border-color .2s var(--ease), box-shadow .25s var(--ease), translate .25s var(--ease), background-color .2s var(--ease);
-  }
-  :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):is(:hover, :focus-visible) {
-    background-color: var(--tile-hover); border-color: color-mix(in srgb, var(--navy) 35%, var(--border)); box-shadow: var(--shadow-lg); translate: 0 -3px;
-    /* darker secondary text so it stays readable on the tinted tile (WCAG AA) */
-    --muted: #3D4A5E; --faint: #4F5B6D;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .btn:hover, :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):hover { transform: none; translate: none; }
   }
   .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #E6F6FA; color: var(--cyan-ink); flex: none; }
   .ico .icon { width: 22px; height: 22px; }
@@ -428,6 +416,20 @@
 
 /* ---------------- utilities ---------------- */
 @layer utilities {
+  /* Every clickable card or tile gets the same hover and keyboard-focus feedback: the whole tile takes a
+     clearly darker tint, lifts a little and gains a deeper border and shadow. Icons keep their colours.
+     It lives in the utilities layer so it wins over any tile's own background in the area stylesheets.
+     A tile can choose its hover colour with --hover-bg (the coral "featured" tiles use --tile-hover-coral).
+     Tiles on navy backgrounds are not in this list; they lighten instead (see the area stylesheets). */
+  :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):is(:hover, :focus-visible) {
+    background: var(--hover-bg, var(--tile-hover)); border-color: color-mix(in srgb, var(--navy) 35%, var(--border)); box-shadow: var(--shadow-lg); translate: 0 -3px;
+    /* darker secondary text so it stays readable on the tinted tile (WCAG AA) */
+    --muted: #3D4A5E; --faint: #4F5B6D;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover, :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):hover { transform: none; translate: none; }
+  }
+
   /* Scroll-driven reveal: pure CSS, no JavaScript. Browsers without support show content immediately. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {

@@ -57,11 +57,9 @@
   .in-hub-card p { color: var(--muted); font-size: 15px; }
   .in-hub-card .in-chips { margin-top: 4px; }
   .in-hub-card .link-arrow { margin-top: auto; padding-top: 8px; }
-  .in-hub-lead .in-hub-card { background: linear-gradient(120deg, #FFF6F6, #fff 55%); border-color: color-mix(in srgb, var(--coral) 30%, var(--border)); }
+  .in-hub-lead .in-hub-card { --hover-bg: var(--tile-hover-coral); background: linear-gradient(120deg, #FFF6F6, #fff 55%); border-color: color-mix(in srgb, var(--coral) 30%, var(--border)); }
   .in-hub-lead .h4 { font-size: 24px; }
   .in-hub-cta .in-hub-card { background: var(--surface); border-style: dashed; }
-  .in-hub-lead .in-hub-card:is(:hover, :focus-visible) { background: var(--tile-hover-coral); }
-  .in-hub-cta .in-hub-card:is(:hover, :focus-visible) { background: var(--tile-hover); }
 
   @media (max-width: 1080px) {
     .in-hero-grid { grid-template-columns: minmax(0, 1fr); }

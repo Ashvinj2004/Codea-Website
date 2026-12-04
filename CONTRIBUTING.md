@@ -66,10 +66,11 @@ with Astro's `<Image>` so it is resized and converted to WebP. Write real `alt` 
 decorative.
 
 **Change the homepage slideshow.** Slides are defined at the top of `src/components/home/Hero.astro`; their
-photos are in `src/assets/images/hero/`. A slide can play a video instead of its photo: drop `<slide id>.mp4`
-(and optionally `.webm`) into `public/videos/hero/` and rebuild. [docs/hero-videos.md](docs/hero-videos.md) explains
-how to make them. The slideshow and the testimonials both use `carousels()` in `site.ts` (`data-carousel`,
-`data-slide`, `data-carousel-*` attributes).
+photos and cut-out layers (the ship, the F1 car, the footballer and the ball) are in `src/assets/images/hero/`.
+Layers are positioned in percent of the 1920 × 950 photo and animated in `src/styles/home-hero.css`; the comment at
+the top of `Hero.astro` describes each scene. To cut a new layer out of a photo, use `tools/cutout.py` (instructions
+inside). The slideshow and the testimonials both use `carousels()` in `site.ts` (`data-carousel`, `data-slide`,
+`data-carousel-*` attributes).
 
 **Add an icon.** Use any Lucide name in kebab case: `<Icon name="shield-check" />`.
 

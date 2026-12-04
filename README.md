@@ -10,7 +10,6 @@ site, to be self-hosted on Codea's own server.
 - [Contributing guide](CONTRIBUTING.md): how the code is organized, how to add or edit a page, conventions
 - [Accessibility guide](ACCESSIBILITY.md): what the site does for accessibility and the checklist for new work
 - [Content checklist](CONTENT-TODO.md): facts, assets and decisions still needed from Codea, plus the redirect map
-- [Hero videos](docs/hero-videos.md): how to make the homepage slideshow videos (tool, settings, prompts, file names)
 
 ## Quick start
 
@@ -61,6 +60,7 @@ src/
   scripts/site.ts   The only client-side script: progressive enhancements
   assets/images/    Images used by pages; Astro converts them to WebP at build time
 public/             Files served as-is (favicon, logo, downloads)
+tools/cutout.py     Cuts subjects out of photos for the homepage slideshow's animated layers
 ```
 
 Two reference folders exist only on the maintainer's machine and are not in this repository:

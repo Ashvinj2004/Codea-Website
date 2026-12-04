@@ -43,8 +43,7 @@
   .cy-related .conn-card { align-items: flex-start; }
   .cy-related .conn-card .ico { width: 38px; height: 38px; }
   .cy-related small { line-height: 1.4; }
-  .cy-feature .cy-card { border-color: color-mix(in srgb, var(--coral) 35%, var(--border)); background: linear-gradient(120deg, #FFF6F6, #fff 55%); }
-  .cy-feature .cy-card:is(:hover, :focus-visible) { background: var(--tile-hover-coral); }
+  .cy-feature .cy-card { --hover-bg: var(--tile-hover-coral); border-color: color-mix(in srgb, var(--coral) 35%, var(--border)); background: linear-gradient(120deg, #FFF6F6, #fff 55%); }
   .cy-feature .cy-card p:not(.cy-solves) { font-size: 16.5px; max-width: 560px; }
 
   /* ---------- intro / why it matters ---------- */
