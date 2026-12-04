@@ -259,17 +259,15 @@
   .tag-coral { background: #FDECEC; color: #B8363C; }
   .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
 
-  /* Every clickable card or tile gets the same hover and keyboard-focus feedback:
-     it lifts, gains a cyan border and a deeper shadow, and its icon fills in. */
+  /* Every clickable card or tile gets the same hover and keyboard-focus feedback: the whole tile takes a
+     soft tint (slightly darker than the white page), lifts a little and gains a cyan border and a deeper
+     shadow. Icons keep their colours. Tiles on navy backgrounds lighten instead (see the area stylesheets). */
   :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a) {
     transition: border-color .2s var(--ease), box-shadow .25s var(--ease), translate .25s var(--ease), background-color .2s var(--ease);
   }
   :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):is(:hover, :focus-visible) {
-    border-color: color-mix(in srgb, var(--cyan-ink) 55%, var(--border)); box-shadow: var(--shadow-lg); translate: 0 -3px;
+    background-color: #EEF5FA; border-color: color-mix(in srgb, var(--cyan-ink) 50%, var(--border)); box-shadow: var(--shadow-lg); translate: 0 -3px;
   }
-  :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a) .ico { transition: background-color .2s var(--ease), color .2s var(--ease); }
-  :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):is(:hover, :focus-visible) .ico { background: var(--navy); color: #fff; }
-  :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):is(:hover, :focus-visible) .ico-coral { background: var(--coral-ink); color: #fff; }
   @media (prefers-reduced-motion: reduce) {
     .btn:hover, :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):hover { transform: none; translate: none; }
   }

@@ -97,7 +97,11 @@ Agreed 2026-12-04: use the old site's claims, keep the drafted steps for now, an
 - [x] Photos come from the old site (Codea holds the licence), resized into `src/assets/images/photos/`.
 - [ ] The consultation section says the FR8 demo is "built around your shipments, not a generic deck" and replies
       come "from whichever office is closest to you". Keep, or tone down?
-- [ ] Ship scroll animation: still undecided.
+- [ ] Ship scroll animation: probably replaced by the new hero slideshow. Still wanted?
+- [ ] Testimonial photo: the old site showed a photo next to Nelli Nosrati's quote, but its file is called
+      `cs-dummy-img.jpg`. Is it really her, and may we use it? (The carousel can show a photo per testimonial.)
+- [x] Hero slideshow uses the old site's five homepage banners and captions (port, F1 car, retail kiosk, autonomous
+      car, footballer) plus a cybersecurity slide. "AI support for a popular football agency" is the old site's claim.
 
 ### Company
 - [ ] Leadership names, titles, photos and short bios

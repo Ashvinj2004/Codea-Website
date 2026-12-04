@@ -70,7 +70,7 @@
   .pmap-core li { display: flex; gap: 8px; color: #DCE4EF; font-size: 14px; padding: 2px 0; }
   .pmap-core li .icon { width: 17px; height: 17px; color: #6FD6EA; margin-top: 2px; }
   .pmap-item { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: var(--radius-lg); background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .1); transition: opacity .3s, filter .3s, background-color .2s, border-color .2s, translate .2s var(--ease); }
-  .pmap-item:hover { background: rgb(255 255 255 / .09); border-color: rgb(255 255 255 / .25); translate: 0 -2px; }
+  .pmap-item:hover { background: rgb(255 255 255 / .13); border-color: rgb(255 255 255 / .28); translate: 0 -2px; }
   .pmap-item .ico { background: rgb(4 173 206 / .16); color: #7FD8EA; }
   .pmap-item b { display: block; color: #fff; font-size: 15.5px; }
   .pmap-item small { display: block; color: var(--on-navy-faint); font-size: 13px; margin-top: 2px; }

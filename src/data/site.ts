@@ -187,6 +187,8 @@ export type Testimonial = {
   role?: string;
   org: string;
   logo?: ImageMetadata;
+  /** Photo of the person. Only add one the client has agreed to. */
+  photo?: ImageMetadata;
   /** Short fact shown beside the quote, e.g. how long they have worked with Codea. */
   highlight: { value: string; label: string };
   /** Where the review was published, if not given to Codea directly. */

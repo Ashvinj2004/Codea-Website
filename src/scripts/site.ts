@@ -273,7 +273,103 @@ function subnav() {
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 }
 
+/* ---------- carousels: homepage hero slideshow and testimonials ----------
+ * Markup: [data-carousel] (optional data-interval in ms) containing [data-carousel-track], a horizontal
+ * scroll-snap row of [data-slide] elements, plus optional [data-carousel-dots], [data-carousel-prev],
+ * [data-carousel-next] and [data-carousel-toggle] (pause/play).
+ * Without JavaScript the track is a swipeable row. With it, slides advance to the right on a timer and loop;
+ * the timer stops while the pointer is over it (or over its data-hover-pause targets) or keyboard focus is inside, while the tab is hidden, after the pause
+ * button, and always when reduced motion is on (WCAG 2.2.2). The visible slide gets .is-active, which starts
+ * its CSS animations; the others are inert so keyboard users only reach the visible slide's links.
+ */
+function carousels() {
+  $$('[data-carousel]').forEach((root) => {
+    const track = $('[data-carousel-track]', root)!;
+    const slides = $$('[data-slide]', track);
+    if (slides.length < 2) return;
+    const interval = Number(root.dataset.interval) || 7000;
+    root.style.setProperty('--cr-interval', `${interval}ms`);
+    const toggle = $<HTMLButtonElement>('[data-carousel-toggle]', root);
+    let index = 0;
+    let timer = 0;
+    let userPaused = reduceMotion();
+    let hovering = false;
+    let focused = false;
+
+    const dots = slides.map((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cr-dot';
+      b.setAttribute('aria-label', `Slide ${i + 1} of ${slides.length}: ${s.dataset.title ?? ''}`);
+      b.addEventListener('click', () => go(i));
+      $('[data-carousel-dots]', root)?.append(b);
+      return b;
+    });
+
+    const paused = () => userPaused || hovering || focused || document.hidden;
+    const schedule = () => {
+      clearTimeout(timer);
+      root.toggleAttribute('data-playing', !paused());
+      root.toggleAttribute('data-paused', userPaused);
+      if (toggle) toggle.setAttribute('aria-label', `${userPaused ? 'Play' : 'Pause'} ${toggle.dataset.what ?? 'slideshow'}`);
+      if (!paused()) timer = window.setTimeout(() => go(index + 1), interval);
+    };
+    const activate = (i: number) => {
+      index = i;
+      slides.forEach((s, n) => {
+        const on = n === i;
+        s.classList.toggle('is-active', on); // adding the class (re)starts the slide's animations
+        s.inert = !on;
+      });
+      dots.forEach((d, n) => d.setAttribute('aria-current', String(n === i)));
+      schedule();
+    };
+    const go = (i: number) => {
+      const smooth = reduceMotion() ? 'auto' : 'smooth';
+      if (i >= slides.length || i < 0) {
+        // loop: fade out, jump, fade in (instead of scrolling back through every slide)
+        const target = i < 0 ? slides.length - 1 : 0;
+        track.setAttribute('data-wrapping', '');
+        window.setTimeout(() => {
+          track.scrollTo({ left: slides[target].offsetLeft - track.offsetLeft, behavior: 'auto' });
+          activate(target);
+          track.removeAttribute('data-wrapping');
+        }, reduceMotion() ? 0 : 300);
+        return;
+      }
+      track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: smooth });
+      activate(i);
+    };
+
+    // swiping or scrolling by hand also changes the slide
+    let scrollEnd = 0;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollEnd);
+      scrollEnd = window.setTimeout(() => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== index && slides[i]) activate(i);
+      }, 120);
+    }, { passive: true });
+
+    $('[data-carousel-prev]', root)?.addEventListener('click', () => go(index - 1));
+    $('[data-carousel-next]', root)?.addEventListener('click', () => go(index + 1));
+    toggle?.addEventListener('click', () => { userPaused = !userPaused; schedule(); });
+    // hovering pauses: over the whole carousel, or only over data-hover-pause targets (the hero's buttons)
+    const hoverZones = root.dataset.hoverPause ? $$(root.dataset.hoverPause, root) : [root];
+    hoverZones.forEach((z) => {
+      z.addEventListener('pointerenter', () => { hovering = true; schedule(); });
+      z.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+    });
+    root.addEventListener('focusin', () => { focused = true; schedule(); });
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) { focused = false; schedule(); } });
+    document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('resize', () => track.scrollTo({ left: slides[index].offsetLeft - track.offsetLeft, behavior: 'auto' }));
+    activate(0);
+  });
+}
+
 header();
+carousels();
 roleFilter();
 subnav();
 drawer();

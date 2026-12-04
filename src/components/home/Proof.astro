@@ -31,25 +31,39 @@ const initials = (name: string) => name.split(' ').map((p) => p[0]).join('');
       ))}
     </ul>
 
-    <div class="quotes">
-      {testimonials.map((t, n) => (
-        <figure class:list={['quote', 'reveal', { 'quote-main': n === 0 }]}>
-          <div class="side">
-            {t.logo && <Image src={t.logo} alt={t.org} height={104} />}
-            <div class="stat-num">{t.highlight.value}</div>
-            <div class="stat-label">{t.highlight.label}</div>
-          </div>
-          <div>
-            <Icon name="quote" class="q-mark" />
-            <blockquote><p>“{t.quote}”</p></blockquote>
-            <figcaption>
-              <span class="av" aria-hidden="true">{initials(t.name)}</span>
-              <span><b>{t.name}</b><br /><span class="muted small">{t.role ? `${t.role}, ${t.org}` : t.org}</span></span>
-            </figcaption>
-            {t.source && <a class="quote-src" href={t.source.href} rel="noopener" target="_blank">{t.source.label}<Icon name="external-link" /><span class="sr-only"> (opens in a new tab)</span></a>}
-          </div>
-        </figure>
-      ))}
+    <div class="tm" data-carousel data-interval="9000" aria-roledescription="carousel" aria-label="What clients say">
+      <ul class="tm-track" data-carousel-track>
+        {testimonials.map((t, n) => (
+          <li class:list={['tm-slide', { 'is-active': n === 0 }]} data-slide data-title={t.name} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${testimonials.length}`}>
+            <figure class="quote">
+              <div class="side">
+                {t.photo
+                  ? <Image class="tm-photo" src={t.photo} alt={t.name} width={240} />
+                  : t.logo
+                    ? <Image src={t.logo} alt={t.org} height={104} />
+                    : <span class="tm-org">{t.org}</span>}
+                <div class="stat-num">{t.highlight.value}</div>
+                <div class="stat-label">{t.highlight.label}</div>
+              </div>
+              <div>
+                <Icon name="quote" class="q-mark" />
+                <blockquote><p>“{t.quote}”</p></blockquote>
+                <figcaption>
+                  <span class="av" aria-hidden="true">{initials(t.name)}</span>
+                  <span><b>{t.name}</b><br /><span class="muted small">{t.role ? `${t.role}, ${t.org}` : t.org}</span></span>
+                </figcaption>
+                {t.source && <a class="quote-src" href={t.source.href} rel="noopener" target="_blank">{t.source.label}<Icon name="external-link" /><span class="sr-only"> (opens in a new tab)</span></a>}
+              </div>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <div class="tm-controls">
+        <div class="tm-dots" data-carousel-dots></div>
+        <button class="tm-btn" type="button" data-carousel-prev aria-label="Previous testimonial"><Icon name="chevron-left" /></button>
+        <button class="tm-btn" type="button" data-carousel-toggle data-what="testimonials" aria-label="Pause testimonials"><Icon name="pause" class="i-pause" /><Icon name="play" class="i-play" /></button>
+        <button class="tm-btn" type="button" data-carousel-next aria-label="Next testimonial"><Icon name="chevron-right" /></button>
+      </div>
     </div>
   </div>
 </section>

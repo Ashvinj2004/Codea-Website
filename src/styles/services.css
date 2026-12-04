@@ -58,6 +58,7 @@
   .sv-card p { color: var(--muted); font-size: 15px; }
   .sv-card .link-arrow { margin-top: auto; padding-top: 6px; }
   .sv-card-cyber { border-color: color-mix(in srgb, var(--coral) 30%, var(--border)); background: linear-gradient(120deg, #FFF6F6, #fff 55%); }
+  .sv-card-cyber:is(:hover, :focus-visible) { background: linear-gradient(120deg, #FFE9EA, #FFF6F6 55%); }
 
   .sv-products { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(28px, 4vw, 56px); align-items: center; padding: clamp(28px, 4vw, 44px); border-radius: var(--radius-xl); background: var(--navy-deep); color: #fff; }
   .sv-products .h3 { color: #fff; }

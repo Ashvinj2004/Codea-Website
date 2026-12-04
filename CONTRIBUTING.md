@@ -24,7 +24,7 @@ case study or industry, add an entry to the data file.** No new page file is nee
 | Area | Data | Page file(s) | Components | Styles |
 |---|---|---|---|---|
 | Site-wide (menus, offices, logos, stats) | `site.ts` | `layouts/Base.astro` | `Header`, `Footer` | `global.css` |
-| Homepage | `site.ts`, `cases.ts` | `pages/index.astro` | `home/*` | `home.css` |
+| Homepage | `site.ts`, `cases.ts` | `pages/index.astro` | `home/*` | `home.css`, `home-hero.css` (slideshow) |
 | Codea FR8 | `fr8.ts` | `pages/solutions/logistics-erp.astro` | `fr8/*` | `fr8.css` |
 | FR8 modules | `fr8-modules.ts` | `pages/solutions/[module].astro` | `module/*` | `fr8.css` |
 | Software services | `services.ts` | `pages/services/index.astro`, `[service].astro` | `services/*` | `services.css` |
@@ -64,6 +64,12 @@ Only commit images a page actually uses; remove any that stop being used.
 the maintainer can supply old-site images, which Codea holds the licence for) and render it
 with Astro's `<Image>` so it is resized and converted to WebP. Write real `alt` text, or `alt=""` if it is
 decorative.
+
+**Change the homepage slideshow.** Slides live in `src/components/home/Hero.astro`; their images are in
+`src/assets/images/hero/`. Each slide's animated layers are positioned in percent of a 1920 × 950 photo, so they stay
+locked to the picture at any screen size (`home-hero.css` explains the "scene"). The F1 car and the football are
+cut-out PNGs made from the original photos; the football background has the ball painted out. The slideshow and the
+testimonials both use `carousels()` in `site.ts` (`data-carousel`, `data-slide`, `data-carousel-*` attributes).
 
 **Add an icon.** Use any Lucide name in kebab case: `<Icon name="shield-check" />`.
 

@@ -27,6 +27,15 @@ already does, how it was checked, what is still open, and the checklist to follo
 - The sticky "On this page" menu is plain links to section `id`s. The page's `scroll-padding-top` keeps the target
   heading clear of the sticky header.
 
+### Carousels (homepage slideshow and testimonials)
+- Built as a horizontal list of slides (`aria-roledescription="carousel"` / `"slide"`, each slide labelled "n of N").
+  Without JavaScript it is a swipeable row.
+- Auto-advance stops while keyboard focus is inside, while the pointer is over the buttons, when the tab is hidden,
+  and with the pause button (WCAG 2.2.2). With `prefers-reduced-motion` it never auto-advances and nothing animates.
+- Hidden slides are `inert`, so Tab only reaches the visible slide's links. Previous, next, pause and the slide
+  dots are real buttons with labels.
+- Slide photos are decorative (`alt=""`); every slide's message is in its heading and text.
+
 ### Forms
 - Every field has a visible `<label>`. Optional fields say "(optional)".
 - Required fields are validated on submit. Each invalid field gets `aria-invalid="true"`, its error message is
