@@ -366,7 +366,7 @@
   .conn-card b { display: block; font-size: 16px; }
   .conn-card small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
   .conn-card > .icon { color: var(--faint); }
-  .conn-erp { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .conn-erp { --hover-bg: #183A63; background: var(--navy); border-color: var(--navy); color: #fff; }
   .conn-erp small { color: var(--on-navy-faint); }
   .conn-erp > .icon { color: var(--on-navy-muted); }
   .rel-head { margin-top: clamp(56px, 7vw, 88px); align-items: center; }
