@@ -1,8 +1,6 @@
 ---
-/** FR8 module page: capabilities as tabs, each with its screen illustration (over a photo when the tab has one). */
-import { Image } from 'astro:assets';
+/** FR8 module page: capabilities as tabs, each with its screen illustration. */
 import Icon from '../Icon.astro';
-import { img } from '../../data/site';
 import AppScreen from '../AppScreen.astro';
 import type { Module } from '../../data/fr8-modules';
 interface Props { m: Module }
@@ -30,8 +28,7 @@ const { m } = Astro.props;
             <p>{g.text}</p>
             <ul class="mod-points">{g.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
           </div>
-          <div class:list={['mod-visual', { 'has-photo': g.photo }]}>
-            {g.photo && <Image class="mod-visual-photo" src={img(g.photo)} alt="" width={900} widths={[480, 900]} sizes="(max-width: 1080px) 100vw, 560px" />}
+          <div class="mod-visual">
             <AppScreen screen={g.screen} label={`Illustration of the Codea FR8 ${g.label.toLowerCase()} screen: ${g.screen.title}`} />
           </div>
         </div>

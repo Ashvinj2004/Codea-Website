@@ -5,8 +5,7 @@
  */
 import type { Screen } from './fr8';
 
-/** photo: optional image (path under src/assets/images/) shown behind the tab's screen illustration */
-export type Group = { id: string; label: string; icon: string; title: string; text: string; points: string[]; screen: Screen; photo?: string };
+export type Group = { id: string; label: string; icon: string; title: string; text: string; points: string[]; screen: Screen };
 export type Module = {
   slug: string;
   name: string;            // short name, used in breadcrumbs and cross-links
@@ -18,6 +17,7 @@ export type Module = {
   audience: string[];
   hero: Screen;
   heroNote: { icon: string; title: string; text: string };
+  banner?: string;         // wide photo (path under src/assets/images/) for the full-width band above the capabilities
   groups: Group[];
   highlights: { icon: string; title: string; text: string }[];
   steps: { title: string; text: string }[];
@@ -46,21 +46,22 @@ export const fr8Modules: Module[] = [
       head: ['Ref', 'Route', 'Mode', 'Status'], rows: [
       ['HBL-0318', 'NYC → COK', 'Sea', 'info:At sea'], ['HAWB-7781', 'LHR → JFK', 'Air', 'ok:Delivered'],
       ['HBL-0322', 'DOH → ADL', 'Sea', 'warn:Customs'], ['HAWB-7790', 'COK → DXB', 'Air', 'gray:Booked'] ] },
+    banner: 'photos/logistics-port.jpg',
     heroNote: { icon: 'file-check', title: 'House BL issued', text: 'HBL-0318 · sent to consignee' },
     groups: [
-      { id: 'air-export', label: 'Air export', icon: 'plane-takeoff', photo: 'photos/fr8-air.jpg',
+      { id: 'air-export', label: 'Air export', icon: 'plane-takeoff',
         title: 'Air export, from collection to delivery',
         text: 'Keep total control of air export: collect cargo from the shipper, issue the air waybill, clear customs and deliver at destination, with every step on one job.',
         points: ['Freight quote and rate management', 'Job creation and air waybill generation', 'Collection from the consignor\'s premises', 'Pre-alerts and in-transit tracking', 'Automated duty and tax calculation', 'Customs clearance and EDI', 'Invoices and purchase bills', 'Delivery to the consignee at destination'],
         screen: { url: u('air/export'), title: 'Air export jobs', meta: 'This week', head: ['HAWB', 'Route', 'Pieces', 'Status'], rows: [
           ['HAWB-7781', 'LHR → JFK', '14', 'ok:Delivered'], ['HAWB-7790', 'COK → DXB', '6', 'info:Pre-alert sent'], ['HAWB-7794', 'JFK → COK', '22', 'warn:Customs hold'], ['HAWB-7801', 'ADL → LHR', '3', 'gray:Booked'] ] } },
-      { id: 'air-import', label: 'Air import', icon: 'plane-landing', photo: 'photos/fr8-air.jpg',
+      { id: 'air-import', label: 'Air import', icon: 'plane-landing',
         title: 'Air import, from booking to the consignee\'s door',
         text: 'Cover every air import activity from the shipper to the consignee: booking, consolidation, arrival notices, warehouse storage, customs clearance and local delivery.',
         points: ['Import booking and job creation', 'Consolidation and master documents', 'Cargo arrival notices (CAN)', 'Delivery orders', 'Warehouse and barcode link', 'Local transport link', 'Customs EDI and import clearance', 'Delivery tracking at the consignee'],
         screen: { url: u('air/import'), title: 'Air arrivals', meta: 'Today', head: ['MAWB', 'Flight', 'Houses', 'Status'], rows: [
           ['176-48213301', 'EK 532', '5', 'ok:CAN sent'], ['098-55120744', 'AI 934', '3', 'info:At warehouse'], ['157-22018895', 'QR 516', '8', 'warn:Duty pending'], ['125-90031277', 'BA 117', '2', 'gray:Expected'] ] } },
-      { id: 'sea-export', label: 'Sea export', icon: 'ship', photo: 'photos/fr8-sea.jpg',
+      { id: 'sea-export', label: 'Sea export', icon: 'ship',
         title: 'Sea export with consolidation and load planning',
         text: 'Run ocean export from rate and quote to bill of lading. Consolidate cargo, plan containers in 3D and keep customs, port handling and finance linked to every job.',
         points: ['Freight rate and quote management', 'CRM integration', 'Consolidation and B/L generation', '3D container visualization and selection', 'Container load plans and vessel schedules', 'Pre-alerts and cargo tracking', 'Port handling link', 'Customs clearance and EDI plug-ins'],
@@ -68,13 +69,13 @@ export const fr8Modules: Module[] = [
           { label: 'Volume used', value: '86%', note: '58.1 cbm' }, { label: 'Weight', value: '18.4 t', note: 'of 26.5 t' }, { label: 'Houses', value: '6', note: 'consolidated' } ],
           head: ['HBL', 'Shipper', 'Packages', 'Status'], rows: [
           ['HBL-0318', 'Atlantic Machinery', '24 crates', 'ok:Loaded'], ['HBL-0319', 'Harbor Foods', '60 cartons', 'ok:Loaded'], ['HBL-0320', 'Apex Imports', '12 pallets', 'info:Planned'] ] } },
-      { id: 'sea-import', label: 'Sea import', icon: 'anchor', photo: 'photos/fr8-sea.jpg',
+      { id: 'sea-import', label: 'Sea import', icon: 'anchor',
         title: 'Sea import with fewer calls and faster release',
         text: 'Give importers an efficient, cost-effective service. Master and house bills, arrival notices, delivery orders, clearance and local transport stay connected, so you can control costs and protect margins.',
         points: ['Sales-force management and order booking', 'Master bill of lading', 'Job creation and consolidation', 'Cargo arrival notices and delivery orders', 'Packing lists', 'Sea import clearance', 'Warehouse and local transport', 'Customs EDI and finance integration'],
         screen: { url: u('sea/import'), title: 'Arrivals', meta: 'Next 7 days', head: ['Container', 'Vessel', 'ETA', 'Status'], rows: [
           ['MAEU 771204', 'Maersk Kent', '09 Dec', 'warn:Customs'], ['CMAU 330918', 'CMA Rhone', '05 Dec', 'ok:Released'], ['MSCU 482113', 'MSC Aurora', '14 Dec', 'info:CAN scheduled'] ] } },
-      { id: 'customs', label: 'Customs clearance', icon: 'stamp', photo: 'photos/logistics-port.jpg',
+      { id: 'customs', label: 'Customs clearance', icon: 'stamp',
         title: 'Customs clearance for CHAs and shippers',
         text: 'Digitally manage the whole clearance process. File documents to any port from any customs location, with tariff listings, automatic duty calculation and verification before anything is submitted.',
         points: ['Air and sea, import and export clearance', 'Tariff and notification listing', 'Automatic duty calculation', 'Checklist and data verification before filing', 'CSV generation and data uploads', 'Standard forms, reports and letters', 'Real-time EDI interface', 'Linked to every forwarding module'],
@@ -124,6 +125,7 @@ export const fr8Modules: Module[] = [
       head: ['Barcode', 'Item', 'Bin', 'Action'], rows: [
       ['890123450012', 'Pallet · auto parts', 'A-14-03', 'ok:Put away'], ['890123450021', 'Carton · textiles', 'C-02-11', 'info:Picked'],
       ['890123450038', 'Drum · chemicals', 'H-01-02', 'warn:Hold'], ['890123450041', 'Pallet · tiles', 'B-07-01', 'gray:Receiving'] ] },
+    banner: 'photos/fr8-warehouse.jpg',
     heroNote: { icon: 'scan-line', title: 'Pallet received', text: 'Dock 3 · 1.2 × 1.0 × 1.4 m · 640 kg' },
     groups: [
       { id: 'receive', label: 'Receiving', icon: 'package-open',
@@ -197,6 +199,7 @@ export const fr8Modules: Module[] = [
       head: ['Trip', 'Driver', 'Route', 'Status'], rows: [
       ['TRP-5520', 'R. Menon', 'CFS → WH-2', 'info:En route'], ['TRP-5521', 'S. Nair', 'Port → CFS', 'ok:Delivered'],
       ['TRP-5524', 'A. Joseph', 'WH-2 → Client', 'gray:Assigned'], ['TRP-5527', 'Unassigned', 'CFS → Port', 'coral:Needs driver'] ] },
+    banner: 'photos/fr8-tracking.jpg',
     heroNote: { icon: 'message-square', title: 'SMS sent to consignee', text: 'TRP-5520 · arriving in 25 min' },
     groups: [
       { id: 'plan', label: 'Planning', icon: 'map',
