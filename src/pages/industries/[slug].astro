@@ -42,6 +42,12 @@ const ld = {
     url: new URL(x.href ?? `/industries/${p.slug}/`, Astro.site).href,
   })),
 };
+// Product layout: the first product and (on pages with more than two) every product with a feature list take a
+// full-width row; one-paragraph products pair up side by side, and an unpaired one also goes full width. So a
+// short card never sits next to a tall one with empty space under it. Two-product pages stay side by side.
+const wide = p.products.map((x, i) => i === 0 || (p.products.length > 2 && x.modules.length > 0));
+const halves = p.products.map((_, i) => i).filter((i) => !wide[i] && p.products.length > 2);
+if (halves.length % 2 === 1) wide[halves[halves.length - 1]] = true;
 ---
 <Base title={p.seoTitle} description={p.description} cta={{ label: p.primary, href: contact }}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
@@ -86,7 +92,7 @@ const ld = {
       </div>
       <ul class="in-products">
         {p.products.map((x, i) => (
-          <li class:list={['in-product', 'reveal', { 'in-product-lead': i === 0 }, { 'in-product-plain': !x.modules.length }]}>
+          <li class:list={['in-product', 'reveal', { 'in-product-lead': i === 0, 'in-product-wide': wide[i], 'in-product-plain': !x.modules.length }]}>
             <div class="in-product-copy">
               <span class="in-tagline">{x.tagline}</span>
               <h3 class="h3">{x.name}</h3>
@@ -128,7 +134,7 @@ const ld = {
           <h2 class="h3" id="cases-title">Case studies</h2>
           <a class="link-arrow" href="/case-studies/">All case studies<Icon name="arrow-right" /></a>
         </div>
-        <ul class="grid g-3">{related.map((c) => <CaseCard c={c} />)}</ul>
+        <ul class:list={['grid', related.length % 3 === 0 ? 'g-3' : 'g-2']}>{related.map((c) => <CaseCard c={c} />)}</ul>
       </div>
     </section>
   )}
