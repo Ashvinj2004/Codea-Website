@@ -100,6 +100,9 @@ Agreed 2026-12-04: use the old site's claims, keep the drafted steps for now, an
 - [ ] Ship scroll animation: probably replaced by the new hero slideshow. Still wanted?
 - [x] Testimonial photo: the old site's photo is Nelli Nosrati (confirmed 2026-12-04); it now shows with her quote.
 - [ ] A photo of Gregory Humphrey (Chainbooks), if he's happy to share one.
+- [ ] Hero videos: Codea will make them with an AI video tool, following `docs/hero-videos.md`, then drop them in
+      `public/videos/hero/`. Until then the slides show still photos.
+- [x] Services photo replaced with a Pexels photo by Mikhail Nilov (free licence, no attribution required).
 - [x] Hero slideshow uses the old site's five homepage banners and captions (port, F1 car, retail kiosk, autonomous
       car, footballer) plus a cybersecurity slide. "AI support for a popular football agency" is the old site's claim.
 

@@ -24,3 +24,6 @@ Thumbs.db
 # local reference material, not part of the site (kept on the maintainer's machine)
 old-site-archive/
 mocks/
+
+# hero video working files (inputs for the video tool); final videos go in public/videos/hero/
+hero-video-kit/

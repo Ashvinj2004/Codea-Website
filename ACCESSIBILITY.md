@@ -30,8 +30,9 @@ already does, how it was checked, what is still open, and the checklist to follo
 ### Carousels (homepage slideshow and testimonials)
 - Built as a horizontal list of slides (`aria-roledescription="carousel"` / `"slide"`, each slide labelled "n of N").
   Without JavaScript it is a swipeable row.
-- Auto-advance stops while keyboard focus is inside, while the pointer is over the buttons, when the tab is hidden,
-  and with the pause button (WCAG 2.2.2). With `prefers-reduced-motion` it never auto-advances and nothing animates.
+- Auto-advance stops while keyboard focus is inside, while the pointer is over the slide buttons or dots, and when
+  the tab is hidden. With `prefers-reduced-motion` it never auto-advances, nothing animates and videos don't play.
+- Slide videos are muted, have no meaningful content of their own, and play only on the visible slide.
 - Hidden slides are `inert`, so Tab only reaches the visible slide's links. Previous, next, pause and the slide
   dots are real buttons with labels.
 - Slide photos are decorative (`alt=""`); every slide's message is in its heading and text.
@@ -89,6 +90,9 @@ already does, how it was checked, what is still open, and the checklist to follo
       When the handler is built, show errors in a focusable, announced message.
 - [ ] Check new brand assets (logo variants, product screenshots) for contrast and `alt` text when they arrive.
 - [ ] Publish an accessibility statement page with a contact for reporting problems.
+- [ ] **No pause button on the carousels** (removed at Codea's request, 2026-12-04). WCAG 2.2.2 asks for a way to
+      pause content that moves for more than 5 seconds; pausing on focus and hover, and reduced-motion support, only
+      partly cover it. A small pause control next to the slide dots would close the gap.
 
 ## Checklist for new work
 

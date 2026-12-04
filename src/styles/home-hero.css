@@ -1,21 +1,20 @@
 /* Homepage hero slideshow (src/components/home/Hero.astro).
-   Each slide has a "scene": the photo plus animated layers positioned in % of the photo (1920 × 950),
-   so layers stay locked to the picture at any screen size. Animations only run on the visible
-   slide (.is-active, set by carousels() in site.ts) and are switched off for reduced motion. */
+   Each photo slide has a "scene" that behaves like object-fit: cover with a focal point (--fx), holding either
+   the still photo or a short video (see docs/hero-videos.md). The slide that is visible gets
+   .is-active from carousels() in site.ts; its text rises in and its video plays. */
 @layer sections {
-  .hs { --hs-h: clamp(560px, 80vh, 720px); --hs-dur: 7s; position: relative; background: var(--navy-deep); color: #fff; overflow: hidden; }
+  .hs { --hs-h: clamp(560px, 80vh, 720px); position: relative; background: var(--navy-deep); color: #fff; overflow: hidden; }
   .hs-track { contain: paint; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; transition: opacity .3s var(--ease); }
   .hs-track::-webkit-scrollbar { display: none; }
   .hs-track[data-wrapping] { opacity: 0; }
   .hs-slide { position: relative; flex: 0 0 100%; height: var(--hs-h); scroll-snap-align: start; overflow: hidden; display: flex; align-items: center; isolation: isolate; }
 
-  /* scene: behaves like object-fit: cover with a focal point (--fx) */
   .hs-scene { position: absolute; z-index: -2; top: 50%; left: var(--fx, 50%); width: max(100%, calc(var(--hs-h) * 1920 / 950)); aspect-ratio: 1920 / 950; translate: calc(var(--fx, 50%) * -1) -50%; }
   .hs-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   /* readable text: darken the left side (bottom on phones) */
   .hs-slide::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(7 22 41 / .92) 0%, rgb(7 22 41 / .78) 34%, rgb(7 22 41 / .2) 62%, transparent 80%); }
 
-  .hs-content { position: relative; padding-block: 40px 96px; }
+  .hs-content { position: relative; padding-block: 40px 88px; }
   .hs-content > * { max-width: 600px; }
   .hs-eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--on-navy-accent); }
   .hs-title { margin-top: 14px; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.06; letter-spacing: -.025em; font-weight: 800; color: #fff; text-wrap: balance; }
@@ -29,35 +28,12 @@
   .hs-slide.is-active .hs-content > :nth-child(4) { animation-delay: .24s; }
   @keyframes hs-rise { from { opacity: 0; translate: 0 18px; } }
 
-  /* camera drift on every photo */
-  /* (the whole scene drifts, so cut-out layers stay aligned with the photo) */
-  .hs-slide.is-active .hs-scene { animation: hs-drift var(--hs-dur) linear both; }
-  @keyframes hs-drift { from { scale: 1.08; } to { scale: 1; } }
-
-  /* shared floating status chip */
-  .hs-chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: rgb(255 255 255 / .94); color: var(--text); font-size: 13px; font-weight: 700; white-space: nowrap; box-shadow: 0 12px 30px rgb(0 0 0 / .3); opacity: 0; }
-  .hs-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px var(--ok-bg); }
-  .hs-slide.is-active .hs-chip { animation: hs-pop .6s var(--ease) 1.4s both; }
-  @keyframes hs-pop { from { opacity: 0; translate: 0 12px; scale: .9; } to { opacity: 1; translate: 0 0; scale: 1; } }
-
-  /* ---------- 1. port ---------- */
-  .hs-sun { position: absolute; left: 58%; top: 6%; width: 18%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 214 140 / .75), rgb(255 160 60 / .25) 45%, transparent 70%); mix-blend-mode: screen; }
-  .hs-slide.is-active .hs-sun { animation: hs-glow 3.5s ease-in-out infinite alternate; }
-  @keyframes hs-glow { from { opacity: .55; scale: .9; } to { opacity: 1; scale: 1.08; } }
-  .hs-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .hs-route path { fill: none; stroke: #7FE3F5; stroke-width: 3; stroke-dasharray: 2 14; stroke-linecap: round; opacity: 0; filter: drop-shadow(0 0 6px rgb(34 203 235 / .8)); }
-  .hs-slide.is-active .hs-route path { animation: hs-route 2.6s var(--ease) .4s both, hs-flow 1.2s linear 3s infinite; }
-  @keyframes hs-route { from { opacity: 0; stroke-dashoffset: 1600; } to { opacity: 1; stroke-dashoffset: 0; } }
-  @keyframes hs-flow { to { stroke-dashoffset: -32; } }
-  .hs-chip-ship { left: 66%; top: 70%; }
-
-  /* ---------- 2. cybersecurity (no photo) ---------- */
+  /* ---------- cybersecurity slide: a penetration-test panel (no photo) ---------- */
   .hs-scene-plain { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; translate: none; background: radial-gradient(900px 500px at 75% 40%, rgb(4 173 206 / .22), transparent 60%), radial-gradient(700px 400px at 95% 100%, rgb(241 88 93 / .16), transparent 60%), var(--navy-deep); }
   .hs-cyber::before { background: linear-gradient(90deg, rgb(7 22 41 / .6), transparent 55%); }
-  .hs-scan { position: absolute; right: 6%; top: 50%; translate: 0 -50%; width: min(460px, 36%); padding: 22px; border-radius: var(--radius-lg); background: rgb(255 255 255 / .96); color: var(--text); box-shadow: 0 30px 70px rgb(0 0 0 / .45); overflow: hidden; }
+  .hs-scan { position: absolute; right: 6%; top: 50%; translate: 0 -50%; width: min(460px, 36%); padding: 22px; border-radius: var(--radius-lg); background: rgb(255 255 255 / .96); color: var(--text); box-shadow: 0 30px 70px rgb(0 0 0 / .45); }
   .hs-scan-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
   .hs-scan-pill { padding: 3px 10px; border-radius: 99px; background: #E3F4F9; color: #036A80; font-size: 12px; font-weight: 700; }
-  .hs-scan ul { display: grid; }
   .hs-scan li { display: grid; grid-template-columns: 1fr auto 64px; gap: 10px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
   .hs-sev { font-size: 12px; font-weight: 700; }
   .hs-sev-critical { color: #B42318; } .hs-sev-high { color: #B54708; } .hs-sev-medium { color: #8A6100; } .hs-sev-low { color: var(--muted); }
@@ -65,78 +41,19 @@
   .hs-state em { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 99px; font-style: normal; font-size: 12px; font-weight: 700; }
   .hs-open { background: #FDECEC; color: #B42318; }
   .hs-fixed { background: var(--ok-bg); color: var(--ok); opacity: 0; }
-  .hs-slide.is-active .hs-fixed { animation: hs-fix .4s var(--ease) calc(1.6s + var(--i) * .7s) both; }
-  .hs-slide.is-active .hs-open { animation: hs-unfix .3s var(--ease) calc(1.6s + var(--i) * .7s) both; }
+  .hs-slide.is-active .hs-fixed { animation: hs-fix .4s var(--ease) calc(1.2s + var(--i) * .6s) both; }
+  .hs-slide.is-active .hs-open { animation: hs-unfix .3s var(--ease) calc(1.2s + var(--i) * .6s) both; }
   @keyframes hs-fix { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
   @keyframes hs-unfix { to { opacity: 0; scale: .7; } }
   .hs-scan-foot { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; margin-top: 14px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
   .hs-bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
   .hs-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), var(--ok)); }
-  .hs-slide.is-active .hs-bar i { animation: hs-fill 2.8s steps(4, end) 1.7s both; }
+  .hs-slide.is-active .hs-bar i { animation: hs-fill 2.4s steps(4, end) 1.3s both; }
   @keyframes hs-fill { to { width: 100%; } }
-  .hs-beam { position: absolute; left: 0; right: 0; top: 0; height: 60px; background: linear-gradient(180deg, transparent, rgb(34 203 235 / .18), transparent); pointer-events: none; opacity: 0; }
-  .hs-slide.is-active .hs-beam { animation: hs-beam 1.6s ease-in-out 0s 1 both; }
-  @keyframes hs-beam { 0% { opacity: 1; translate: 0 -60px; } 100% { opacity: 1; translate: 0 340px; } }
 
-  /* ---------- 3. F1 car races toward the viewer ---------- */
-  .hs-car { position: absolute; left: 32.86%; top: 56.1%; width: 39.32%; height: auto; transform-origin: 38% 60%; }
-  .hs-slide.is-active .hs-car { animation: hs-race var(--hs-dur) cubic-bezier(.5, 0, .8, .4) both; }
-  @keyframes hs-race {
-    0%, 8% { transform: none; filter: none; opacity: 1; }
-    78% { transform: translate(7%, 9%) scale(1.55); opacity: 1; filter: drop-shadow(0 24px 22px rgb(0 0 0 / .4)); }
-    92% { transform: translate(26%, 30%) scale(2.6); opacity: 1; filter: blur(2px); }
-    100% { transform: translate(40%, 46%) scale(3.4); opacity: 0; filter: blur(8px); }
-  }
-  .hs-speed { position: absolute; inset: 0; opacity: 0; background: repeating-linear-gradient(100deg, transparent 0 46px, rgb(255 255 255 / .1) 46px 48px, transparent 48px 120px); mix-blend-mode: screen; mask-image: radial-gradient(ellipse at 52% 70%, transparent 20%, #000 70%); }
-  .hs-slide.is-active .hs-speed { animation: hs-speed var(--hs-dur) linear both; }
-  @keyframes hs-speed { 0% { opacity: 0; background-position: 0 0; } 30% { opacity: .5; } 90% { opacity: 1; } 100% { opacity: 0; background-position: -2400px 0; } }
-  .hs-lamp { position: absolute; left: var(--x); top: var(--y); width: 9%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(220 240 255 / .9), rgb(120 200 255 / .25) 45%, transparent 70%); mix-blend-mode: screen; opacity: .6; }
-  .hs-slide.is-active .hs-lamp { animation: hs-flicker 1.8s ease-in-out var(--d, 0s) infinite alternate; }
-  @keyframes hs-flicker { 0% { opacity: .35; } 40% { opacity: .9; } 55% { opacity: .55; } 100% { opacity: 1; } }
-
-  /* ---------- 4. retail kiosk ---------- */
-  .hs-kiosk-scan { position: absolute; left: 59.2%; top: 15%; width: 25.4%; height: 6%; background: linear-gradient(180deg, transparent, rgb(127 227 245 / .45), transparent); mix-blend-mode: screen; opacity: 0; }
-  .hs-slide.is-active .hs-kiosk-scan { animation: hs-kscan 2.2s ease-in-out .3s 2 both; }
-  @keyframes hs-kscan { 0% { opacity: 0; translate: 0 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; translate: 0 1300%; } }
-  .hs-tap { position: absolute; left: 67.7%; top: 69.5%; width: 5%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 3px solid rgb(255 255 255 / .95); opacity: 0; }
-  .hs-slide.is-active .hs-tap { animation: hs-tap 1.2s var(--ease) 1.6s 2 both; }
-  @keyframes hs-tap { 0% { opacity: 1; scale: .3; } 100% { opacity: 0; scale: 1.6; } }
-  .hs-chip-order { left: 62%; top: 52%; }
-  .hs-retail.is-active .hs-chip { animation-delay: 2.4s; }
-
-  /* ---------- 5. autonomous car HUD ---------- */
-  .hs-sweep { position: absolute; left: 20.8%; top: 12.6%; width: 8%; height: 29.5%; background: linear-gradient(90deg, transparent, rgb(127 227 245 / .5), transparent); mix-blend-mode: screen; opacity: 0; }
-  .hs-slide.is-active .hs-sweep { animation: hs-sweep 2.4s ease-in-out .3s 2 both; }
-  @keyframes hs-sweep { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; translate: 640% 0; } }
-  .hs-box { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); border: 2px solid #7CFF9E; border-radius: 4px; box-shadow: 0 0 14px rgb(124 255 158 / .6), inset 0 0 14px rgb(124 255 158 / .25); opacity: 0; }
-  .hs-slide.is-active .hs-box { animation: hs-lock .9s var(--ease) calc(1.2s + var(--d, 0s)) both, hs-pulse 1.4s ease-in-out calc(2.1s + var(--d, 0s)) infinite alternate; }
-  @keyframes hs-lock { from { opacity: 0; scale: 1.6; } to { opacity: 1; scale: 1; } }
-  @keyframes hs-pulse { to { box-shadow: 0 0 22px rgb(124 255 158 / .9), inset 0 0 18px rgb(124 255 158 / .4); } }
-  .hs-chip-ai { left: 62%; top: 44%; }
-  .hs-ai.is-active .hs-chip { animation-delay: 2s; }
-
-  /* ---------- 6. footballer: ball flies in, is struck, shoots away ---------- */
-  .hs-ball { position: absolute; left: 51.15%; top: 4.84%; width: 7.6%; height: auto; }
-  .hs-slide.is-active .hs-ball { animation: hs-kick var(--hs-dur) linear both; }
-  @keyframes hs-kick {
-    0% { transform: translate(330%, 210%) rotate(0) scale(.75); opacity: 0; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
-    6% { opacity: 1; }
-    30% { transform: translate(55%, 15%) rotate(-260deg) scale(.95); opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .9, .5); }
-    44% { transform: translate(-560%, -120%) rotate(-620deg) scale(1.9); opacity: 0; }
-    74% { transform: translate(0, 0) rotate(0) scale(.6); opacity: 0; }
-    86%, 100% { transform: none; opacity: 1; }
-  }
-  .hs-flash { position: absolute; left: 59.5%; top: 9%; width: 16%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .95), rgb(160 220 255 / .45) 40%, transparent 70%); mix-blend-mode: screen; opacity: 0; }
-  .hs-slide.is-active .hs-flash { animation: hs-flash var(--hs-dur) linear both; }
-  @keyframes hs-flash { 0%, 28% { opacity: 0; scale: .3; } 31% { opacity: 1; scale: 1; } 40%, 100% { opacity: 0; scale: 1.6; } }
-  /* the player rises into the kick */
-  .hs-football.is-active .hs-scene { animation: hs-rise-kick var(--hs-dur) var(--ease) both; transform-origin: 60% 40%; }
-  @keyframes hs-rise-kick { 0% { scale: 1.07; rotate: -1deg; } 30% { scale: 1.02; rotate: 0deg; } 100% { scale: 1; } }
-
-  /* ---------- controls ---------- */
-  .hs-controls { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; pointer-events: none; }
-  .hs-controls > * { pointer-events: auto; }
-  .hs-dots { display: flex; gap: 8px; }
+  /* ---------- slide indicators ---------- */
+  .hs-controls { position: absolute; left: 0; right: 0; bottom: 30px; pointer-events: none; }
+  .hs-dots { display: flex; gap: 8px; width: fit-content; pointer-events: auto; }
   .cr-dot { position: relative; width: 36px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
   .cr-dot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; translate: 0 -50%; border-radius: 99px; background: rgb(255 255 255 / .3); }
   .cr-dot::after { content: ""; position: absolute; left: 0; top: 50%; height: 4px; width: 0; translate: 0 -50%; border-radius: 99px; background: #fff; }
@@ -144,12 +61,6 @@
   [data-playing] .cr-dot[aria-current="true"]::after { width: 0; animation: progress var(--cr-interval, 7000ms) linear forwards; }
   .cr-dot:hover::before { background: rgb(255 255 255 / .55); }
   .cr-dot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .hs-buttons { display: flex; gap: 8px; }
-  .hs-btn { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / .35); background: rgb(7 22 41 / .45); color: #fff; cursor: pointer; backdrop-filter: blur(6px); transition: background-color .2s, border-color .2s, transform .2s; }
-  .hs-btn:hover { background: rgb(255 255 255 / .18); border-color: #fff; transform: translateY(-2px); }
-  .hs-btn .icon { width: 18px; height: 18px; }
-  .hs-btn .i-play, [data-paused] .hs-btn .i-pause { display: none; }
-  [data-paused] .hs-btn .i-play { display: block; }
 
   /* trust strip under the slideshow */
   .hs-trust { border-bottom: 1px solid var(--border); background: #fff; }
@@ -165,17 +76,15 @@
     .hs { --hs-h: clamp(560px, 86svh, 680px); }
     .hs-slide { align-items: flex-end; }
     .hs-slide::before { background: linear-gradient(0deg, rgb(7 22 41 / .95) 0%, rgb(7 22 41 / .8) 45%, rgb(7 22 41 / .15) 75%, transparent); }
-    .hs-content { padding-block: 24px 92px; }
-    .hs-chip { display: none; }
+    .hs-content { padding-block: 24px 80px; }
     .hs-content .btn-row .btn { flex: 1 1 auto; }
-    .hs-controls { bottom: 22px; }
+    .hs-controls { bottom: 24px; }
     .cr-dot { width: 26px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hs *, .hs *::before, .hs *::after { animation: none !important; }
-    .hs-chip, .hs-fixed, .hs-route path, .hs-box { opacity: 1; }
+    .hs-fixed { opacity: 1; }
     .hs-open { opacity: 0; }
     .hs-bar i { width: 100%; }
-    .hs-tap, .hs-flash, .hs-sweep, .hs-kiosk-scan, .hs-beam, .hs-speed { display: none; }
   }
 }

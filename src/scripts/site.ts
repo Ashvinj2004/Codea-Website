@@ -278,9 +278,11 @@ function subnav() {
  * scroll-snap row of [data-slide] elements, plus optional [data-carousel-dots], [data-carousel-prev],
  * [data-carousel-next] and [data-carousel-toggle] (pause/play).
  * Without JavaScript the track is a swipeable row. With it, slides advance to the right on a timer and loop;
- * the timer stops while the pointer is over it (or over its data-hover-pause targets) or keyboard focus is inside, while the tab is hidden, after the pause
- * button, and always when reduced motion is on (WCAG 2.2.2). The visible slide gets .is-active, which starts
- * its CSS animations; the others are inert so keyboard users only reach the visible slide's links.
+ * a slide with a video ([data-slide-video]) stays up until its video ends. The timer stops while the pointer is
+ * over the carousel (or over its data-hover-pause targets), while keyboard focus is inside, while the tab is
+ * hidden, after the optional pause button, and always when reduced motion is on. The visible slide gets
+ * .is-active, which starts its CSS animations and its video; the others are inert so keyboard users only reach
+ * the visible slide's links.
  */
 function carousels() {
   $$('[data-carousel]').forEach((root) => {
@@ -307,19 +309,37 @@ function carousels() {
     });
 
     const paused = () => userPaused || hovering || focused || document.hidden;
+    // a slide with a playing video stays up until the video ends, so a pass or a kick is never cut off
+    const activeVideo = () => (reduceMotion() ? null : $<HTMLVideoElement>('video[data-slide-video]', slides[index]));
     const schedule = () => {
       clearTimeout(timer);
+      const video = activeVideo();
+      const length = video && video.duration ? video.duration * 1000 : interval;
+      root.style.setProperty('--cr-interval', `${length}ms`);
       root.toggleAttribute('data-playing', !paused());
       root.toggleAttribute('data-paused', userPaused);
       if (toggle) toggle.setAttribute('aria-label', `${userPaused ? 'Play' : 'Pause'} ${toggle.dataset.what ?? 'slideshow'}`);
-      if (!paused()) timer = window.setTimeout(() => go(index + 1), interval);
+      if (paused()) return;
+      if (video && !video.ended) return; // its 'ended' event moves on (below)
+      timer = window.setTimeout(() => go(index + 1), video ? 1200 : interval);
     };
+    slides.forEach((s) => {
+      const video = $<HTMLVideoElement>('video[data-slide-video]', s);
+      video?.addEventListener('ended', () => { if (s === slides[index] && !paused()) go(index + 1); });
+      video?.addEventListener('loadedmetadata', () => { if (s === slides[index]) schedule(); });
+    });
     const activate = (i: number) => {
       index = i;
       slides.forEach((s, n) => {
         const on = n === i;
         s.classList.toggle('is-active', on); // adding the class (re)starts the slide's animations
         s.inert = !on;
+        // only the visible slide's video plays, from the start; none play with reduced motion
+        const video = $<HTMLVideoElement>('video[data-slide-video]', s);
+        if (video) {
+          if (on && !reduceMotion()) { video.currentTime = 0; video.play().catch(() => {}); }
+          else video.pause();
+        }
       });
       dots.forEach((d, n) => d.setAttribute('aria-current', String(n === i)));
       schedule();

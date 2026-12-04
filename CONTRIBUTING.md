@@ -65,11 +65,11 @@ the maintainer can supply old-site images, which Codea holds the licence for) an
 with Astro's `<Image>` so it is resized and converted to WebP. Write real `alt` text, or `alt=""` if it is
 decorative.
 
-**Change the homepage slideshow.** Slides live in `src/components/home/Hero.astro`; their images are in
-`src/assets/images/hero/`. Each slide's animated layers are positioned in percent of a 1920 × 950 photo, so they stay
-locked to the picture at any screen size (`home-hero.css` explains the "scene"). The F1 car and the football are
-cut-out PNGs made from the original photos; the football background has the ball painted out. The slideshow and the
-testimonials both use `carousels()` in `site.ts` (`data-carousel`, `data-slide`, `data-carousel-*` attributes).
+**Change the homepage slideshow.** Slides are defined at the top of `src/components/home/Hero.astro`; their
+photos are in `src/assets/images/hero/`. A slide can play a video instead of its photo: drop `<slide id>.mp4`
+(and optionally `.webm`) into `public/videos/hero/` and rebuild. [docs/hero-videos.md](docs/hero-videos.md) explains
+how to make them. The slideshow and the testimonials both use `carousels()` in `site.ts` (`data-carousel`,
+`data-slide`, `data-carousel-*` attributes).
 
 **Add an icon.** Use any Lucide name in kebab case: `<Icon name="shield-check" />`.
 
