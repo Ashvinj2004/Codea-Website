@@ -280,8 +280,8 @@ function subnav() {
  * Without JavaScript the track is a swipeable row. With it, slides advance to the right on a timer and loop.
  * The timer stops while the pointer is over the carousel (or over its data-hover-pause targets), while keyboard
  * focus is inside, while the tab is hidden, after the optional pause button, and always when reduced motion is
- * on. The visible slide gets .is-active, which starts its CSS animations; the others are inert so keyboard users
- * only reach the visible slide's links.
+ * on. The visible slide gets .is-active, which starts its CSS animations and plays its video (if it has one, never
+ * with reduced motion); the others are inert so keyboard users only reach the visible slide's links.
  */
 function carousels() {
   $$('[data-carousel]').forEach((root) => {
@@ -321,6 +321,12 @@ function carousels() {
         const on = n === i;
         s.classList.toggle('is-active', on); // adding the class (re)starts the slide's animations
         s.inert = !on;
+        // a slide's video plays from the start while the slide is visible, then holds its last frame
+        const video = $<HTMLVideoElement>('video[data-slide-video]', s);
+        if (video) {
+          if (on && !reduceMotion()) { video.currentTime = 0; video.play().catch(() => {}); }
+          else video.pause();
+        }
       });
       dots.forEach((d, n) => d.setAttribute('aria-current', String(n === i)));
       schedule();

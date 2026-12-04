@@ -7,8 +7,10 @@
  * Layers are positioned in percent of the 1920 × 950 photo, so they stay locked to it at any screen size.
  * - port: the container ship (cut out) sails toward the viewer; the sun glows
  * - cybersecurity: on navy with a fine grain, a penetration-test panel scans, then its findings flip Open to Fixed
- * - F1 car: the car (cut out, rims motion-blurred, spokes spinning) drives a little forward over the track, which
- *   has the car painted out underneath; the floodlights flicker
+ * - F1 car: a short video of the car driving forward (public/video/f1.mp4, played by carousels() while the slide
+ *   is visible). Until that file exists the slide falls back to the animated scene: the car (cut out, rims
+ *   motion-blurred, spokes spinning) drives a little forward over the track, which has the car painted out
+ *   underneath; the floodlights flicker
  * - retail: the kiosk screen shows a real interaction: tap, selection, then an "added to your order" bar
  * - autonomous car: a scan sweeps the windscreen and detection boxes lock onto the vehicles ahead
  * - footballer: a slow-motion bicycle kick that ends the moment his foot meets the ball: his raised leg (its own
@@ -17,6 +19,8 @@
  * the player and ball painted out underneath them; the player is split into leg and body layers. Nothing animates with reduced motion or without JavaScript.
  * Photos come from the old site's homepage banners (Codea holds the licence). Copy from their captions.
  */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { FOUNDED_YEAR, img } from '../../data/site';
@@ -49,6 +53,8 @@ const findings = [
   { name: 'Weak TLS configuration', sev: 'Medium' },
   { name: 'Verbose error messages', sev: 'Low' },
 ];
+// the F1 video is optional (see .gitignore): use it only when the file is in public/video/
+const f1Video = existsSync(join(process.cwd(), 'public/video/f1.mp4'));
 const bg = (path: string, first = false) => ({ src: img(path), alt: '', widths: [960, 1440, 1920], sizes: '100vw', loading: first ? 'eager' as const : 'lazy' as const, fetchpriority: first ? 'high' as const : 'auto' as const });
 ---
 <section class="hs" data-carousel data-interval="7000" data-hover-pause=".hs-content .btn-row, .hs-dots" aria-roledescription="carousel" aria-label="What Codea does">
@@ -85,7 +91,13 @@ const bg = (path: string, first = false) => ({ src: img(path), alt: '', widths: 
             </div>
           )}
 
-          {s.id === 'f1' && (
+          {s.id === 'f1' && f1Video && (
+            <div class="hs-scene" style="--fx: 55%" aria-hidden="true">
+              <video class="hs-bg" src="/video/f1.mp4" poster="/video/f1-poster.jpg" muted playsinline preload="metadata" data-slide-video></video>
+            </div>
+          )}
+
+          {s.id === 'f1' && !f1Video && (
             <div class="hs-scene" style="--fx: 55%" aria-hidden="true">
               <Image class="hs-bg" {...bg('hero/f1-track-empty.jpg')} />
               <span class="hs-lamp" style="--x: 4%; --y: 8%"></span>

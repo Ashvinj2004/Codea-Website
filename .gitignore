@@ -25,3 +25,8 @@ Thumbs.db
 old-site-archive/
 mocks/
 
+
+# F1 hero video: the current file is a watermarked preview; add the clean, compressed one (and remove these
+# lines) when it arrives. Without the file the F1 slide falls back to its animated photo scene.
+public/video/f1.mp4
+public/video/f1-poster.jpg
