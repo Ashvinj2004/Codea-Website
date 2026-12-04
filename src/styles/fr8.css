@@ -79,6 +79,11 @@
   /* ---------- modules ---------- */
   .mod-visual { position: relative; padding: clamp(16px, 3vw, 36px); border-radius: var(--radius-xl); background: linear-gradient(150deg, var(--surface-2), var(--surface)); }
   .mod-visual .app { position: relative; }
+  /* a photo behind the screen: the screen floats over the scene */
+  .mod-visual.has-photo { overflow: hidden; isolation: isolate; background: var(--navy-deep); padding-top: clamp(120px, 15vw, 190px); }
+  .mod-visual-photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+  .mod-visual.has-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgb(7 22 41 / .45)); }
+  .mod-visual.has-photo .app { box-shadow: 0 24px 60px rgb(0 0 0 / .35); }
   .app-solo .app-main { min-height: 0; }
   .app-solo .kpis { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
 
@@ -357,6 +362,20 @@
   .wf-n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--cyan); color: #04252D; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
   .wf b { color: #fff; font-size: 16.5px; }
   .wf b + span { color: var(--on-navy-faint); font-size: 14px; line-height: 1.45; }
+  /* "How it works" steps come alive under the pointer: when it moves over the row the steps light up one after
+     another (--i is each step's position), and the step under the pointer lifts and glows.
+     The sweep runs on ::before and the lift uses transform, because the steps' own animation and translate belong
+     to the scroll reveal (.reveal, utilities layer), which would otherwise win. */
+  .wf li { transition: background-color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease); }
+  .wf li { isolation: isolate; }
+  .wf li::before { content: ""; position: absolute; z-index: -1; inset: -1px; border-radius: inherit; border: 1px solid rgb(34 203 235 / .8); background: rgb(34 203 235 / .1); box-shadow: 0 10px 30px -12px rgb(34 203 235 / .6); opacity: 0; pointer-events: none; }
+  .wf-n { transition: scale .25s var(--ease), box-shadow .25s var(--ease), background-color .25s var(--ease); }
+  .wf:hover li::before { animation: wf-sweep 1.1s var(--ease) calc(var(--i, 0) * .12s) backwards; }
+  @keyframes wf-sweep { 0%, 100% { opacity: 0; } 35% { opacity: 1; } }
+  .wf li:hover { transform: translateY(-6px); background-color: rgb(255 255 255 / .12); border-color: rgb(34 203 235 / .7); box-shadow: 0 16px 36px -14px rgb(0 0 0 / .6), 0 0 0 1px rgb(34 203 235 / .3); }
+  .wf li:hover .wf-n { scale: 1.15; background-color: var(--cyan-bright); box-shadow: 0 0 0 6px rgb(34 203 235 / .18); }
+  .wf li:hover::after { border-color: var(--cyan-bright); }
+  @media (prefers-reduced-motion: reduce) { .wf:hover li::before { animation: none; } .wf li:hover { transform: none; } }
   .wf li:not(:last-child)::after { content: ""; position: absolute; right: -9px; top: 38px; width: 6px; height: 6px; border-top: 2px solid rgb(255 255 255 / .35); border-right: 2px solid rgb(255 255 255 / .35); rotate: 45deg; }
 
   /* connected modules */

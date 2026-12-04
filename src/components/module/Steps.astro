@@ -12,7 +12,7 @@ const { m } = Astro.props;
       <p class="lead">Each step picks up where the last one finished, so nothing is typed twice.</p>
     </div>
     <ol class="wf" style={`--n:${m.steps.length}`}>
-      {m.steps.map((s, i) => <li class="reveal"><span class="wf-n">{i + 1}</span><b>{s.title}</b><span>{s.text}</span></li>)}
+      {m.steps.map((s, i) => <li class="reveal" style={`--i:${i}`}><span class="wf-n">{i + 1}</span><b>{s.title}</b><span>{s.text}</span></li>)}
     </ol>
   </div>
 </section>

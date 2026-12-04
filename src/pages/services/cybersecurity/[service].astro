@@ -103,7 +103,7 @@ const scopeCols = s.scope.items.length % 3 === 0 || s.scope.items.length === 5 ?
         <h2 class="h2" id="ap-title">Our approach, step by step</h2>
       </div>
       <ol class="wf" style={`--n:${s.approach.length}`}>
-        {s.approach.map((st, i) => <li class="reveal"><span class="wf-n">{i + 1}</span><b>{st.title}</b><span>{st.text}</span></li>)}
+        {s.approach.map((st, i) => <li class="reveal" style={`--i:${i}`}><span class="wf-n">{i + 1}</span><b>{st.title}</b><span>{st.text}</span></li>)}
       </ol>
     </div>
   </section>

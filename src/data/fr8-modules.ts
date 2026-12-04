@@ -5,7 +5,8 @@
  */
 import type { Screen } from './fr8';
 
-export type Group = { id: string; label: string; icon: string; title: string; text: string; points: string[]; screen: Screen };
+/** photo: optional image (path under src/assets/images/) shown behind the tab's screen illustration */
+export type Group = { id: string; label: string; icon: string; title: string; text: string; points: string[]; screen: Screen; photo?: string };
 export type Module = {
   slug: string;
   name: string;            // short name, used in breadcrumbs and cross-links
@@ -47,19 +48,19 @@ export const fr8Modules: Module[] = [
       ['HBL-0322', 'DOH → ADL', 'Sea', 'warn:Customs'], ['HAWB-7790', 'COK → DXB', 'Air', 'gray:Booked'] ] },
     heroNote: { icon: 'file-check', title: 'House BL issued', text: 'HBL-0318 · sent to consignee' },
     groups: [
-      { id: 'air-export', label: 'Air export', icon: 'plane-takeoff',
+      { id: 'air-export', label: 'Air export', icon: 'plane-takeoff', photo: 'photos/fr8-air.jpg',
         title: 'Air export, from collection to delivery',
         text: 'Keep total control of air export: collect cargo from the shipper, issue the air waybill, clear customs and deliver at destination, with every step on one job.',
         points: ['Freight quote and rate management', 'Job creation and air waybill generation', 'Collection from the consignor\'s premises', 'Pre-alerts and in-transit tracking', 'Automated duty and tax calculation', 'Customs clearance and EDI', 'Invoices and purchase bills', 'Delivery to the consignee at destination'],
         screen: { url: u('air/export'), title: 'Air export jobs', meta: 'This week', head: ['HAWB', 'Route', 'Pieces', 'Status'], rows: [
           ['HAWB-7781', 'LHR → JFK', '14', 'ok:Delivered'], ['HAWB-7790', 'COK → DXB', '6', 'info:Pre-alert sent'], ['HAWB-7794', 'JFK → COK', '22', 'warn:Customs hold'], ['HAWB-7801', 'ADL → LHR', '3', 'gray:Booked'] ] } },
-      { id: 'air-import', label: 'Air import', icon: 'plane-landing',
+      { id: 'air-import', label: 'Air import', icon: 'plane-landing', photo: 'photos/fr8-air.jpg',
         title: 'Air import, from booking to the consignee\'s door',
         text: 'Cover every air import activity from the shipper to the consignee: booking, consolidation, arrival notices, warehouse storage, customs clearance and local delivery.',
         points: ['Import booking and job creation', 'Consolidation and master documents', 'Cargo arrival notices (CAN)', 'Delivery orders', 'Warehouse and barcode link', 'Local transport link', 'Customs EDI and import clearance', 'Delivery tracking at the consignee'],
         screen: { url: u('air/import'), title: 'Air arrivals', meta: 'Today', head: ['MAWB', 'Flight', 'Houses', 'Status'], rows: [
           ['176-48213301', 'EK 532', '5', 'ok:CAN sent'], ['098-55120744', 'AI 934', '3', 'info:At warehouse'], ['157-22018895', 'QR 516', '8', 'warn:Duty pending'], ['125-90031277', 'BA 117', '2', 'gray:Expected'] ] } },
-      { id: 'sea-export', label: 'Sea export', icon: 'ship',
+      { id: 'sea-export', label: 'Sea export', icon: 'ship', photo: 'photos/fr8-sea.jpg',
         title: 'Sea export with consolidation and load planning',
         text: 'Run ocean export from rate and quote to bill of lading. Consolidate cargo, plan containers in 3D and keep customs, port handling and finance linked to every job.',
         points: ['Freight rate and quote management', 'CRM integration', 'Consolidation and B/L generation', '3D container visualization and selection', 'Container load plans and vessel schedules', 'Pre-alerts and cargo tracking', 'Port handling link', 'Customs clearance and EDI plug-ins'],
@@ -67,13 +68,13 @@ export const fr8Modules: Module[] = [
           { label: 'Volume used', value: '86%', note: '58.1 cbm' }, { label: 'Weight', value: '18.4 t', note: 'of 26.5 t' }, { label: 'Houses', value: '6', note: 'consolidated' } ],
           head: ['HBL', 'Shipper', 'Packages', 'Status'], rows: [
           ['HBL-0318', 'Atlantic Machinery', '24 crates', 'ok:Loaded'], ['HBL-0319', 'Harbor Foods', '60 cartons', 'ok:Loaded'], ['HBL-0320', 'Apex Imports', '12 pallets', 'info:Planned'] ] } },
-      { id: 'sea-import', label: 'Sea import', icon: 'anchor',
+      { id: 'sea-import', label: 'Sea import', icon: 'anchor', photo: 'photos/fr8-sea.jpg',
         title: 'Sea import with fewer calls and faster release',
         text: 'Give importers an efficient, cost-effective service. Master and house bills, arrival notices, delivery orders, clearance and local transport stay connected, so you can control costs and protect margins.',
         points: ['Sales-force management and order booking', 'Master bill of lading', 'Job creation and consolidation', 'Cargo arrival notices and delivery orders', 'Packing lists', 'Sea import clearance', 'Warehouse and local transport', 'Customs EDI and finance integration'],
         screen: { url: u('sea/import'), title: 'Arrivals', meta: 'Next 7 days', head: ['Container', 'Vessel', 'ETA', 'Status'], rows: [
           ['MAEU 771204', 'Maersk Kent', '09 Dec', 'warn:Customs'], ['CMAU 330918', 'CMA Rhone', '05 Dec', 'ok:Released'], ['MSCU 482113', 'MSC Aurora', '14 Dec', 'info:CAN scheduled'] ] } },
-      { id: 'customs', label: 'Customs clearance', icon: 'stamp',
+      { id: 'customs', label: 'Customs clearance', icon: 'stamp', photo: 'photos/logistics-port.jpg',
         title: 'Customs clearance for CHAs and shippers',
         text: 'Digitally manage the whole clearance process. File documents to any port from any customs location, with tariff listings, automatic duty calculation and verification before anything is submitted.',
         points: ['Air and sea, import and export clearance', 'Tariff and notification listing', 'Automatic duty calculation', 'Checklist and data verification before filing', 'CSV generation and data uploads', 'Standard forms, reports and letters', 'Real-time EDI interface', 'Linked to every forwarding module'],
@@ -104,7 +105,7 @@ export const fr8Modules: Module[] = [
       { q: 'Can we start with just the air freight module?', a: 'Yes. Forwarders who need it can run an FR8 module, such as air export, on its own. It still integrates with the other FR8 modules.' },
       { q: 'Can customers track their own shipments?', a: 'Yes. Customers log in to a secure tracking website and search by their reference, house or master waybill, bill of lading, container number or date range.' },
     ],
-    caseStudies: ['nova-cfs', 'wga-logistics'],
+    caseStudies: ['nova-cfs'],
     interests: ['Air freight', 'Sea freight', 'Customs clearance'],
   },
 
@@ -177,7 +178,7 @@ export const fr8Modules: Module[] = [
       { q: 'Can it send invoices to our accounting software?', a: 'Yes. FR8 generates invoices and can transfer them to your accounting software for book-keeping.' },
       { q: 'What hardware do dimensioners need?', a: 'FR8 works with non-proprietary scales, cameras and 3D scanners to capture weight, dimensions and photos of your freight.' },
     ],
-    caseStudies: ['nova-cfs', 'wga-logistics'],
+    caseStudies: ['nova-cfs'],
     interests: ['Warehouse', 'Foreign trade zones', 'Transport & dispatch'],
   },
 
@@ -245,7 +246,7 @@ export const fr8Modules: Module[] = [
       { q: 'Does it handle containers?', a: 'Yes, including container allocation, inland movement and container dispatch.' },
       { q: 'What about fleet maintenance?', a: 'Add Codea iFleet for maintenance, parts, work orders and fuel management.' },
     ],
-    caseStudies: ['nova-cfs', 'wga-logistics'],
+    caseStudies: ['nova-cfs'],
     extend: { icon: 'gauge', title: 'Codea iFleet fleet management', text: 'Maintenance, parts, work orders and fuel for your vehicles.', href: '/solutions/fleet-management-software/' },
     interests: ['Transport & dispatch', 'Warehouse'],
   },

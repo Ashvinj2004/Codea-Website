@@ -1,5 +1,6 @@
 ---
-/** FR8 module page: how the module connects to the rest of FR8, plus related case studies. */
+/** FR8 module page: how the module connects to the rest of FR8, then FR8 case studies, an optional article and the
+    NCFS news (WGA is not listed: its project was a mobile app, not FR8). */
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { fr8Modules, type Module } from '../../data/fr8-modules';
@@ -48,7 +49,7 @@ const cases = allCases.filter((c) => m.caseStudies.includes(c.slug));
       <h3 class="h3">Customers and resources</h3>
       <a class="link-arrow" href="/case-studies/">All case studies<Icon name="arrow-right" /></a>
     </div>
-    <ul class="grid g-3">
+    <ul class:list={['grid', m.article ? 'g-3' : 'g-2']}>
       {cases.map((c) => (
         <li class="reveal">
           <a class="card case" href={`/case-studies/${c.slug}/`}>
@@ -73,6 +74,16 @@ const cases = allCases.filter((c) => m.caseStudies.includes(c.slug));
           </a>
         </li>
       )}
+      <li class="reveal">
+        <a class="card case case-news" href="/insights/news/">
+          <div class="case-body">
+            <span class="tag tag-cyan">News</span>
+            <b>Codea enables digital transformation for NCFS Freight &amp; Logistics</b>
+            <p>A strategic tie-up with an air and ocean freight leader to digitize IT operations, including system re-engineering, infrastructure and applications.</p>
+            <span class="link-arrow">Read the announcement<Icon name="arrow-right" /></span>
+          </div>
+        </a>
+      </li>
     </ul>
   </div>
 </section>

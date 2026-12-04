@@ -111,7 +111,7 @@ const offerCols = s.offer.items.length % 3 === 0 ? 'g-3' : 'g-4';
         <h2 class="h2" id="process-title">From first conversation to long-term support</h2>
       </div>
       <ol class="wf" style={`--n:${s.steps.length}`}>
-        {s.steps.map((st, i) => <li class="reveal"><span class="wf-n">{i + 1}</span><b>{st.title}</b><span>{st.text}</span></li>)}
+        {s.steps.map((st, i) => <li class="reveal" style={`--i:${i}`}><span class="wf-n">{i + 1}</span><b>{st.title}</b><span>{st.text}</span></li>)}
       </ol>
     </div>
   </section>
