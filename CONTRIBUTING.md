@@ -108,6 +108,9 @@ area stylesheet imported by the page. Use `Base` as the layout and `Breadcrumbs`
   inconsistent; add a new selector to the shared list instead.
 - **No decorative grid or dot patterns** in backgrounds. Use plain surfaces, the soft colour glows already in the
   hero styles, or a real photograph.
+- **Section spacing is automatic.** Wrap each band in `.section` (full) or `.section-tight`. When two white bands
+  meet, `global.css` drops the second one's top padding so the gaps don't stack; a band with its own background
+  needs a `bg-…` class (or to be added to that rule's exclusions) to keep both paddings.
 - Mobile breakpoints are `max-width: 1080px` (tablet) and `max-width: 760px` (phone). Check 375px, 768px and
   1024px widths: nothing may scroll sideways, and a lone last card in a grid should span the row.
 

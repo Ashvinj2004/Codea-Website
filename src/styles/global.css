@@ -66,7 +66,7 @@
     --container: 1200px;
     --gutter: clamp(16px, 4vw, 24px);
     --header-h: 72px;
-    --section-y: clamp(64px, 9vw, 112px);
+    --section-y: clamp(56px, 7.5vw, 96px);
     --ease: cubic-bezier(.2, .7, .2, 1);
   }
 }
@@ -431,6 +431,12 @@
   @media (prefers-reduced-motion: reduce) {
     .btn:hover, :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):hover { transform: none; translate: none; }
   }
+
+  /* Vertical rhythm: when two white sections meet, both paddings would stack into one big empty band (up to
+     184px). The second section drops its top padding, so the gap is the first one's bottom padding. The same
+     applies after the light page heroes, which fade to white. Sections with their own background keep both. */
+  :is(.section, .section-tight, .cs-hero, .in-hero, .sv-hero, .ct-hero):not([class*="bg-"], .flagship, .fr8-navy)
+    + :is(.section, .section-tight):not([class*="bg-"], .flagship, .fr8-navy) { padding-top: 0; }
 
   /* Scroll-driven reveal: pure CSS, no JavaScript. Browsers without support show content immediately. */
   @supports (animation-timeline: view()) {
