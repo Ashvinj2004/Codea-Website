@@ -2,13 +2,21 @@
 /**
  * FR8 page: the seven core modules as a compact grid of cards (each links to its detailed module page where
  * one exists), then the smaller modules and the iFleet / PMIS extensions. The platform map above links to the
- * cards by id (#mod-air …). The warehouse card carries a photo as a trial; remove `photo` to go back.
+ * cards by id (#mod-air …). Each card has a photo from the old site (`photos` below).
  */
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { modules, more } from '../../data/fr8';
 import { img } from '../../data/site';
-const photos: Record<string, string> = { wms: 'photos/fr8-warehouse.jpg' };
+const photos: Record<string, string> = {
+  air: 'photos/fr8-air.jpg',
+  sea: 'photos/fr8-sea.jpg',
+  customs: 'photos/logistics-port.jpg',
+  wms: 'photos/fr8-warehouse.jpg',
+  tms: 'photos/fr8-transport.jpg',
+  cfs: 'photos/fr8-cfs.jpg',
+  track: 'photos/fr8-tracking.jpg',
+};
 ---
 <section class="section" id="modules" aria-labelledby="modules-title">
   <div class="container">

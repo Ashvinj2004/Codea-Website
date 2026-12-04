@@ -100,6 +100,9 @@
   .mod-grid > li:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
   .mod-grid > li:last-child:nth-child(3n+1) .mod-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; column-gap: 32px; }
   .mod-grid > li:last-child:nth-child(3n+1) .check-list { grid-column: 2; grid-row: 1 / span 3; }
+  /* the wide last card puts its photo on the left */
+  .mod-grid > li:last-child:nth-child(3n+1) .mod-card.has-photo { flex-direction: row; }
+  .mod-grid > li:last-child:nth-child(3n+1) .has-photo .mod-photo { flex: 0 0 33.5%; aspect-ratio: auto; }
   .more { margin-top: clamp(64px, 8vw, 104px); padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--border); scroll-margin-top: calc(var(--header-h) + 80px); }
   .more .h3 { margin-bottom: 28px; }
   .more-item { display: flex; gap: 16px; }
@@ -243,6 +246,8 @@
   @media (max-width: 760px) {
     .mod-grid { grid-template-columns: minmax(0, 1fr); }
     .mod-grid > li:last-child:nth-child(3n+1) .mod-body { display: flex; }
+    .mod-grid > li:last-child:nth-child(3n+1) .mod-card.has-photo { flex-direction: column; }
+    .mod-grid > li:last-child:nth-child(3n+1) .has-photo .mod-photo { aspect-ratio: 16 / 7; }
     .fr8-facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .fr8-hero-visual .float-card { display: none; }
     .fr8-hero-visual .app-body { grid-template-columns: minmax(0, 1fr); }
