@@ -6,12 +6,14 @@
  * (styles and timings in src/styles/home-hero.css; the slideshow itself is carousels() in src/scripts/site.ts).
  * Layers are positioned in percent of the 1920 × 950 photo, so they stay locked to it at any screen size.
  * - port: the container ship (cut out) sails toward the viewer; the sun glows
- * - cybersecurity: a penetration-test panel scans, then its findings flip from Open to Fixed
- * - F1 car: the car (cut out) drives a little forward under flickering floodlights
+ * - cybersecurity: over a drifting circuit-board photo, a penetration-test panel scans, then its findings flip
+ *   from Open to Fixed
+ * - F1 car: the car (cut out, rims motion-blurred, spokes spinning) drives a little forward over the track, which
+ *   has the car painted out underneath; the floodlights flicker
  * - retail: the kiosk screen shows a real interaction: tap, selection, then an "added to your order" bar
  * - autonomous car: a scan sweeps the windscreen and detection boxes lock onto the vehicles ahead
- * - footballer: a slow bicycle kick: his raised leg (its own cut-out) swings from the hip into the ball, his body
- *   moves only a little, and the ball, in shot the whole time, is nudged away spinning; the floodlights flicker
+ * - footballer: a slow-motion bicycle kick that ends the moment his foot meets the ball: his raised leg (its own
+ *   cut-out) swings from the hip, his body moves only a little, and the ball turns slowly in shot
  * Cut-outs were made from the photos with OpenCV (GrabCut from a traced outline); the football background has
  * the player and ball painted out underneath them; the player is split into leg and body layers. Nothing animates with reduced motion or without JavaScript.
  * Photos come from the old site's homepage banners (Codea holds the licence). Copy from their captions.
@@ -67,6 +69,7 @@ const bg = (path: string, first = false) => ({ src: img(path), alt: '', widths: 
 
           {s.id === 'cyber' && (
             <div class="hs-scene hs-scene-plain" aria-hidden="true">
+              <Image class="hs-circuit" src={img('hero/cyber-circuit.jpg')} alt="" widths={[960, 1920]} sizes="100vw" />
               <div class="hs-scan">
                 <div class="hs-scan-head"><b>Penetration test · customer portal</b><span class="hs-scan-pill">Retesting</span></div>
                 <ul>
@@ -86,12 +89,16 @@ const bg = (path: string, first = false) => ({ src: img(path), alt: '', widths: 
 
           {s.id === 'f1' && (
             <div class="hs-scene" style="--fx: 55%" aria-hidden="true">
-              <Image class="hs-bg" {...bg('hero/f1-track.jpg')} />
+              <Image class="hs-bg" {...bg('hero/f1-track-empty.jpg')} />
               <span class="hs-lamp" style="--x: 4%; --y: 8%"></span>
               <span class="hs-lamp" style="--x: 43.5%; --y: 11%; --d: .4s"></span>
               <span class="hs-lamp" style="--x: 52%; --y: 1%; --d: .9s"></span>
               <span class="hs-lamp" style="--x: 72.6%; --y: 33.7%; --d: .2s"></span>
-              <Image class="hs-car" src={img('hero/f1-car.png')} alt="" widths={[760, 1200]} sizes="60vw" />
+              <div class="hs-car">
+                <Image src={img('hero/f1-car.png')} alt="" widths={[760, 1200]} sizes="60vw" />
+                <span class="hs-rim" style="--x: 41.9%; --y: 69.57%; --d: 10.51%; --r: -6deg; --k: .725"></span>
+                <span class="hs-rim" style="--x: 2.1%; --y: 48.2%; --d: 8.15%; --r: -4deg; --k: .452"></span>
+              </div>
             </div>
           )}
 
@@ -130,8 +137,6 @@ const bg = (path: string, first = false) => ({ src: img(path), alt: '', widths: 
               <span class="hs-lamp" style="--x: 92%; --y: 35.8%; --d: .8s"></span>
               <Image class="hs-leg" src={img('hero/football-leg.png')} alt="" width={107} />
               <Image class="hs-body" src={img('hero/football-body.png')} alt="" widths={[480, 760]} sizes="30vw" />
-              <span class="hs-flash"></span>
-              <span class="hs-spray"></span>
               <Image class="hs-ball" src={img('hero/football-ball.png')} alt="" width={146} />
             </div>
           )}
