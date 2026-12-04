@@ -207,6 +207,7 @@ export const testimonials: Testimonial[] = [
     name: 'Nelli Nosrati',
     org: 'Tangent Inc',
     logo: C('tangent-new.png'),
+    photo: img('testimonials/nelli-nosrati.jpg'), // from the old site; Codea confirmed it is her (2026-12-04)
     highlight: { value: '10 years', label: 'working with Codea' },
   },
   {
