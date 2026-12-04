@@ -49,11 +49,11 @@ const cases = allCases.filter((c) => m.caseStudies.includes(c.slug));
       <h3 class="h3">Customers and resources</h3>
       <a class="link-arrow" href="/case-studies/">All case studies<Icon name="arrow-right" /></a>
     </div>
-    <ul class:list={['grid', m.article ? 'g-3' : 'g-2']}>
+    <ul class="res-stack">
       {cases.map((c) => (
         <li class="reveal">
-          <a class="card case" href={`/case-studies/${c.slug}/`}>
-            <div class="case-img"><Image src={c.img} alt="" width={720} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 400px" /></div>
+          <a class="card case case-wide" href={`/case-studies/${c.slug}/`}>
+            <div class="case-img"><Image src={c.img} alt="" width={720} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 560px" /></div>
             <div class="case-body">
               <span class="tag">{c.tag}</span>
               <b>{c.title}</b>
@@ -65,21 +65,23 @@ const cases = allCases.filter((c) => m.caseStudies.includes(c.slug));
       ))}
       {m.article && (
         <li class="reveal">
-          <a class="card case case-news" href={m.article.href}>
+          <a class="card case case-news case-strip" href={m.article.href}>
             <div class="case-body">
               <span class="tag tag-cyan">{m.article.tag}</span>
-              <b>{m.article.title}</b>
+              <div class="case-text"><b>{m.article.title}</b></div>
               <span class="link-arrow">Read the article<Icon name="arrow-right" /></span>
             </div>
           </a>
         </li>
       )}
       <li class="reveal">
-        <a class="card case case-news" href="/insights/news/">
+        <a class="card case case-news case-strip" href="/insights/news/">
           <div class="case-body">
             <span class="tag tag-cyan">News</span>
-            <b>Codea enables digital transformation for NCFS Freight &amp; Logistics</b>
-            <p>A strategic tie-up with an air and ocean freight leader to digitize IT operations, including system re-engineering, infrastructure and applications.</p>
+            <div class="case-text">
+              <b>Codea enables digital transformation for NCFS Freight &amp; Logistics</b>
+              <p>A strategic tie-up with an air and ocean freight leader to digitize IT operations, including system re-engineering, infrastructure and applications.</p>
+            </div>
             <span class="link-arrow">Read the announcement<Icon name="arrow-right" /></span>
           </div>
         </a>

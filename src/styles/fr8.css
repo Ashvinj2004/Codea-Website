@@ -91,10 +91,10 @@
   }
   .mod-visual .app {
     position: relative; font-size: 13px;
-    box-shadow: 0 0 0 1px rgb(15 30 51 / .07), 0 2px 4px rgb(15 30 51 / .05), 0 16px 32px -12px rgb(15 30 51 / .18), 0 44px 90px -24px rgb(15 30 51 / .34);
+    box-shadow: 0 0 0 1px rgb(15 30 51 / .07), 0 2px 6px rgb(15 30 51 / .05), 0 18px 36px -14px rgb(15 30 51 / .2);
     transition: translate .35s var(--ease), box-shadow .35s var(--ease);
   }
-  .mod-visual:hover .app { translate: 0 -6px; box-shadow: 0 0 0 1px rgb(15 30 51 / .08), 0 2px 4px rgb(15 30 51 / .05), 0 22px 40px -12px rgb(15 30 51 / .22), 0 56px 110px -24px rgb(15 30 51 / .40); }
+  .mod-visual:hover .app { translate: 0 -4px; box-shadow: 0 0 0 1px rgb(15 30 51 / .08), 0 4px 10px rgb(15 30 51 / .06), 0 24px 44px -16px rgb(15 30 51 / .26); }
   .mod-visual .app-bar { height: 40px; padding-inline: 14px; }
   .mod-visual .app-bar i { width: 11px; height: 11px; }
   .mod-visual .app-url { height: 24px; font-size: 12.5px; max-width: 340px; }
@@ -239,7 +239,17 @@
 
   /* ---------- customers ---------- */
   .case-news { --hover-bg: #183A63; background: var(--navy); border-color: var(--navy); color: #fff; }
-  .case-news .case-body { height: 100%; justify-content: flex-end; }
+  /* case study + news (FR8 page and module pages): the case study as one wide card with its photo on the left,
+     news and articles as slim strips underneath, so no card is stretched into empty space */
+  .res-stack { display: grid; gap: 16px; }
+  .case-wide { flex-direction: row; }
+  .case-wide .case-img { flex: 0 0 46%; aspect-ratio: auto; min-height: 280px; }
+  .case-wide .case-body { padding: clamp(24px, 3.5vw, 44px); justify-content: center; }
+  .case-wide .case-body b { font-size: clamp(20px, 2vw, 24px); }
+  .case-wide .case-body .link-arrow { margin-top: 8px; }
+  .case-strip .case-body { flex-direction: row; align-items: center; gap: clamp(16px, 3vw, 32px); padding: clamp(20px, 2.5vw, 28px) clamp(20px, 3vw, 36px); }
+  .case-strip .case-text { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .case-strip .case-body .link-arrow { margin: 0; padding: 0; white-space: nowrap; }
   .case-news .case-body p { color: var(--on-navy-muted); }
   .case-news .link-arrow { color: var(--on-navy-accent); }
 
@@ -440,6 +450,9 @@
     .wf li::after { display: none; }
   }
   @media (max-width: 760px) {
+    .case-wide { flex-direction: column; }
+    .case-wide .case-img { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
+    .case-strip .case-body { flex-direction: column; align-items: flex-start; }
     .cap-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
     .cap-tab { white-space: nowrap; }
     .wf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
