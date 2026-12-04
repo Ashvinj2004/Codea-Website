@@ -442,6 +442,8 @@
   .conn-erp { --hover-bg: #183A63; background: var(--navy); border-color: var(--navy); color: #fff; }
   .conn-erp small { color: var(--on-navy-faint); }
   .conn-erp > .icon { color: var(--on-navy-muted); }
+  /* the optional "extend with" card (e.g. iFleet) takes its own full-width row instead of sitting alone under the grid */
+  .conn-extend { grid-column: 1 / -1; }
   .rel-head { margin-top: clamp(56px, 7vw, 88px); align-items: center; }
 
   @media (max-width: 1080px) {

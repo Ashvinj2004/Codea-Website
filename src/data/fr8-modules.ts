@@ -213,7 +213,7 @@ export const fr8Modules: Module[] = [
       { id: 'execute', label: 'Pickup to delivery', icon: 'navigation',
         title: 'Pickup to delivery, with everyone informed',
         text: 'Follow every stop from pickup to delivery. SMS and email updates keep customers and staff informed, and office teams can reach drivers in the field easily.',
-        points: ['Pickup, stops and delivery', 'Inland movement management', 'Container dispatch: order, load and air', 'SMS and email updates for every stakeholder', 'Easy contact between office and field staff', 'Monitor and control services performed'],
+        points: ['Pickup, stops and delivery', 'Inland movement management', 'Order, load and air dispatch for containers', 'SMS and email updates for every stakeholder', 'Easy contact between office and field staff', 'Monitor and control services performed'],
         screen: { url: u('dispatch/TRP-5520'), title: 'Trip TRP-5520', meta: 'R. Menon · KL-07 4421', head: ['Stop', 'Place', 'Time', ''], rows: [
           ['Pickup', 'CFS bay 4', '09:12', 'ok:Done'], ['Gate out', 'CFS', '09:31', 'ok:Done'], ['Drop', 'Warehouse WH-2', 'ETA 10:05', 'info:En route'] ] } },
       { id: 'bill', label: 'Billing & reports', icon: 'receipt',
@@ -284,7 +284,7 @@ export const fr8Modules: Module[] = [
       { id: 'release', label: 'Release & dispatch', icon: 'truck',
         title: 'Clear, release and move containers without delays',
         text: 'Clear containers from the station and manage devanning and returns, inland movements, stops and dispatch, with load planning and cost management by region.',
-        points: ['Container clearance and release', 'Devanning and return management', 'Container dispatch: order, load and air', 'Inland movement and stop management', 'Driver activity management', 'Load planning and cost by region'],
+        points: ['Container clearance and release', 'Devanning and return management', 'Order, load and air dispatch for containers', 'Inland movement and stop management', 'Driver activity management', 'Load planning and cost by region'],
         screen: { url: u('cfs/release'), title: 'Release queue', meta: 'Today', head: ['Container', 'Consignee', 'Docs', 'Status'], rows: [
           ['MSCU 482113', 'Malabar Eng.', 'Complete', 'ok:Released'], ['CMAU 330918', 'Delta Retail', 'DO pending', 'warn:Waiting'], ['SEGU 778134', 'Harbor Foods', 'Complete', 'info:Scheduled'] ] } },
       { id: 'aux', label: 'Auctions & auxiliary', icon: 'gavel',

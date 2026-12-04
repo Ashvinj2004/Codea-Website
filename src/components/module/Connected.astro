@@ -35,7 +35,7 @@ const cases = allCases.filter((c) => m.caseStudies.includes(c.slug));
         </li>
       ))}
       {m.extend && (
-        <li>
+        <li class="conn-extend">
           <a class="conn-card" href={m.extend.href}>
             <span class="ico ico-coral"><Icon name={m.extend.icon} /></span>
             <span><b>{m.extend.title}</b><small>{m.extend.text}</small></span>
