@@ -4,13 +4,15 @@
    at any screen size. The visible slide gets .is-active from carousels() in site.ts, which starts its text and
    scene animations (all about 7 s, one slide's length). Default (inactive) states match the original photo. */
 @layer sections {
-  .hs { --hs-h: clamp(560px, 80vh, 720px); position: relative; background: var(--navy-deep); color: #fff; overflow: hidden; }
+  /* height follows the photos' 1920 × 950 shape (49.5vw), within the screen height, so little gets cropped */
+  .hs { --hs-h: clamp(560px, min(49.5vw, 84vh), 800px); position: relative; background: var(--navy-deep); color: #fff; overflow: hidden; }
   .hs-track { contain: paint; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; transition: opacity .3s var(--ease); }
   .hs-track::-webkit-scrollbar { display: none; }
   .hs-track[data-wrapping] { opacity: 0; }
   .hs-slide { position: relative; flex: 0 0 100%; height: var(--hs-h); scroll-snap-align: start; overflow: hidden; display: flex; align-items: center; isolation: isolate; }
 
-  .hs-scene { position: absolute; z-index: -2; top: 50%; left: var(--fx, 50%); width: max(100%, calc(var(--hs-h) * 1920 / 950)); aspect-ratio: 1920 / 950; translate: calc(var(--fx, 50%) * -1) -50%; }
+  /* --fx / --fy choose which part of the photo stays in view when it is cropped (like object-position) */
+  .hs-scene { position: absolute; z-index: -2; top: var(--fy, 50%); left: var(--fx, 50%); width: max(100%, calc(var(--hs-h) * 1920 / 950)); aspect-ratio: 1920 / 950; translate: calc(var(--fx, 50%) * -1) calc(var(--fy, 50%) * -1); }
   .hs-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   /* readable text: darken the left side (bottom on phones) */
   .hs-slide::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(7 22 41 / .92) 0%, rgb(7 22 41 / .78) 34%, rgb(7 22 41 / .2) 62%, transparent 80%); }
@@ -30,12 +32,9 @@
   @keyframes hs-rise { from { opacity: 0; translate: 0 18px; } }
 
   /* ---------- cybersecurity slide: a penetration-test panel (no photo) ---------- */
-  .hs-scene-plain { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; translate: none; background: var(--navy-deep); }
-  /* textured background: the old site's circuit-board photo, darkened and tinted, drifting slowly */
-  .hs-circuit { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; opacity: .55; }
-  .hs-scene-plain::after { content: ""; position: absolute; inset: 0; background: radial-gradient(800px 480px at 72% 45%, rgb(4 173 206 / .22), transparent 65%), radial-gradient(600px 380px at 100% 100%, rgb(241 88 93 / .16), transparent 60%), linear-gradient(90deg, rgb(7 22 41 / .85), rgb(7 22 41 / .35) 60%, rgb(7 22 41 / .55)); }
-  .hs-slide.is-active .hs-circuit { animation: hs-circuit 7s linear both; }
-  @keyframes hs-circuit { from { scale: 1.08; translate: 1.5% 0; } to { scale: 1; translate: 0 0; } }
+  /* navy with soft cyan and coral glows, plus a fine film-grain texture so it doesn't look flat */
+  .hs-scene-plain { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; translate: none; background: radial-gradient(900px 520px at 75% 40%, rgb(4 173 206 / .24), transparent 62%), radial-gradient(700px 420px at 95% 100%, rgb(241 88 93 / .17), transparent 60%), radial-gradient(600px 400px at 0% 0%, rgb(34 203 235 / .08), transparent 60%), var(--navy-deep); }
+  .hs-scene-plain::after { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 180px 180px; opacity: .09; mix-blend-mode: screen; }
   .hs-cyber::before { background: linear-gradient(90deg, rgb(7 22 41 / .6), transparent 55%); }
   .hs-scan { position: absolute; z-index: 1; right: 5%; top: 50%; translate: 0 -50%; overflow: hidden; width: min(560px, 42%); padding: 28px; border-radius: var(--radius-lg); background: rgb(255 255 255 / .96); color: var(--text); box-shadow: 0 30px 70px rgb(0 0 0 / .45); }
   .hs-scan-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); font-size: 16.5px; }
@@ -61,9 +60,6 @@
   .hs-slide.is-active .hs-beam { animation: hs-beam 1.4s ease-in-out both; }
   @keyframes hs-beam { 0% { opacity: 1; translate: 0 -60px; } 100% { opacity: 1; translate: 0 340px; } }
 
-  /* gentle camera push-in on every photo scene (the whole scene, so cut-outs stay aligned) */
-  .hs-slide.is-active .hs-scene:not(.hs-scene-plain) { animation: hs-drift 7s linear both; }
-  @keyframes hs-drift { from { scale: 1.06; } to { scale: 1; } }
 
   /* ---------- 1. port: the ship sails toward the viewer, the sun glows ---------- */
   .hs-ship { position: absolute; left: 64.11%; top: 45.79%; width: 17.08%; height: auto; transform-origin: 78% 6%; }

@@ -6,8 +6,7 @@
  * (styles and timings in src/styles/home-hero.css; the slideshow itself is carousels() in src/scripts/site.ts).
  * Layers are positioned in percent of the 1920 × 950 photo, so they stay locked to it at any screen size.
  * - port: the container ship (cut out) sails toward the viewer; the sun glows
- * - cybersecurity: over a drifting circuit-board photo, a penetration-test panel scans, then its findings flip
- *   from Open to Fixed
+ * - cybersecurity: on navy with a fine grain, a penetration-test panel scans, then its findings flip Open to Fixed
  * - F1 car: the car (cut out, rims motion-blurred, spokes spinning) drives a little forward over the track, which
  *   has the car painted out underneath; the floodlights flicker
  * - retail: the kiosk screen shows a real interaction: tap, selection, then an "added to your order" bar
@@ -69,7 +68,6 @@ const bg = (path: string, first = false) => ({ src: img(path), alt: '', widths: 
 
           {s.id === 'cyber' && (
             <div class="hs-scene hs-scene-plain" aria-hidden="true">
-              <Image class="hs-circuit" src={img('hero/cyber-circuit.jpg')} alt="" widths={[960, 1920]} sizes="100vw" />
               <div class="hs-scan">
                 <div class="hs-scan-head"><b>Penetration test · customer portal</b><span class="hs-scan-pill">Retesting</span></div>
                 <ul>
@@ -129,7 +127,7 @@ const bg = (path: string, first = false) => ({ src: img(path), alt: '', widths: 
           )}
 
           {s.id === 'football' && (
-            <div class="hs-scene" style="--fx: 62%" aria-hidden="true">
+            <div class="hs-scene" style="--fx: 62%; --fy: 0%" aria-hidden="true">
               <Image class="hs-bg" {...bg('hero/football-bg.jpg')} />
               <span class="hs-lamp" style="--x: 12%; --y: 42%"></span>
               <span class="hs-lamp" style="--x: 22.4%; --y: 42%; --d: .5s"></span>
