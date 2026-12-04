@@ -176,6 +176,8 @@
   .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
   .link-arrow { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--accent); font-size: 15px; }
   .link-arrow .icon { width: 16px; height: 16px; transition: translate .2s var(--ease); }
+  a.link-arrow { transition: color .2s var(--ease); }
+  a.link-arrow:hover { color: var(--navy); }
   .link-arrow:hover .icon, a:hover > .link-arrow .icon { translate: 3px 0; }
 
   /* utility bar */

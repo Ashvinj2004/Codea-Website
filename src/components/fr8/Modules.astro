@@ -1,8 +1,14 @@
 ---
-/** FR8 page: module cards with links to the module pages. */
+/**
+ * FR8 page: the seven core modules as a compact grid of cards (each links to its detailed module page where
+ * one exists), then the smaller modules and the iFleet / PMIS extensions. The platform map above links to the
+ * cards by id (#mod-air …). The warehouse card carries a photo as a trial; remove `photo` to go back.
+ */
+import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import AppScreen from '../AppScreen.astro';
 import { modules, more } from '../../data/fr8';
+import { img } from '../../data/site';
+const photos: Record<string, string> = { wms: 'photos/fr8-warehouse.jpg' };
 ---
 <section class="section" id="modules" aria-labelledby="modules-title">
   <div class="container">
@@ -12,26 +18,29 @@ import { modules, more } from '../../data/fr8';
       <p class="lead">Each module works on its own and shares data with the rest of FR8, so operations, documents and accounts stay in step.</p>
     </div>
 
-    <ol class="mod-index" aria-label="Modules on this page">
-      {modules.map((m, i) => <li><a href={`#mod-${m.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{m.eyebrow}</a></li>)}
-    </ol>
-
-    <div class="mods">
-      {modules.map((m, i) => (
-        <article class="mod reveal" id={`mod-${m.id}`} aria-labelledby={`mod-${m.id}-t`}>
-          <div class="mod-copy">
-            <span class="mod-num"><span class="ico ico-navy"><Icon name={m.icon} /></span>{String(i + 1).padStart(2, '0')} · {m.eyebrow}</span>
-            <h3 class="h3" id={`mod-${m.id}-t`}>{m.title}</h3>
-            <p>{m.text}</p>
-            <ul class="mod-points">{m.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
-            {m.link && <a class="link-arrow" href={m.link.href}>{m.link.label}<Icon name="arrow-right" /></a>}
-          </div>
-          <div class="mod-visual">
-            <AppScreen screen={m.screen} label={`Illustration of the Codea FR8 ${m.eyebrow.toLowerCase()} screen: ${m.screen.title}`} />
-          </div>
-        </article>
-      ))}
-    </div>
+    <ul class="mod-grid">
+      {modules.map((m) => {
+        const photo = photos[m.id];
+        const body = (
+          <>
+            {photo && <div class="mod-photo"><Image src={img(photo)} alt="" width={640} widths={[400, 640]} sizes="(max-width: 760px) 100vw, 380px" /></div>}
+            <div class="mod-body">
+              <span class="mod-eyebrow"><span class="ico ico-navy"><Icon name={m.icon} /></span>{m.eyebrow}</span>
+              <h3 class="h4" id={`mod-${m.id}-t`}>{m.title}</h3>
+              <ul class="check-list">{m.points.slice(0, 3).map((p) => <li><Icon name="check" />{p}</li>)}</ul>
+              {m.link && <span class="link-arrow">{m.link.label}<Icon name="arrow-right" /></span>}
+            </div>
+          </>
+        );
+        return (
+          <li class="reveal" id={`mod-${m.id}`}>
+            {m.link
+              ? <a class:list={['card', 'mod-card', { 'has-photo': photo }]} href={m.link.href} aria-labelledby={`mod-${m.id}-t`}>{body}</a>
+              : <div class:list={['card', 'mod-card', { 'has-photo': photo }]}>{body}</div>}
+          </li>
+        );
+      })}
+    </ul>
 
     <div class="more" id="more">
       <h3 class="h3">Also in Codea FR8</h3>

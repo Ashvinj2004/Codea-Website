@@ -1,9 +1,9 @@
 ---
-/** FR8 page: customer logos and FR8 case study cards. */
+/** FR8 page: the Codea FR8 case study (Nova CFS) and the NCFS news. WGA is left out: its project was a mobile app, not FR8. */
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { caseStudies } from '../../data/cases';
-const picks = caseStudies.filter((c) => c.slug === 'nova-cfs' || c.slug === 'wga-logistics');
+const picks = caseStudies.filter((c) => c.slug === 'nova-cfs');
 ---
 <section class="section bg-surface" id="customers" aria-labelledby="cust-title">
   <div class="container">
@@ -14,7 +14,7 @@ const picks = caseStudies.filter((c) => c.slug === 'nova-cfs' || c.slug === 'wga
       </div>
       <a class="link-arrow" href="/case-studies/">All case studies<Icon name="arrow-right" /></a>
     </div>
-    <ul class="grid g-3">
+    <ul class="grid g-2 fr8-cases">
       {picks.map((c) => (
         <li class="reveal">
           <a class="card case" href={`/case-studies/${c.slug}/`}>

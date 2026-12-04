@@ -54,6 +54,12 @@ anything unconfirmed is either left out or marked in the code with `TODO_CONFIRM
 - [ ] Carrier integrations (shipping lines, airlines)? Not mentioned anywhere yet
 - [ ] Module pages: anything to add or remove in the feature lists for forwarding, WMS, transport and CFS?
 
+### Codea FR8 page (reviewed 2026-12-04)
+- [ ] Trial: the Warehouse management card has a photo, the other module cards don't. Keep photos on all cards,
+      or remove this one? (`photos` map at the top of `src/components/fr8/Modules.astro`.)
+- [ ] "Read the announcement" on the NCFS news card goes to `/insights/news/`, which isn't built yet.
+- [ ] New FR8 brochure (the download is still the old one with old contact details).
+
 ### Cybersecurity
 The hub and six service pages use what the old site's security pages say. Please check these claims:
 - [ ] In-house 24/7 SOC, or delivered with a partner? (The SOC page says "our security operations team" and 24/7, as the old site did.)

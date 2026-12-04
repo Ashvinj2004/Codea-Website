@@ -1,5 +1,6 @@
 ---
-/** FR8 page: product tour, a vertical tab list that swaps the screen illustration. */
+/** FR8 page: product tour, a vertical tab list that swaps the screen illustration, then whatever is passed in
+    the slot (the documents panel). */
 import Icon from '../Icon.astro';
 import { tour } from '../../data/fr8';
 const bar = (url: string) => `<div class="app-bar"><i></i><i></i><i></i><div class="app-url">${url}</div></div>`;
@@ -9,7 +10,7 @@ const bar = (url: string) => `<div class="app-bar"><i></i><i></i><i></i><div cla
     <div class="section-head">
       <span class="eyebrow">Product tour</span>
       <h2 class="h2" id="tour-title">Follow one shipment through Codea FR8</h2>
-      <p class="lead">Six steps, one record. Select a step, or let the tour play.</p>
+      <p class="lead">Six steps, one record, from booking to billing without re-entering data. Select a step, or let the tour play.</p>
     </div>
 
     <div class="tour" data-tabs data-autoplay="6500">
@@ -179,5 +180,6 @@ const bar = (url: string) => `<div class="app-bar"><i></i><i></i><i></i><div cla
       </div>
     </div>
     <p class="tour-note"><Icon name="info" />Illustrative screens with sample data.</p>
+    <slot /> <!-- the documents panel (fr8/Documents.astro) -->
   </div>
 </section>

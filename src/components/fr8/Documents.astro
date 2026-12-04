@@ -1,35 +1,13 @@
 ---
-/** FR8 page: documents FR8 produces (bills of lading, invoices…) with the brochure download. */
-import Icon from '../Icon.astro';
+/** FR8 page: the documents FR8 generates. Shown inside the product tour section (fr8/Tour.astro's slot). */
 import { documents } from '../../data/fr8';
-const flow = [
-  { icon: 'clipboard-list', title: 'Booking', text: 'Rate, quote and booking captured once' },
-  { icon: 'file-text', title: 'Documents', text: 'Waybills, BLs and manifests generated' },
-  { icon: 'stamp', title: 'Customs', text: 'Filed with duty calculated' },
-  { icon: 'warehouse', title: 'Operations', text: 'Warehouse, CFS and transport tasks' },
-  { icon: 'map-pin', title: 'Tracking', text: 'Milestones and notices sent automatically' },
-  { icon: 'receipt', title: 'Billing', text: 'Invoices in any currency, at any stage' },
-];
 ---
-<section class="section bg-surface" id="documents" aria-labelledby="docs-title">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Workflow</span>
-      <h2 class="h2" id="docs-title">From booking to billing, without re-entering data</h2>
-      <p class="lead">Every module is workflow-driven, so each step picks up where the last one finished.</p>
-    </div>
-    <ol class="flow">
-      {flow.map((f, i) => <li class="reveal"><span class="flow-n">{i + 1}</span><span class="ico ico-navy"><Icon name={f.icon} /></span><b>{f.title}</b><span>{f.text}</span></li>)}
-    </ol>
-
-    <div class="docs">
-      <div>
-        <h3 class="h3">Documents Codea FR8 generates</h3>
-        <p class="muted">In predefined formats, statutory and non-statutory, with any number of customizable reports.</p>
-      </div>
-      <ul class="doc-grid">
-        {documents.map((d) => <li><span class="doc-code mono">{d.code}</span>{d.name}</li>)}
-      </ul>
-    </div>
+<div class="docs">
+  <div>
+    <h3 class="h3">Every document, from the same booking</h3>
+    <p class="muted">In predefined formats, statutory and non-statutory, with any number of customizable reports.</p>
   </div>
-</section>
+  <ul class="doc-grid">
+    {documents.map((d) => <li><span class="doc-code mono">{d.code}</span>{d.name}</li>)}
+  </ul>
+</div>
