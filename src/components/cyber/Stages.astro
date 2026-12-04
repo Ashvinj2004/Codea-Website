@@ -1,0 +1,26 @@
+---
+/** Two cards contrasting what a cybersecurity service means for startups and for enterprises. */
+import Icon from '../Icon.astro';
+import type { Stage } from '../../data/cyber';
+interface Props { stages: { startups: Stage; enterprises: Stage }; title?: string }
+const { stages, title = 'Built for your stage of growth' } = Astro.props;
+const cols = [
+  { icon: 'rocket', label: 'Startups and SaaS', s: stages.startups },
+  { icon: 'building-2', label: 'Enterprises', s: stages.enterprises },
+];
+---
+<section class="section-tight" aria-labelledby="stages-title">
+  <div class="container">
+    <h2 class="h3 cy-sub" id="stages-title">{title}</h2>
+    <ul class="grid g-2 cy-stages">
+      {cols.map((c) => (
+        <li class="card reveal">
+          <span class="ico ico-navy"><Icon name={c.icon} /></span>
+          <h3 class="h4">{c.label}</h3>
+          <p>{c.s.text}</p>
+          <ul class="check-list">{c.s.outcomes.map((o) => <li><Icon name="check" />{o}</li>)}</ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

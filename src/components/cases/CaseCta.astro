@@ -1,0 +1,25 @@
+---
+/** Navy call-to-action band, used at the end of case study and industry pages. */
+interface Link { label: string; href: string }
+interface Props { title?: string; text?: string; primary?: Link; secondary?: Link }
+const {
+  title = 'Have a project like these?',
+  text = 'Tell us what you need. We reply within one business day.',
+  primary = { label: 'Book a consultation', href: '/contact/' },
+  secondary = { label: 'Request an FR8 demo', href: '/contact/?topic=fr8' },
+} = Astro.props;
+---
+<section class="section-tight" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cs-cta">
+      <div>
+        <h2 class="h3" id="cta-title">{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-coral btn-lg" href={primary.href}>{primary.label}</a>
+        <a class="btn btn-ghost-light btn-lg" href={secondary.href}>{secondary.label}</a>
+      </div>
+    </div>
+  </div>
+</section>

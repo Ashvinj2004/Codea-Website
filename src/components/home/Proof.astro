@@ -1,0 +1,48 @@
+---
+/** Homepage: featured case studies and testimonials. */
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { testimonials } from '../../data/site';
+import { caseStudies } from '../../data/cases';
+const t = testimonials[0];
+const initials = t.name.split(' ').map((p) => p[0]).join('');
+---
+<section class="section bg-surface" aria-labelledby="proof-title">
+  <div class="container">
+    <div class="section-head-row">
+      <div class="section-head">
+        <span class="eyebrow">Case studies</span>
+        <h2 class="h2" id="proof-title">Results our clients rely on</h2>
+      </div>
+      <a class="link-arrow" href="/case-studies/">All case studies<Icon name="arrow-right" /></a>
+    </div>
+    <ul class="grid g-3">
+      {caseStudies.map((c) => (
+        <li class="reveal">
+          <a class="card case" href={`/case-studies/${c.slug}/`}>
+            <div class="case-img"><Image src={c.img} alt="" width={720} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 400px" /></div>
+            <div class="case-body">
+              <span class="tag">{c.tag}</span>
+              <b>{c.title}</b>
+              <p>{c.text}</p>
+              <span class="link-arrow">Read case study<Icon name="arrow-right" /></span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <figure class="quote reveal">
+      <div class="side">
+        <Image src={t.logo} alt={t.org} height={104} />
+        <div class="stat-num">10 years</div>
+        <div class="stat-label">working with Codea</div>
+      </div>
+      <div>
+        <Icon name="quote" class="q-mark" />
+        <blockquote><p>“{t.quote}”</p></blockquote>
+        <figcaption><span class="av" aria-hidden="true">{initials}</span><span><b>{t.name}</b><br /><span class="muted small">{t.org}</span></span></figcaption>
+      </div>
+    </figure>
+  </div>
+</section>

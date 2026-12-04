@@ -1,0 +1,38 @@
+---
+/** FR8 module page: capabilities as tabs, each with its screen illustration. */
+import Icon from '../Icon.astro';
+import AppScreen from '../AppScreen.astro';
+import type { Module } from '../../data/fr8-modules';
+interface Props { m: Module }
+const { m } = Astro.props;
+---
+<section class="section" id="capabilities" aria-labelledby="cap-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Capabilities</span>
+      <h2 class="h2" id="cap-title">What's included</h2>
+      <p class="lead">Choose an area to see its features and screens.</p>
+    </div>
+    <div class="cap" data-tabs>
+      <div class="cap-tabs" role="tablist" aria-label={`${m.name} capabilities`}>
+        {m.groups.map((g, i) => (
+          <button type="button" class="cap-tab" data-tab={g.id} id={`ct-${g.id}`} aria-controls={`cp-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'}>
+            <Icon name={g.icon} />{g.label}
+          </button>
+        ))}
+      </div>
+      {m.groups.map((g, i) => (
+        <div class="cap-panel" data-panel={g.id} id={`cp-${g.id}`} aria-labelledby={`ct-${g.id}`} hidden={i !== 0}>
+          <div class="cap-copy">
+            <h3 class="h3">{g.title}</h3>
+            <p>{g.text}</p>
+            <ul class="mod-points">{g.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
+          </div>
+          <div class="mod-visual">
+            <AppScreen screen={g.screen} label={`Illustration of the Codea FR8 ${g.label.toLowerCase()} screen: ${g.screen.title}`} />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

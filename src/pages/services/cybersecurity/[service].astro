@@ -1,0 +1,154 @@
+---
+/** Cybersecurity service pages: /services/cybersecurity/vapt/, /assessment/, /soc/, /siem/, /compliance/, /cloud-security/ */
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import AppScreen from '../../../components/AppScreen.astro';
+import SubNav from '../../../components/SubNav.astro';
+import Faq from '../../../components/Faq.astro';
+import ServiceHero from '../../../components/ServiceHero.astro';
+import ServiceCards from '../../../components/cyber/ServiceCards.astro';
+import Stages from '../../../components/cyber/Stages.astro';
+import EngagementModels from '../../../components/EngagementModels.astro';
+import SecurityContact from '../../../components/cyber/SecurityContact.astro';
+import { services, interests, coverage, type CyberService } from '../../../data/cyber';
+import { company } from '../../../data/site';
+import '../../../styles/home.css';
+import '../../../styles/fr8.css';
+import '../../../styles/cyber.css';
+
+export function getStaticPaths() {
+  return services.map((s, i) => ({ params: { service: s.slug }, props: { s, interest: interests[i] } }));
+}
+interface Props { s: CyberService; interest: string }
+const { s, interest } = Astro.props;
+const url = new URL(`/services/cybersecurity/${s.slug}/`, Astro.site).href;
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.name,
+  serviceType: s.name,
+  description: s.description,
+  url,
+  provider: { '@type': 'Organization', name: company.name, url: Astro.site?.toString() },
+  isRelatedTo: { '@type': 'Service', name: 'Cybersecurity services', url: new URL('/services/cybersecurity/', Astro.site).href },
+};
+
+const links = [
+  { href: '#scope', label: 'Scope' },
+  { href: '#approach', label: 'How it works' },
+  { href: '#deliverables', label: 'Deliverables' },
+  ...(s.stack ? [{ href: `#${s.stack.id}`, label: s.stack.nav }] : []),
+  { href: '#faq', label: 'FAQ' },
+];
+const scopeCols = s.scope.items.length % 3 === 0 || s.scope.items.length === 5 ? 'g-3' : 'g-4';
+---
+<Base title={s.seoTitle} description={s.description} cta={{ label: s.cta, href: '#contact' }}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+
+  <ServiceHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Cybersecurity', href: '/services/cybersecurity/' }, { label: s.name, href: `/services/cybersecurity/${s.slug}/` }]}
+    eyebrow={`Cybersecurity · ${s.name}`}
+    title={s.title}
+    lead={s.lead}
+    primary={{ label: s.cta, href: '#contact' }}
+    secondary={{ label: 'All security services', href: '/services/cybersecurity/' }}
+    cover={s.slug === 'vapt' ? { label: 'We test', items: coverage } : undefined}
+    reply="A security specialist replies within one business day."
+  >
+    <figure class="cy-screen">
+      <AppScreen screen={s.screen} label={`Illustrative example of a ${s.name} view: ${s.screen.title}`} />
+      <figcaption>Illustrative example</figcaption>
+    </figure>
+  </ServiceHero>
+
+  <SubNav title={s.name} mark={false} cta={{ label: 'Get a quote', href: '#contact' }} links={links} />
+
+  <section class="section-tight bg-surface" id="why" aria-labelledby="intro-title">
+    <div class="container cy-intro">
+      <div>
+        <h2 class="h3" id="intro-title">Why it matters</h2>
+        <p>{s.intro.problem}</p>
+      </div>
+      <div>
+        <h2 class="h3">{s.intro.whatTitle}</h2>
+        <p>{s.intro.what}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scope" aria-labelledby="scope-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Scope</span>
+        <h2 class="h2" id="scope-title">{s.scope.title}</h2>
+        <p class="lead">{s.scope.lead}</p>
+      </div>
+      <ul class:list={['grid', scopeCols, 'cy-scope']}>
+        {s.scope.items.map((it) => (
+          <li class="card reveal">
+            <span class="ico ico-navy"><Icon name={it.icon} /></span>
+            <h3 class="h4">{it.title}</h3>
+            <p>{it.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section fr8-navy" id="approach" aria-labelledby="ap-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2 class="h2" id="ap-title">Our approach, step by step</h2>
+      </div>
+      <ol class="wf" style={`--n:${s.approach.length}`}>
+        {s.approach.map((st, i) => <li class="reveal"><span class="wf-n">{i + 1}</span><b>{st.title}</b><span>{st.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="deliverables" aria-labelledby="del-title">
+    <div class="container cy-split">
+      <div>
+        <span class="eyebrow">Deliverables</span>
+        <h2 class="h2" id="del-title">What you get</h2>
+        <p class="lead">Clear, practical outputs your team can act on, and a summary leadership can read in minutes.</p>
+      </div>
+      <ul class="cy-deliverables">
+        {s.deliverables.map((d) => <li class="reveal"><Icon name="file-check" /><span><b>{d.title}</b>{d.text}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {s.stack && (
+    <section class="section bg-surface" id={s.stack.id} aria-labelledby="stack-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">{s.stack.nav}</span>
+          <h2 class="h2" id="stack-title">{s.stack.title}</h2>
+          <p class="lead">{s.stack.lead}</p>
+        </div>
+        <ul class="cy-stack" style={`--n:${s.stack.items.length}`}>
+          {s.stack.items.map((x) => <li class="reveal"><b>{x.name}</b><span>{x.text}</span></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <Stages stages={s.stages} />
+  <EngagementModels models={s.models} title="Engagement models" />
+
+  <section class="section-tight" aria-labelledby="rel-title">
+    <div class="container">
+      <div class="section-head-row">
+        <h2 class="h3" id="rel-title">Related security services</h2>
+        <a class="link-arrow" href="/services/cybersecurity/">All cybersecurity services<Icon name="arrow-right" /></a>
+      </div>
+      <ServiceCards exclude={s.slug} />
+    </div>
+  </section>
+
+  <Faq items={s.faq} title={`Questions about ${s.slug === 'vapt' ? 'VAPT' : s.name.toLowerCase()}`} name={`${s.slug}-faq`} ask={{ label: 'Ask a security specialist', href: '#contact' }} />
+  <SecurityContact checked={[interest]} title={s.slug === 'vapt' ? 'Get a penetration testing quote' : `Talk to us about ${s.name.toLowerCase()}`} />
+</Base>

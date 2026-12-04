@@ -1,0 +1,156 @@
+---
+/** Software service pages: /services/<slug>/, built from src/data/services.ts (cybersecurity has its own pages). */
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import AppScreen from '../../components/AppScreen.astro';
+import SubNav from '../../components/SubNav.astro';
+import Faq from '../../components/Faq.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import EngagementModels from '../../components/EngagementModels.astro';
+import CaseCard from '../../components/cases/CaseCard.astro';
+import ServiceBlock from '../../components/services/ServiceBlock.astro';
+import RelatedServices from '../../components/services/RelatedServices.astro';
+import ServiceContact from '../../components/services/ServiceContact.astro';
+import { services, groups, models, type SoftwareService } from '../../data/services';
+import { caseBySlug } from '../../data/cases';
+import { company } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/fr8.css';
+import '../../styles/cyber.css';
+import '../../styles/cases.css';
+import '../../styles/services.css';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { service: s.slug }, props: { s } }));
+}
+interface Props { s: SoftwareService }
+const { s } = Astro.props;
+const url = new URL(`/services/${s.slug}/`, Astro.site).href;
+const group = groups.find((g) => g.id === s.group)!;
+const related = s.cases.map(caseBySlug);
+const blocks = s.blocks ?? [];
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.name,
+  serviceType: s.name,
+  description: s.description,
+  url,
+  provider: { '@type': 'Organization', name: company.name, url: Astro.site?.toString() },
+  isRelatedTo: { '@type': 'Service', name: 'Software services', url: new URL('/services/', Astro.site).href },
+};
+
+const links = [
+  { href: '#offer', label: 'What we do' },
+  { href: '#process', label: 'How we work' },
+  ...blocks.map((b) => ({ href: `#${b.id}`, label: b.nav })),
+  ...(related.length ? [{ href: '#cases', label: 'Case studies' }] : []),
+  { href: '#faq', label: 'FAQ' },
+];
+/** Service name in running text, keeping acronyms upper case. */
+const inText = (n: string) => n.toLowerCase().replace(/\bai\b/g, 'AI').replace(/\bqa\b/g, 'QA').replace(/\bdevops\b/g, 'DevOps');
+const offerCols = s.offer.items.length % 3 === 0 ? 'g-3' : 'g-4';
+---
+<Base title={s.seoTitle} description={s.description} cta={{ label: s.cta, href: '#contact' }}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+
+  <ServiceHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: s.name, href: `/services/${s.slug}/` }]}
+    eyebrow={`${group.label} · ${s.name}`}
+    title={s.title}
+    lead={s.lead}
+    primary={{ label: s.cta, href: '#contact' }}
+    secondary={{ label: 'All services', href: '/services/' }}
+    reply="We reply within one business day."
+  >
+    <figure class="cy-screen">
+      <AppScreen screen={s.screen} label={`Illustrative example for ${inText(s.name)}: ${s.screen.title}`} />
+      <figcaption>Illustrative example</figcaption>
+    </figure>
+  </ServiceHero>
+
+  <SubNav title={s.name} mark={false} cta={{ label: 'Get in touch', href: '#contact' }} links={links} />
+
+  <section class="section-tight bg-surface" id="why" aria-labelledby="intro-title">
+    <div class="container cy-intro">
+      <div>
+        <h2 class="h3" id="intro-title">The challenge</h2>
+        <p>{s.intro.problem}</p>
+      </div>
+      <div>
+        <h2 class="h3">{s.intro.whatTitle}</h2>
+        <p>{s.intro.what}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="offer" aria-labelledby="offer-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
+        <h2 class="h2" id="offer-title">{s.offer.title === 'What we do' ? `${s.name}, end to end` : s.offer.title}</h2>
+        <p class="lead">{s.offer.lead}</p>
+      </div>
+      <ul class:list={['grid', offerCols, 'cy-scope']}>
+        {s.offer.items.map((it) => (
+          <li class="card reveal">
+            <span class="ico ico-navy"><Icon name={it.icon} /></span>
+            <h3 class="h4">{it.title}</h3>
+            <p>{it.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section fr8-navy" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How we work</span>
+        <h2 class="h2" id="process-title">From first conversation to long-term support</h2>
+      </div>
+      <ol class="wf" style={`--n:${s.steps.length}`}>
+        {s.steps.map((st, i) => <li class="reveal"><span class="wf-n">{i + 1}</span><b>{st.title}</b><span>{st.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  {blocks.map((b) => <ServiceBlock b={b} />)}
+
+  {s.benefits && (
+    <section class="section-tight" aria-labelledby="benefits-title">
+      <div class="container sv-benefits">
+        <h2 class="h3" id="benefits-title">{s.benefits.title}</h2>
+        <ul class="check-list">{s.benefits.items.map((b) => <li><Icon name="check" />{b}</li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  {s.slug !== 'staff-augmentation' && <EngagementModels models={models} title="Ways to work with us" />}
+
+  {related.length > 0 && (
+    <section class="section-tight" id="cases" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="section-head-row">
+          <h2 class="h3" id="cases-title">Case studies</h2>
+          <a class="link-arrow" href="/case-studies/">All case studies<Icon name="arrow-right" /></a>
+        </div>
+        <ul class="grid g-3">{related.map((c) => <CaseCard c={c} />)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section-tight" aria-labelledby="rel-title">
+    <div class="container">
+      <div class="section-head-row">
+        <h2 class="h3" id="rel-title">Related services</h2>
+        <a class="link-arrow" href="/services/">All services<Icon name="arrow-right" /></a>
+      </div>
+      <RelatedServices slugs={s.related} />
+    </div>
+  </section>
+
+  <Faq items={s.faq} title={`Questions about ${inText(s.name)}`} name={`${s.slug}-faq`} ask={{ label: 'Ask our team', href: '#contact' }} />
+  <ServiceContact checked={[s.short]} title={`Talk to us about ${s.slug === 'staff-augmentation' ? 'dedicated engineers' : inText(s.name)}`} />
+</Base>

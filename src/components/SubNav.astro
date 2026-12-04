@@ -1,0 +1,21 @@
+---
+/** Sticky in-page navigation. site.ts highlights the section in view (scroll-spy). */
+interface Props { title?: string; links?: { href: string; label: string }[]; mark?: boolean; cta?: { label: string; href: string } }
+const defaults = [
+  { href: '#why', label: 'Why FR8' },
+  { href: '#platform', label: 'Platform' },
+  { href: '#modules', label: 'Modules' },
+  { href: '#tour', label: 'Product tour' },
+  { href: '#deployment', label: 'Deployment' },
+  { href: '#customers', label: 'Customers' },
+  { href: '#faq', label: 'FAQ' },
+];
+const { title = 'Codea FR8', links = defaults, mark = true, cta = { label: 'Request a demo', href: '#demo' } } = Astro.props;
+---
+<nav class="subnav" aria-label="On this page" data-subnav>
+  <div class="container subnav-inner">
+    <span class="subnav-title">{mark && <span class="fr8-mark" aria-hidden="true">FR8</span>}{title}</span>
+    <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    <a class="btn btn-coral btn-sm" href={cta.href}>{cta.label}</a>
+  </div>
+</nav>

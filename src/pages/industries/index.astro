@@ -1,0 +1,49 @@
+---
+/** Industries hub: /industries/ */
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CaseCta from '../../components/cases/CaseCta.astro';
+import { industryPages } from '../../data/industries';
+import '../../styles/home.css';
+import '../../styles/cases.css';
+import '../../styles/industries.css';
+---
+<Base title="Industries: software for logistics, manufacturing, retail, hospitality, healthcare and finance" description="Codea builds software for logistics, manufacturing and distribution, retail, hospitality, healthcare and financial services: Codea FR8, Quarto ERP, Quiq Retail, Codea Treat, COFIS and more.">
+  <section class="in-hero in-hero-hub" aria-labelledby="in-title">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/' }]} />
+      <span class="eyebrow">Industries</span>
+      <h1 class="display" id="in-title">Software built for the way your industry works</h1>
+      <p class="lead">Logistics is where we started. The same engineering now powers ERP and operations software for manufacturers, retailers, hotels, clinics and financial institutions.</p>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-label="Industries">
+    <div class="container">
+      <ul class="in-hub">
+        {industryPages.map((p, i) => (
+          <li class:list={['reveal', { 'in-hub-lead': i === 0 }]}>
+            <a class="card in-hub-card" href={`/industries/${p.slug}/`}>
+              <span class:list={['ico', i === 0 ? 'ico-coral' : 'ico-navy']}><Icon name={p.icon} /></span>
+              <h2 class="h4">{p.name}</h2>
+              <p>{p.card}</p>
+              <ul class="in-chips">{p.products.map((x) => <li>{x.name}</li>)}</ul>
+              <span class="link-arrow">Explore {p.short.toLowerCase()}<Icon name="arrow-right" /></span>
+            </a>
+          </li>
+        ))}
+        <li class="reveal in-hub-cta">
+          <a class="card in-hub-card" href="/contact/">
+            <span class="ico ico-coral"><Icon name="message-square" /></span>
+            <h2 class="h4">Something else?</h2>
+            <p>Tell us what you run. We'll tell you honestly whether we're the right fit, or build what you need.</p>
+            <span class="link-arrow">Book a consultation<Icon name="arrow-right" /></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <CaseCta title="Not sure where to start?" text="Tell us about your business. We reply within one business day." primary={{ label: 'Book a consultation', href: '/contact/' }} secondary={{ label: 'See case studies', href: '/case-studies/' }} />
+</Base>

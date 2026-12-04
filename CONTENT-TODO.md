@@ -1,0 +1,121 @@
+# Content checklist
+
+Facts and assets Codea still needs to supply before launch. Nothing on the site may be guessed:
+anything unconfirmed is either left out or marked in the code with `TODO_CONFIRM`.
+
+## Confirmed
+- [x] Founded 2008 in India; US and UK from 2009
+- [x] 500+ clients, operations in 6 countries, 200+ client teams augmented
+- [x] All client logos may be shown, including Nova CFS
+- [x] Apollo Tyres, Godrej, Nestlé, O/E/N India and Johnson Enterprises are real clients (logos shown)
+- [x] Head office: New York (Massapequa Park)
+- [x] Nelli Nosrati (Tangent Inc) testimonial is genuine and may be used
+- [x] VAPT is the main cybersecurity service
+- [x] Replies to enquiries within one business day (homepage promise confirmed)
+- [x] VAPT covers everything: web and mobile apps, APIs, networks, cloud, wireless, social engineering
+- [x] Quiq is Codea's own sister company: its products are shown as Codea Quiq, with no "partner" label
+- [x] Images from the old site may be copied: all 551 are in `old-site-archive/` (maintainer's machine, not in the repo)
+- [x] All industry products are still sold: Quarto ERP, Codea Oxive, Quiq Retail, the hospitality suite, Codea Treat,
+      Quiq Pharma, Smart Audit, COFIS (confirmed 2026-12-04)
+
+## Waiting on Codea
+### Contact and brand
+- [ ] Two new US phone numbers (currently showing +1 213 322 0400). The FR8 brochure lists +1 865 245 9095 and
+      +1 774 634 0547: are these the new ones?
+- [ ] The brochure also lists sales@codeatech.com, UK +44 7701 056375, India +91 8921 185740 and an Australian office at
+      L2 208 Hall Street, Spotswood VIC 3015 (Melbourne). The site shows Adelaide. Which details are current?
+- [ ] Keep `info@codeatech.com`, or switch to an `@codeatechnologies.com` address?
+- [ ] Original vector logo (SVG, AI or EPS); the site uses the old 175×48 PNG for now
+- [ ] Social media links (LinkedIn, YouTube, etc.)
+- [ ] Year of the GITEX video
+- [ ] Which 6 countries (4 offices are known: US, UK, Australia, India)
+- [ ] A larger Quiq logo (the old site only has a 62×30 image)
+- [ ] Cleaner logo files for Johnson Enterprises (old one has a grey box behind it) and O/E/N India (text is tiny)
+- [ ] Contact page: are all four office addresses and phone numbers current? (They are copied from the old contact page.)
+- [ ] Contact form: which inbox should each topic go to (FR8 demo, cybersecurity, software and IT services,
+      business software, partnerships, something else)? One address for all is fine too.
+
+### Proof
+- [ ] Nova CFS logo file (the old site only has a port photo)
+- [ ] A logistics client testimonial
+- [ ] Real figures for case studies (time saved, volumes, error reduction). The 9 case studies use only what the old
+      pages said, so their "Results" sections have no numbers yet. Even one figure per case study would help.
+- [ ] OK to keep naming Nova CFS, KSPPL, WGA Logistics, HyGreen and Triune? (The old site named them; the other four stay anonymous.)
+- [ ] Two old case studies were left out: "AI-driven recruitment software" (its link opened the language-app story, so
+      there is no text for it) and the e-wallet page (no readable text). Send details if you want them back.
+- [ ] Any newer projects to add as case studies (especially cybersecurity and Codea FR8 clients)?
+
+### Codea FR8
+- [x] Deployment: Codea cloud or the client's own servers (from the FR8 brochure)
+- [x] Integrations: customs EDI, agent manifest data, electronic shipment data, SaaS platforms, accounting export (brochure)
+- [ ] Real FR8 screenshots (demo data is fine); current product screens are illustrations
+- [ ] Confirm the implementation steps on the FR8 page: Discover, Configure, Migrate, Train, Go live & support (Claude's draft)
+- [ ] An up-to-date FR8 brochure. The old PDF (9.8 MB, old contact details) is linked for now from `public/downloads/`
+- [ ] Carrier integrations (shipping lines, airlines)? Not mentioned anywhere yet
+- [ ] Module pages: anything to add or remove in the feature lists for forwarding, WMS, transport and CFS?
+
+### Cybersecurity
+The hub and six service pages use what the old site's security pages say. Please check these claims:
+- [ ] In-house 24/7 SOC, or delivered with a partner? (The SOC page says "our security operations team" and 24/7, as the old site did.)
+- [ ] Team certifications (e.g. OSCP, CEH, CISSP) and any company accreditations (e.g. CREST, ISO 27001).
+      The old site said "certified professionals"; the new pages leave that out until we know which.
+- [ ] Frameworks: the pages name ISO 27001, NIST, OWASP, CVSS and MITRE ATT&CK (hub), ISO 27001, NIST and RBI (assessment),
+      and ISO 27001/27701, SOC 2, PCI DSS, HIPAA and RBI/NBFC (compliance). All from the old site; still accurate? GDPR?
+- [ ] SIEM platforms: Splunk, IBM QRadar, Elastic and Microsoft Sentinel (from the old site). Still right?
+- [ ] Retesting: the pages say retesting fixes is part of every VAPT engagement (old site: "re-testing support").
+      Is it free, and is there a time limit?
+- [ ] Tools used (e.g. Burp Suite, Nessus, Wazuh), if you'd like them named
+- [ ] A cybersecurity case study or testimonial (even anonymised: "a US fintech")
+- [ ] The screens on these pages are illustrations, not client data. OK, or do you have real (anonymised) report samples?
+
+### Industries
+- [ ] Automotive: the old site has no automotive content at all. What did Codea build for Hyundai, Mitsubishi, Suzuki,
+      CASE, BAIC, Maxus and Ziebart (dealer systems, service apps, websites, staff augmentation…)? The page isn't built
+      until we know; the menu and homepage link to `/industries/automotive/` meanwhile.
+- [ ] COFIS (financial services): the old site only has one line ("core banking, insurance, eWallet and audit management").
+      Any detail on modules, clients or deployments? Is it still sold?
+- [ ] Real screenshots of Quarto ERP, Quiq Retail, Codea Treat and the hospitality suite (the pages show illustrations)
+- [ ] Clients you are happy to name per industry (e.g. which logos are manufacturing, retail or healthcare clients)
+
+### Services
+Agreed 2026-12-04: use the old site's claims, keep the drafted steps for now, and bring the technology lists up to date.
+- [x] Old-site claims now on the pages: AWS Consulting Partner, 1 million+ testing hours, up to 50 engineers a month,
+      Maskn +15% customer engagement, Jawhara +20% sales (plus the confirmed 200+ augmented teams)
+- [x] "How we work" steps and engagement models stay as drafted until someone flags a problem
+- [ ] Technology lists were updated by us (React, Next.js, .NET, Spring Boot, Flutter, Kubernetes, Terraform, GitHub
+      Actions, Playwright, LLMs and RAG, Databricks, UiPath…). Worth a quick look by the tech team: anything Codea
+      doesn't use should come off.
+- [ ] Old services with no page of their own: Adobe Marketing Suite and digital transformation consulting. Still
+      offered? If not, they redirect to `/services/`. (You'll confirm later.)
+- [ ] OK to name the apps Yoppo, Maskn and Jawhara on the mobile page? (You'll confirm later.)
+- [ ] The screens on these pages are illustrations. Fine, or do you have real (anonymised) ones?
+- [ ] A DevOps, testing or staff augmentation case study or client quote (those pages have none)
+
+### Company
+- [ ] Leadership names, titles, photos and short bios
+- [ ] Current job openings
+
+### Technical
+- [ ] Hosting stack on Codea's server (Apache, Nginx or IIS? PHP or Node available?). Needed for the
+      contact form handler and the 301 redirects from old URLs. Forms currently post to `/api/contact`
+      (contact page and cyber pages), `/api/demo` (FR8 pages) and `/api/consultation` (homepage), and only
+      show the thank-you message until a handler exists.
+- [ ] Redirect map (to build at the end). Case studies so far: `case-study-nova.php` → `/case-studies/nova-cfs/`,
+      `case-study-ksppl.php` → `/case-studies/ksppl/`, `case-study-logistics-enterprise(.php)` → `/case-studies/wga-logistics/`,
+      `case-study-hygreen(.php)` → `/case-studies/hygreen/`, `case-study-restaurant-industry(.php)` → `/case-studies/triune/`,
+      `case-study-hospitality-industry.php` → `/case-studies/contract-catering/`, `case-study-mobile-operations(.php)` →
+      `/case-studies/industrial-maintenance/`, `case-study-travel-solutions.php` → `/case-studies/travel-platform/`,
+      `case-study-ai(.php)` → `/case-studies/language-learning-ai/`, `case-studies.php` → `/case-studies/`.
+      Industries: `quarto-erp` → `/industries/manufacturing/`, `codea-oxive` → `/industries/manufacturing/`,
+      `retail-erp-software-solutions` and `quiq-retail` → `/industries/retail/`, `hospitality-management-pos-softwares` →
+      `/industries/hospitality/`, `codea-treat` → `/industries/healthcare/`, `safe-cheq` → `/industries/financial-services/`.
+      Services: `software-development` → `/services/custom-software-development/`, `e-commerce-development` →
+      `/services/custom-software-development/#ecommerce`, `sap-implementation` → `/services/enterprise-application-development/#sap`,
+      `internet-of-things` → `/services/enterprise-application-development/#iot`, `artificial-intelligence` and
+      `robotic-process-automation` → `/services/ai-development/`, `data-science-consulting` → `/services/ai-development/#capabilities`,
+      `mobile-app-development` → `/services/mobile-app-development/`, `system-reengineering(.php)` → `/services/application-modernization/`,
+      `cloud-consulting` → `/services/cloud-consulting/`, `it-infrastructure` → `/services/cloud-consulting/#managed-it`,
+      `devops` → `/services/devops/`, `software-testing-services` → `/services/software-testing/`,
+      `software-application-maintenance` → `/services/application-maintenance/`, `staff-augmentation` → `/services/staff-augmentation/`,
+      `more-services`, `adobe-marketing-suite`, `digital-transformation(.php)` → `/services/` (redirects don't carry `#`
+      sections in every server; check once the hosting stack is known)

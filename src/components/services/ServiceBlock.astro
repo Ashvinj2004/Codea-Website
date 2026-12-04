@@ -1,0 +1,58 @@
+---
+/** One optional section of a service page: grouped lists, cards or a comparison table (see Block in services.ts). */
+import Icon from '../Icon.astro';
+import type { Block } from '../../data/services';
+interface Props { b: Block }
+const { b } = Astro.props;
+const titleId = `${b.id}-title`;
+---
+<section class:list={['section', { 'bg-surface': b.surface }]} id={b.id} aria-labelledby={titleId}>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{b.eyebrow}</span>
+      <h2 class="h2" id={titleId}>{b.title}</h2>
+      {b.lead && <p class="lead">{b.lead}</p>}
+    </div>
+
+    {b.kind === 'groups' && (
+      <ul class="sv-groups" style={`--n:${b.groups.length}`}>
+        {b.groups.map((g) => (
+          <li class="reveal">
+            <h3 class="h4">{g.title}</h3>
+            <ul class="check-list">{g.items.map((it) => <li><Icon name="check" />{it}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {b.kind === 'cards' && (
+      <ul class="sv-cards" style={`--n:${b.items.length}`}>
+        {b.items.map((c) => (
+          <li class="reveal">
+            {c.tag && <span class="tag">{c.tag}</span>}
+            <h3 class="h4">{c.name}</h3>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {b.kind === 'compare' && (
+      <div class="sv-compare-wrap">
+        <table class="sv-compare">
+          <thead>
+            <tr><td></td>{b.cols.map((c, i) => <th scope="col" class:list={{ 'is-us': i === 0 }}>{c}</th>)}</tr>
+          </thead>
+          <tbody>
+            {b.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                {r.cells.map((c, i) => <td class:list={{ 'is-us': i === 0 }} data-label={b.cols[i]}>{c}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </div>
+</section>

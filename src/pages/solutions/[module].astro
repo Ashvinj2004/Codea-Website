@@ -1,0 +1,52 @@
+---
+/** Codea FR8 module pages: /solutions/freight-forwarding-software/, /warehouse-management-system/, etc. */
+import Base from '../../layouts/Base.astro';
+import SubNav from '../../components/SubNav.astro';
+import Faq from '../../components/Faq.astro';
+import Demo from '../../components/fr8/Demo.astro';
+import ModHero from '../../components/module/ModHero.astro';
+import Highlights from '../../components/module/Highlights.astro';
+import Capabilities from '../../components/module/Capabilities.astro';
+import Steps from '../../components/module/Steps.astro';
+import Connected from '../../components/module/Connected.astro';
+import { fr8Modules, type Module } from '../../data/fr8-modules';
+import { company } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/fr8.css';
+
+export function getStaticPaths() {
+  return fr8Modules.map((m) => ({ params: { module: m.slug }, props: { m } }));
+}
+interface Props { m: Module }
+const { m } = Astro.props;
+
+const productLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: `Codea FR8 ${m.name}`,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description: m.description,
+  url: new URL(`/solutions/${m.slug}/`, Astro.site).href,
+  isPartOf: { '@type': 'SoftwareApplication', name: 'Codea FR8', url: new URL('/solutions/logistics-erp/', Astro.site).href },
+  publisher: { '@type': 'Organization', name: company.name, url: Astro.site?.toString() },
+  featureList: m.groups.map((g) => g.label),
+};
+---
+<Base title={m.seoTitle} description={m.description} cta={{ label: 'Request a demo', href: '#demo' }}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
+  <ModHero m={m} />
+  <SubNav title={m.name} links={[
+    { href: '#capabilities', label: 'Capabilities' },
+    { href: '#workflow', label: 'How it works' },
+    { href: '#connected', label: 'Connected modules' },
+    { href: '#customers', label: 'Customers' },
+    { href: '#faq', label: 'FAQ' },
+  ]} />
+  <Highlights m={m} />
+  <Capabilities m={m} />
+  <Steps m={m} />
+  <Connected m={m} />
+  <Faq items={m.faq} title={`Questions about ${m.name.toLowerCase()} in Codea FR8`} name={`${m.slug}-faq`} />
+  <Demo checked={m.interests} title={`See Codea FR8 ${m.name.toLowerCase()} in action`} />
+</Base>

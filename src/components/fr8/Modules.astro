@@ -1,0 +1,56 @@
+---
+/** FR8 page: module cards with links to the module pages. */
+import Icon from '../Icon.astro';
+import AppScreen from '../AppScreen.astro';
+import { modules, more } from '../../data/fr8';
+---
+<section class="section" id="modules" aria-labelledby="modules-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Modules</span>
+      <h2 class="h2" id="modules-title">Deep capability in every part of the operation</h2>
+      <p class="lead">Each module works on its own and shares data with the rest of FR8, so operations, documents and accounts stay in step.</p>
+    </div>
+
+    <ol class="mod-index" aria-label="Modules on this page">
+      {modules.map((m, i) => <li><a href={`#mod-${m.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{m.eyebrow}</a></li>)}
+    </ol>
+
+    <div class="mods">
+      {modules.map((m, i) => (
+        <article class="mod reveal" id={`mod-${m.id}`} aria-labelledby={`mod-${m.id}-t`}>
+          <div class="mod-copy">
+            <span class="mod-num"><span class="ico ico-navy"><Icon name={m.icon} /></span>{String(i + 1).padStart(2, '0')} · {m.eyebrow}</span>
+            <h3 class="h3" id={`mod-${m.id}-t`}>{m.title}</h3>
+            <p>{m.text}</p>
+            <ul class="mod-points">{m.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
+            {m.link && <a class="link-arrow" href={m.link.href}>{m.link.label}<Icon name="arrow-right" /></a>}
+          </div>
+          <div class="mod-visual">
+            <AppScreen screen={m.screen} label={`Illustration of the Codea FR8 ${m.eyebrow.toLowerCase()} screen: ${m.screen.title}`} />
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="more" id="more">
+      <h3 class="h3">Also in Codea FR8</h3>
+      <ul class="grid g-3">
+        {more.map((x) => <li class="more-item reveal"><span class="ico"><Icon name={x.icon} /></span><div><b>{x.title}</b><p>{x.text}</p></div></li>)}
+      </ul>
+    </div>
+
+    <div class="extend">
+      <a class="extend-card" href="/solutions/fleet-management-software/">
+        <span class="ico ico-coral"><Icon name="gauge" /></span>
+        <div><small>Extend with</small><b>Codea iFleet fleet management</b><p>Maintenance, parts, work orders and fuel for your vehicles.</p></div>
+        <Icon name="arrow-right" />
+      </a>
+      <a class="extend-card" href="/solutions/port-management-system/">
+        <span class="ico ico-coral"><Icon name="anchor" /></span>
+        <div><small>Extend with</small><b>Codea PMIS port management</b><p>Move port operations off slow, paper-based processes.</p></div>
+        <Icon name="arrow-right" />
+      </a>
+    </div>
+  </div>
+</section>

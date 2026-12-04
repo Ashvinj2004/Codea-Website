@@ -1,0 +1,40 @@
+---
+/** Illustrative penetration-test report summary. Used on the homepage and the cybersecurity hub. */
+import Icon from '../Icon.astro';
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+
+const findings = [
+  { title: 'SQL injection in search endpoint', sev: 'Critical', cvss: '9.8', status: 'ok:Fixed' },
+  { title: 'Broken access control on order API', sev: 'High', cvss: '8.1', status: 'ok:Retest passed' },
+  { title: 'Weak TLS configuration', sev: 'Medium', cvss: '5.3', status: 'info:In progress' },
+  { title: 'Verbose error messages', sev: 'Low', cvss: '3.1', status: 'gray:Scheduled' },
+];
+---
+<figure class:list={['report', cls]} aria-label="Example of a Codea penetration test report summary">
+  <div class="report-head">
+    <div><small>Penetration test report</small><b>Customer portal · web application</b></div>
+    <span class="chip chip-ok">Retest complete</span>
+  </div>
+  <div class="report-body">
+    <div class="sev-row">
+      <div class="sev sev-c"><strong>1</strong><span>Critical</span></div>
+      <div class="sev sev-h"><strong>3</strong><span>High</span></div>
+      <div class="sev sev-m"><strong>7</strong><span>Medium</span></div>
+      <div class="sev sev-l"><strong>12</strong><span>Low</span></div>
+    </div>
+    <div class="app-card">
+      <div class="app-h">Key findings <span>CVSS</span></div>
+      <table class="tbl">
+        <thead><tr><th>Finding</th><th>Severity</th><th>Score</th><th>Status</th></tr></thead>
+        <tbody>
+          {findings.map((f) => {
+            const [chip, label] = f.status.split(':');
+            return <tr><td>{f.title}</td><td>{f.sev}</td><td class="mono">{f.cvss}</td><td><span class={`chip chip-${chip}`}>{label}</span></td></tr>;
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <figcaption class="report-foot"><span>Illustrative example. Every engagement ends with a full report and retesting of fixes.</span><Icon name="file-check" /></figcaption>
+</figure>

@@ -1,0 +1,116 @@
+---
+/** Cybersecurity hub: /services/cybersecurity/ */
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import SubNav from '../../../components/SubNav.astro';
+import Faq from '../../../components/Faq.astro';
+import Report from '../../../components/cyber/Report.astro';
+import ServiceHero from '../../../components/ServiceHero.astro';
+import ServiceCards from '../../../components/cyber/ServiceCards.astro';
+import Stages from '../../../components/cyber/Stages.astro';
+import EngagementModels from '../../../components/EngagementModels.astro';
+import SecurityContact from '../../../components/cyber/SecurityContact.astro';
+import { hub, services, coverage } from '../../../data/cyber';
+import { company } from '../../../data/site';
+import '../../../styles/home.css';
+import '../../../styles/fr8.css';
+import '../../../styles/cyber.css';
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Cybersecurity services',
+  serviceType: 'Cybersecurity',
+  description: 'Penetration testing (VAPT), security assessments, managed SOC, SIEM, compliance and cloud security for startups and enterprises.',
+  url: new URL('/services/cybersecurity/', Astro.site).href,
+  provider: { '@type': 'Organization', name: company.name, url: Astro.site?.toString() },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Cybersecurity services',
+    itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: new URL(`/services/cybersecurity/${s.slug}/`, Astro.site).href } })),
+  },
+};
+---
+<Base title="Cybersecurity services: VAPT, SOC, SIEM and compliance" description="Codea cybersecurity services for startups and enterprises: penetration testing (VAPT), security assessments, 24/7 managed SOC, SIEM, compliance and cloud security." cta={{ label: 'Book a security assessment', href: '#contact' }}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+
+  <ServiceHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: 'Cybersecurity', href: '/services/cybersecurity/' }]}
+    eyebrow="Cybersecurity services"
+    title="Find and fix your security risks before attackers do"
+    lead="Codea's security team tests your applications, networks and cloud the way real attackers would. Then we help you fix what we find, watch for new threats around the clock and stay compliant."
+    primary={{ label: 'Book a security assessment', href: '#contact' }}
+    secondary={{ label: 'See penetration testing', href: '/services/cybersecurity/vapt/' }}
+    cover={{ label: 'We test', items: coverage }}
+    reply="A security specialist replies within one business day."
+  >
+    <Report class="cy-report" />
+  </ServiceHero>
+
+  <SubNav title="Cybersecurity" mark={false} cta={{ label: 'Book an assessment', href: '#contact' }} links={[
+    { href: '#services', label: 'Services' },
+    { href: '#approach', label: 'How we work' },
+    { href: '#standards', label: 'Standards' },
+    { href: '#industries', label: 'Industries' },
+    { href: '#faq', label: 'FAQ' },
+  ]} />
+
+  <section class="section" id="services" aria-labelledby="svc-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
+        <h2 class="h2" id="svc-title">Six services, one security team</h2>
+        <p class="lead">Cyber threats are growing fast, and even a small gap can cause serious financial and reputational damage. We find your risks, strengthen your defenses and keep watch, so you can get on with running the business.</p>
+      </div>
+      <ServiceCards />
+    </div>
+  </section>
+
+  <section class="section fr8-navy" id="approach" aria-labelledby="ap-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How we work</span>
+        <h2 class="h2" id="ap-title">From first assessment to ongoing protection</h2>
+        <p class="lead">Start with a single test or hand us the whole lifecycle. Each step builds on the last.</p>
+      </div>
+      <ol class="wf" style={`--n:${hub.approach.length}`}>
+        {hub.approach.map((s, i) => <li class="reveal"><span class="wf-n">{i + 1}</span><b>{s.title}</b><span>{s.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <Stages stages={hub.stages} title="Security that fits your stage of growth" />
+
+  <section class="section bg-surface" id="standards" aria-labelledby="std-title">
+    <div class="container cy-split">
+      <div>
+        <span class="eyebrow">Standards</span>
+        <h2 class="h2" id="std-title">Built on recognized security frameworks</h2>
+        <p class="lead">Our work follows globally recognized standards, backed by SIEM and EDR technology, so the results stand up with auditors, customers and your board.</p>
+        <ul class="cy-chips">{hub.frameworks.map((f) => <li><b>{f.name}</b><span>{f.text}</span></li>)}</ul>
+      </div>
+      <div class="card cy-deliv">
+        <h3 class="h4">What you get from an assessment</h3>
+        <ul class="check-list">{hub.deliverables.map((d) => <li><Icon name="check" />{d}</li>)}</ul>
+        <a class="link-arrow" href="/services/cybersecurity/assessment/">About security assessments<Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="industries" aria-labelledby="ind-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Industries</span>
+        <h2 class="h2" id="ind-title">Security for businesses that handle sensitive data</h2>
+      </div>
+      <ul class="cy-ind">
+        {hub.industries.map((i) => <li class="reveal"><span class="ico ico-navy"><Icon name={i.icon} /></span><b>{i.title}</b><span>{i.text}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <EngagementModels models={hub.models} title="Engagement models" />
+
+  <Faq items={hub.faq} title="Questions about our cybersecurity services" name="cyber-faq" ask={{ label: 'Ask a security specialist', href: '#contact' }} />
+  <SecurityContact />
+</Base>

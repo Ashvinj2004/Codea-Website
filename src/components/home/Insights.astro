@@ -1,0 +1,32 @@
+---
+/** Homepage: latest articles (from `latestPosts` in site.ts). */
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { latestPosts } from '../../data/site';
+const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const posts = [...latestPosts].sort((a, b) => b.date.localeCompare(a.date));
+---
+<section class="section bg-surface" aria-labelledby="ins-title">
+  <div class="container">
+    <div class="section-head-row">
+      <div class="section-head">
+        <span class="eyebrow">Insights</span>
+        <h2 class="h2" id="ins-title">From the Codea blog</h2>
+      </div>
+      <a class="link-arrow" href="/insights/blog/">All articles<Icon name="arrow-right" /></a>
+    </div>
+    <ul class="grid g-3">
+      {posts.map((p) => (
+        <li class="reveal">
+          <a class="card post" href={p.href}>
+            <div class="post-img"><Image src={p.img} alt="" width={720} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 400px" /></div>
+            <div class="post-body">
+              <div class="post-meta"><span class="tag tag-cyan">{p.tag}</span><time datetime={p.date}>{fmt.format(new Date(p.date))}</time>· {p.read} min read</div>
+              <b>{p.title}</b>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

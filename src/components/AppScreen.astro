@@ -1,0 +1,28 @@
+---
+/** A product "app window" mock-up rendered from data: optional KPI row plus one table. */
+import { cell, type Screen } from '../data/fr8';
+
+interface Props { screen: Screen; label: string; class?: string }
+const { screen: s, label, class: cls } = Astro.props;
+---
+<div class:list={['app', 'app-solo', cls]} role="img" aria-label={label}>
+  <div class="app-bar"><i></i><i></i><i></i><div class="app-url">{s.url}</div></div>
+  <div class="app-main">
+    <div class="app-title"><b>{s.title}</b><span>{s.meta}</span></div>
+    {s.kpis && (
+      <div class="kpis" style={`--n:${s.kpis.length}`}>
+        {s.kpis.map((k) => <div class="kpi"><small>{k.label}</small><strong>{k.value}</strong><em class:list={{ down: k.down }}>{k.note}</em></div>)}
+      </div>
+    )}
+    <div class="app-card">
+      <table class="tbl">
+        <thead><tr>{s.head.map((h) => <th>{h}</th>)}</tr></thead>
+        <tbody>
+          {s.rows.map((r) => (
+            <tr>{r.map((v, i) => { const c = cell(v, i); return <td class:list={{ mono: 'mono' in c && c.mono }}>{'chip' in c ? <span class={`chip chip-${c.chip}`}>{c.text}</span> : c.text}</td>; })}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

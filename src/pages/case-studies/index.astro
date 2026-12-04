@@ -1,0 +1,61 @@
+---
+/** Case studies index: /case-studies/ with industry and service filters (site.ts caseFilter). */
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CaseCard from '../../components/cases/CaseCard.astro';
+import CaseCta from '../../components/cases/CaseCta.astro';
+import { cases, industries, serviceLabels, type Industry, type ServiceKey } from '../../data/cases';
+import '../../styles/home.css';
+import '../../styles/cases.css';
+
+const usedIndustries = [...new Set(cases.map((c) => c.industry))] as Industry[];
+const usedServices = (Object.keys(serviceLabels) as ServiceKey[]).filter((s) => cases.some((c) => c.services.includes(s)));
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Codea case studies',
+  url: new URL('/case-studies/', Astro.site).href,
+  hasPart: cases.map((c) => ({ '@type': 'Article', headline: c.title, url: new URL(`/case-studies/${c.slug}/`, Astro.site).href })),
+};
+---
+<Base title="Case studies: logistics ERP, software and IT projects" description="How Codea helps clients run better: Codea FR8 at Nova Container Freight Station, ERP for Kochi Salem Pipeline, apps, e-commerce, AI and cloud platforms across seven industries.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <section class="cs-hero" aria-labelledby="cs-title">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Case studies', href: '/case-studies/' }]} />
+      <span class="eyebrow">Case studies</span>
+      <h1 class="display" id="cs-title">Our clients have ambitious ideas. We help bring them to life.</h1>
+      <p class="lead">From a container freight station in California to an oil pipeline joint venture in India, see how Codea’s products and engineering teams help clients run better.</p>
+    </div>
+  </section>
+
+  <section class="section-tight cs-list" aria-labelledby="cs-list-title">
+    <div class="container" data-case-filter>
+      <h2 class="sr-only" id="cs-list-title">All case studies</h2>
+      <div class="cs-filters">
+        <div class="cs-filter" role="group" aria-label="Filter by industry">
+          <span class="cs-filter-label">Industry</span>
+          <button type="button" class="chip-btn" data-group="industry" data-value="" aria-pressed="true">All</button>
+          {usedIndustries.map((i) => <button type="button" class="chip-btn" data-group="industry" data-value={i} aria-pressed="false">{industries[i]}</button>)}
+        </div>
+        <div class="cs-filter" role="group" aria-label="Filter by service">
+          <span class="cs-filter-label">Service</span>
+          <button type="button" class="chip-btn" data-group="services" data-value="" aria-pressed="true">All</button>
+          {usedServices.map((s) => <button type="button" class="chip-btn" data-group="services" data-value={s} aria-pressed="false">{serviceLabels[s]}</button>)}
+        </div>
+      </div>
+      <p class="cs-status" data-case-status aria-live="polite">Showing all {cases.length} case studies</p>
+      <ul class="grid g-3 cs-grid">
+        {cases.map((c) => <CaseCard c={c} filterable />)}
+      </ul>
+      <div class="cs-empty" data-case-empty hidden>
+        <p>No case studies match both filters yet.</p>
+        <button type="button" class="btn btn-secondary" data-case-reset>Show all case studies</button>
+      </div>
+    </div>
+  </section>
+
+  <CaseCta />
+</Base>

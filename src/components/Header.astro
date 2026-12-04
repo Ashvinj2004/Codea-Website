@@ -1,0 +1,114 @@
+---
+/** Site header: utility bar, logo, mega menus built from `menus` in site.ts, search dialog and the mobile drawer. */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { menus, company } from '../data/site';
+
+interface Props { cta?: { label: string; href: string } }
+const { cta = { label: 'Book a consultation', href: '/contact/' } } = Astro.props;
+const tel = company.phone.replace(/\s/g, '');
+---
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="utilbar">
+  <div class="container">
+    <ul class="u-left">
+      <li><a href={`tel:${tel}`}><Icon name="phone" />{company.phone}</a></li>
+      <li><a href={`mailto:${company.email}`}><Icon name="mail" />{company.email}</a></li>
+    </ul>
+    <ul>
+      <li><a href="/careers/">Careers</a></li>
+      <li><a href="/company/partners/">Partners</a></li>
+      <li><a href="/contact/">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<header class="site-header" data-header>
+  <div class="container hdr-inner">
+    <a class="brand" href="/" aria-label={`${company.name} home`}>
+      <Image src={company.logo} alt={company.name} width={175} loading="eager" fetchpriority="high" />
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="nav">
+        {menus.map((m) => (
+          <li>
+            <button class="nav-btn" type="button" aria-expanded="false" aria-controls={`mega-${m.id}`} data-menu={m.id}>
+              {m.label}<Icon name="chevron-down" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hdr-actions">
+      <button class="icon-btn hide-md" type="button" aria-label="Search the site" data-search-open><Icon name="search" /></button>
+      <a class="btn btn-coral btn-sm hide-md" href={cta.href}>{cta.label}</a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" data-drawer-open><Icon name="menu" /></button>
+    </div>
+  </div>
+
+  {menus.map((m) => (
+    <div class="mega" id={`mega-${m.id}`} data-mega={m.id}>
+      <div class="mega-inner">
+        <div class="mega-cols">
+          {m.groups.map((g) => (
+            <div class="mega-col">
+              <h2>{g.group}</h2>
+              {g.items.map((i) => (
+                <a class="mega-link" href={i.href}><b>{i.label}</b>{i.desc && <span>{i.desc}</span>}</a>
+              ))}
+            </div>
+          ))}
+        </div>
+        <aside class="mega-feature">
+          <span class="tag tag-cyan">{m.feature.tag}</span>
+          <b>{m.feature.title}</b>
+          <p>{m.feature.text}</p>
+          <a class="link-arrow" href={m.feature.href}>{m.feature.cta}<Icon name="arrow-right" /></a>
+        </aside>
+      </div>
+    </div>
+  ))}
+</header>
+<div class="mega-scrim" data-mega-scrim></div>
+
+<dialog class="drawer" aria-label="Menu" data-drawer>
+  <div class="drawer-head">
+    <Image src={company.logo} alt={company.name} width={110} />
+    <button class="icon-btn" type="button" aria-label="Close menu" data-drawer-close><Icon name="x" /></button>
+  </div>
+  <div class="drawer-body">
+    {menus.map((m) => (
+      <details>
+        <summary>{m.label}<Icon name="chevron-down" /></summary>
+        <div class="d-group">
+          {m.groups.map((g) => (
+            <>
+              <h3>{g.group}</h3>
+              {g.items.map((i) => <a href={i.href}>{i.label}</a>)}
+            </>
+          ))}
+        </div>
+      </details>
+    ))}
+  </div>
+  <div class="drawer-foot">
+    <a class="btn btn-coral" href={cta.href}>{cta.label}</a>
+    <a class="btn btn-secondary" href={`tel:${tel}`}><Icon name="phone" />{company.phone}</a>
+  </div>
+</dialog>
+
+<dialog class="search" aria-label="Search the site" data-search>
+  <div class="search-input">
+    <Icon name="search" />
+    <input type="search" placeholder="Search solutions, industries and services" aria-label="Search" data-search-input autocomplete="off" />
+    <button class="icon-btn" type="button" aria-label="Close search" data-search-close><Icon name="x" /></button>
+  </div>
+  <div class="search-list" role="listbox" data-search-list></div>
+</dialog>
+
+<script type="application/json" id="search-index" set:html={JSON.stringify(
+  menus.flatMap((m) => m.groups.flatMap((g) => g.items.map((i) => ({ t: i.label, d: i.desc ?? '', g: m.label, href: i.href }))))
+)} />

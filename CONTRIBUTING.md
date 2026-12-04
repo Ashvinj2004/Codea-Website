@@ -1,0 +1,113 @@
+# Contributing
+
+How the site is put together, and how to change it without breaking it. Read [README.md](README.md) first for
+setup, and [ACCESSIBILITY.md](ACCESSIBILITY.md) before building anything new.
+
+## How a page is made
+
+Every page follows the same pattern:
+
+```
+src/data/<area>.ts      typed content (copy, lists, FAQs, illustration data)
+        ↓
+src/pages/<url>.astro   picks the data, lays out sections, adds structured data (JSON-LD)
+        ↓
+src/components/…        reusable sections that render that data
+        ↓
+src/styles/<area>.css   styles for that area, on top of global.css
+```
+
+Pages with many similar entries (service pages, case studies, industries, FR8 modules) use one
+`[param].astro` file whose `getStaticPaths()` makes a page per entry in the data file. **To add another service,
+case study or industry, add an entry to the data file.** No new page file is needed.
+
+| Area | Data | Page file(s) | Components | Styles |
+|---|---|---|---|---|
+| Site-wide (menus, offices, logos, stats) | `site.ts` | `layouts/Base.astro` | `Header`, `Footer` | `global.css` |
+| Homepage | `site.ts`, `cases.ts` | `pages/index.astro` | `home/*` | `home.css` |
+| Codea FR8 | `fr8.ts` | `pages/solutions/logistics-erp.astro` | `fr8/*` | `fr8.css` |
+| FR8 modules | `fr8-modules.ts` | `pages/solutions/[module].astro` | `module/*` | `fr8.css` |
+| Software services | `services.ts` | `pages/services/index.astro`, `[service].astro` | `services/*` | `services.css` |
+| Cybersecurity | `cyber.ts` | `pages/services/cybersecurity/index.astro`, `[service].astro` | `cyber/*` | `cyber.css` |
+| Industries | `industries.ts` | `pages/industries/index.astro`, `[slug].astro` | (inline) | `industries.css` |
+| Case studies | `cases.ts` | `pages/case-studies/index.astro`, `[slug].astro` | `cases/*` | `cases.css` |
+| Contact | `site.ts` | `pages/contact.astro` | (inline) | `contact.css` |
+
+### Shared components (`src/components/`)
+
+| Component | Use it for |
+|---|---|
+| `Breadcrumbs` | The breadcrumb trail plus BreadcrumbList JSON-LD. Pass every level; the last is the current page. |
+| `ServiceHero` | Light two-column hero (text left, visual in the slot right), used by service pages. |
+| `SubNav` | The sticky "on this page" menu. Each link's `href` must match a section `id`; `site.ts` highlights the one in view. |
+| `Faq` | FAQ accordion (native `<details>`) plus FAQPage JSON-LD. Give each page a unique `name`. |
+| `EnquiryForm` | Navy enquiry form. Use a wrapper: `cyber/SecurityContact` or `services/ServiceContact`. |
+| `EngagementModels` | The "Ways to work with us" row. |
+| `AppScreen` | Draws a product screen from data (`Screen` type in `data/fr8.ts`). Always caption it "Illustrative example". |
+| `Icon` | Inline [Lucide](https://lucide.dev/icons/) icon by name, rendered at build time. An unknown name fails the build. |
+| `Todo` | A visible "TO CONFIRM" marker for unconfirmed content. None may remain at launch. |
+
+## Common tasks
+
+**Change copy.** Edit the data file for that area. Keep the TypeScript types happy (`npm run check`).
+
+**Add a service page.** Add an entry to `services` in `src/data/services.ts`: slug, texts, a `screen`
+illustration, `offer` items, `steps`, optional `blocks` (`groups`, `cards` or `compare`), `cases` (slugs from
+`cases.ts`), `related` and `faq`. Then add it to the Services menu in `src/data/site.ts`.
+
+Only commit images a page actually uses; remove any that stop being used.
+
+**Add a case study.** Add an entry to `cases` in `src/data/cases.ts` and its banner image to
+`src/assets/images/case-studies/banners/<slug>.jpg`. It appears on the index, in the filters and on related pages.
+
+**Add an image.** Put it in `src/assets/images/` (the maintainer can supply old-site images) and render it
+with Astro's `<Image>` so it is resized and converted to WebP. Write real `alt` text, or `alt=""` if it is
+decorative.
+
+**Add an icon.** Use any Lucide name in kebab case: `<Icon name="shield-check" />`.
+
+**Add a new kind of page.** Create the data file, a page in `src/pages/`, components in a new folder and an
+area stylesheet imported by the page. Use `Base` as the layout and `Breadcrumbs` at the top.
+
+## Conventions
+
+### Content
+- **Never invent facts.** Figures, client names, certifications and claims must come from Codea, its old
+  site or its brochure. If unsure, write `TODO_CONFIRM` in a code comment and add the question to `CONTENT-TODO.md`.
+- Plain, specific language. Sentence case for headings. No lorem ipsum in committed code.
+- Illustrations of software (`AppScreen`) are labelled "Illustrative example" and contain no real client data.
+
+### Code
+- **TypeScript** for data and scripts; every data file exports its types. Run `npm run check` before committing.
+- **Astro components** are server-rendered. Do not add client frameworks; put small enhancements in
+  `src/scripts/site.ts` as a function that does nothing if its elements are missing.
+- **Data attributes** (`data-menu`, `data-tab`, `data-case-filter`…) are the hooks between HTML and `site.ts`.
+  Use classes for styling only.
+- **One `<h1>` per page**, headings in order (no jumping from `h2` to `h4`), and unique `id`s.
+- Each component starts with a `/** … */` comment saying what it is and where it is used.
+
+### CSS
+- `global.css` declares the cascade layers: `reset, tokens, base, layout, components, sections, utilities`.
+  Area stylesheets go in `@layer sections`, so there is no specificity fight with the design system.
+- **Use the tokens** (`var(--navy)`, `var(--muted)`, `var(--radius-lg)`…) instead of raw values. Text colours are
+  chosen to pass WCAG AA contrast; check any new colour pair (see ACCESSIBILITY.md).
+- Class prefixes show where a style lives: `cy-` cyber.css, `sv-` services.css, `in-` industries.css,
+  `cs-`/`cd-` cases.css, `ct-` contact.css, `fr8-` fr8.css. Service pages reuse some `cy-` and `fr8-` classes
+  (hero, intro, navy bands, FAQ, form). That is intentional; do not duplicate them.
+- Mobile breakpoints are `max-width: 1080px` (tablet) and `max-width: 760px` (phone). Check 375px, 768px and
+  1024px widths: nothing may scroll sideways, and a lone last card in a grid should span the row.
+
+### Structured data and SEO
+- `Base` adds Organization JSON-LD; `Breadcrumbs` adds BreadcrumbList; `Faq` adds FAQPage. Pages add their own
+  (Service, SoftwareApplication, Article, CollectionPage, ContactPage) through `<script slot="head">`.
+- Every page passes a unique `title` and `description` to `Base`.
+
+## Before you commit
+
+1. `npm run check`: no type errors.
+2. `npm run build`: builds with no warnings about missing images or icons.
+3. Look at the changed pages in `npm run dev` at phone, tablet and desktop widths.
+4. Run through the checklist in [ACCESSIBILITY.md](ACCESSIBILITY.md).
+5. If you used anything unconfirmed, add it to `CONTENT-TODO.md`.
+
+Commit messages: a short imperative summary line ("Add DevOps service page"), then what changed and why.

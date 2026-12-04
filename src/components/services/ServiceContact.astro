@@ -1,0 +1,21 @@
+---
+/** Software enquiry form (navy) for the services overview and service pages. Posts topic=software. */
+import EnquiryForm from '../EnquiryForm.astro';
+import { interests } from '../../data/services';
+interface Props { checked?: string[]; title?: string }
+const { checked = [], title = 'Tell us what you want to build' } = Astro.props;
+---
+<EnquiryForm
+  title={title}
+  checked={checked}
+  eyebrow="Talk to our team"
+  lead="Tell us what you need built, modernized or supported. We will ask the right questions, agree the scope with you and send a proposal."
+  points={[
+    { icon: 'clock', title: 'A reply within one business day', text: 'With the questions we need to understand your project.' },
+    { icon: 'clipboard-list', title: 'Scope first, then a proposal', text: 'Cost depends on what is in scope, so we agree that first.' },
+    { icon: 'handshake', title: 'Projects, teams or support', text: 'A fixed-scope project, a dedicated team or engineers who join yours.' },
+  ]}
+  topic="software"
+  options={interests}
+  placeholder="What you want to build or change, the systems involved, your timeline…"
+/>

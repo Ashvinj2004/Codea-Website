@@ -1,0 +1,56 @@
+---
+/** Site footer: office addresses, links to every section (the no-JavaScript fallback for the header menus), legal links. */
+import { Image } from 'astro:assets';
+import { menus, offices, company, FOUNDED_YEAR, img } from '../data/site';
+
+const byId = (id: string) => menus.find((m) => m.id === id)!.groups.flatMap((g) => g.items);
+const services = byId('services').filter((i) =>
+  ['Custom software development', 'AI & data development', 'Application modernization', 'Cloud consulting & support', 'Cybersecurity', 'Staff augmentation'].includes(i.label)
+);
+const cols = [
+  { title: 'Solutions', items: byId('solutions') },
+  { title: 'Industries', items: byId('industries') },
+  { title: 'Services', items: services },
+  { title: 'Company', items: [...byId('company'), { label: 'Case studies', href: '/case-studies/' }, { label: 'Blog', href: '/insights/blog/' }] },
+];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <Image src={company.logo} alt={company.name} width={175} />
+        <p>Logistics and supply chain software, backed by enterprise software engineering. Serving clients since {FOUNDED_YEAR}, with offices in the United States, United Kingdom, Australia and India.</p>
+        <div class="ft-badges">
+          <Image src={img('brand/nasscom-member-logo.jpg')} alt="NASSCOM member" width={86} />
+        </div>
+      </div>
+      {cols.map((c) => (
+        <nav class="ft-col" aria-label={c.title}>
+          <h2>{c.title}</h2>
+          <ul>{c.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="ft-offices">
+      {offices.map((o) => (
+        <address style="font-style:normal">
+          <b>{o.city}, {o.country}{o.role && ` · ${o.role}`}</b>
+          {o.addr}<br />
+          <a href={`tel:${o.phone.replace(/\s/g, '')}`}>{o.phone}</a>
+        </address>
+      ))}
+    </div>
+
+    <div class="ft-bottom">
+      <span>© {year} {company.legalUS}. All rights reserved.</span>
+      <ul>
+        <li><a href="/privacy-policy/">Privacy policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/cookie-policy/">Cookies</a></li>
+        <li><a href="/sitemap-index.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

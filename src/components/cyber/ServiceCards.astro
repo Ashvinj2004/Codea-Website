@@ -1,0 +1,44 @@
+---
+/** Cybersecurity service cards. Full cards on the hub (VAPT featured); a compact row of links when `exclude` is set. */
+import Icon from '../Icon.astro';
+import { services } from '../../data/cyber';
+interface Props { exclude?: string }
+const { exclude } = Astro.props;
+const list = services.filter((s) => s.slug !== exclude);
+---
+{exclude ? (
+  <ul class="cy-related">
+    {list.map((s) => (
+      <li>
+        <a class="conn-card" href={`/services/cybersecurity/${s.slug}/`}>
+          <span class="ico ico-navy"><Icon name={s.icon} /></span>
+          <span><b>{s.name}</b><small>{s.solves}</small></span>
+          <Icon name="arrow-right" />
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <ul class="cy-cards">
+    {list.map((s) => (
+      <li class:list={['reveal', { 'cy-feature': s.slug === 'vapt' }]}>
+        <a class="card cy-card" href={`/services/cybersecurity/${s.slug}/`}>
+          <span class:list={['ico', s.slug === 'vapt' ? 'ico-coral' : 'ico-navy']}><Icon name={s.icon} /></span>
+          <h3 class="h4">{s.name}{s.slug === 'vapt' && <span class="tag tag-coral">Most requested</span>}</h3>
+          <p>{s.summary}</p>
+          {s.slug === 'vapt' && (
+            <ul class="cy-card-cover">{['Web and mobile apps', 'APIs', 'Networks', 'Cloud', 'Wireless', 'Social engineering'].map((c) => <li>{c}</li>)}</ul>
+          )}
+          {s.slug === 'vapt' && (
+            <div class="cy-card-deliv">
+              <b>Every test includes</b>
+              <ul class="check-list">{s.deliverables.map((d) => <li><Icon name="check" />{d.title}</li>)}</ul>
+            </div>
+          )}
+          <p class="cy-solves"><b>Solves:</b> {s.solves}</p>
+          <span class="link-arrow">Learn more<Icon name="arrow-right" /></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

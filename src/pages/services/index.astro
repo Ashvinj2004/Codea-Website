@@ -1,0 +1,137 @@
+---
+/** Services overview: /services/ */
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Faq from '../../components/Faq.astro';
+import EngagementModels from '../../components/EngagementModels.astro';
+import CaseCard from '../../components/cases/CaseCard.astro';
+import ServiceContact from '../../components/services/ServiceContact.astro';
+import { services, groups, cyberCard, models, alsoCovered } from '../../data/services';
+import { caseBySlug } from '../../data/cases';
+import { company, offices, FOUNDED_YEAR } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/fr8.css';
+import '../../styles/cyber.css';
+import '../../styles/cases.css';
+import '../../styles/services.css';
+
+const cards = (g: string) => [
+  ...(g === 'support' ? [cyberCard] : []),
+  ...services.filter((s) => s.group === g).map((s) => ({ slug: s.slug, name: s.name, icon: s.icon, summary: s.summary, href: `/services/${s.slug}/` })),
+];
+
+const products = [
+  { name: 'Codea FR8', text: 'Logistics ERP: forwarding, warehouse, transport, CFS', href: '/solutions/logistics-erp/' },
+  { name: 'Quarto ERP', text: 'Manufacturing and distribution ERP', href: '/industries/manufacturing/' },
+  { name: 'Quiq Retail', text: 'Cloud point of sale and retail ERP', href: '/industries/retail/' },
+  { name: 'Codea Treat', text: 'Clinic and outpatient software', href: '/industries/healthcare/' },
+];
+
+const featured = ['wga-logistics', 'ksppl', 'triune'].map(caseBySlug);
+const hubs = offices.filter((o) => o.role !== 'Delivery hub').map((o) => o.country.replace('United States', 'the US').replace('United Kingdom', 'the UK'));
+
+const faq = [
+  { q: 'What kind of software do you build?', a: 'Custom web applications, enterprise and ERP systems, AI and data solutions, and iOS and Android apps. We also modernize legacy systems, move them to the cloud, and test, maintain and secure the software you already run.' },
+  { q: 'Where is your team?', a: `Our delivery hub is in Kochi, India, with offices in ${hubs.slice(0, -1).join(', ')} and ${hubs.at(-1)}. We have been building software since ${FOUNDED_YEAR}.` },
+  { q: 'Can you work with our existing team or vendor?', a: 'Yes. We can take over and maintain software someone else built, test it, or add engineers to your team through staff augmentation.' },
+  { q: 'How does a project start?', a: 'Tell us what you need through the form on this page. We reply within one business day, agree the scope with you, and then send a proposal.' },
+  { q: 'Do you also sell ready-made software?', a: 'Yes. We build and sell our own products, including Codea FR8 for logistics, Quarto ERP for manufacturing and distribution, Quiq Retail and Codea Treat. Sometimes a product, configured for you, is the faster route.' },
+];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Software services',
+  url: new URL('/services/', Astro.site).href,
+  isPartOf: { '@type': 'WebSite', name: company.name, url: Astro.site?.toString() },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: [...services.map((s) => ({ name: s.name, href: `/services/${s.slug}/` })), { name: cyberCard.name, href: cyberCard.href }]
+      .map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: new URL(s.href, Astro.site).href })),
+  },
+};
+---
+<Base title="Software services: development, modernization, cloud, testing and support" description="Codea builds, modernizes, secures and supports business software: custom and enterprise development, AI, mobile apps, cloud, DevOps, testing, maintenance and staff augmentation.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <section class="sv-hero" aria-labelledby="sv-title">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }]} />
+      <span class="eyebrow">Services</span>
+      <h1 class="display" id="sv-title">Software services, from the first build to long-term support</h1>
+      <p class="lead">We design and build custom and enterprise software, modernize legacy systems, move them to the cloud, and keep them tested, secure and supported. One partner for the whole life of your software.</p>
+      <div class="btn-row">
+        <a class="btn btn-coral btn-lg" href="#contact">Discuss your project</a>
+        <a class="btn btn-secondary btn-lg" href="/case-studies/">See case studies</a>
+      </div>
+      <nav class="sv-jump" aria-label="Service groups">
+        {groups.map((g) => <a href={`#${g.id}`}>{g.label}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section" aria-label="All services">
+    <div class="container">
+      {groups.map((g, gi) => (
+        <div class="sv-group" id={g.id}>
+          <div class="sv-group-head">
+            <span class="eyebrow">0{gi + 1}</span>
+            <h2 class="h2">{g.label}</h2>
+            <p>{g.text}</p>
+          </div>
+          <ul class="sv-group-cards">
+            {cards(g.id).map((c) => (
+              <li class="reveal">
+                <a class:list={['card', 'sv-card', { 'sv-card-cyber': c.slug === 'cybersecurity' }]} href={c.href}>
+                  <span class:list={['ico', c.slug === 'cybersecurity' ? 'ico-coral' : 'ico-navy']}><Icon name={c.icon} /></span>
+                  <h3 class="h4">{c.name}</h3>
+                  <p>{c.summary}</p>
+                  <span class="link-arrow">{c.slug === 'cybersecurity' ? 'See security services' : 'Learn more'}<Icon name="arrow-right" /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="prod-title">
+    <div class="container">
+      <div class="sv-products">
+        <div>
+          <h2 class="h3" id="prod-title">Prefer a ready-made product?</h2>
+          <p>We also build and sell our own software. Configured for your business, a product can be the faster, lower-cost route.</p>
+        </div>
+        <ul>
+          {products.map((p) => <li><a href={p.href}><b>{p.name}</b><span>{p.text}</span></a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <EngagementModels models={models} title="Ways to work with us" />
+
+  <section class="section-tight" aria-labelledby="also-title">
+    <div class="container">
+      <h2 class="h3 cy-sub" id="also-title">Looking for e-commerce, SAP or IoT?</h2>
+      <ul class="sv-also">
+        {alsoCovered.map((a) => <li><a href={a.href}><span><b>{a.name}</b><small>{a.text}</small></span><Icon name="arrow-right" /></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="cases-title">
+    <div class="container">
+      <div class="section-head-row">
+        <h2 class="h3" id="cases-title">Recent work</h2>
+        <a class="link-arrow" href="/case-studies/">All case studies<Icon name="arrow-right" /></a>
+      </div>
+      <ul class="grid g-3">{featured.map((c) => <CaseCard c={c} />)}</ul>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Questions about our services" name="services-faq" ask={{ label: 'Ask our team', href: '#contact' }} />
+  <ServiceContact />
+</Base>

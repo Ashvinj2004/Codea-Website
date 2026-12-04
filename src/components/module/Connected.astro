@@ -1,0 +1,78 @@
+---
+/** FR8 module page: how the module connects to the rest of FR8, plus related case studies. */
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { fr8Modules, type Module } from '../../data/fr8-modules';
+import { cases as allCases } from '../../data/cases';
+interface Props { m: Module }
+const { m } = Astro.props;
+const others = fr8Modules.filter((x) => x.slug !== m.slug);
+const cases = allCases.filter((c) => m.caseStudies.includes(c.slug));
+---
+<section class="section" id="connected" aria-labelledby="conn-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Part of Codea FR8</span>
+      <h2 class="h2" id="conn-title">Connected to the rest of your operation</h2>
+      <p class="lead">{m.name} shares one database with every other FR8 module, so operations, documents and accounts stay in step.</p>
+    </div>
+    <ul class="conn">
+      <li>
+        <a class="conn-card conn-erp" href="/solutions/logistics-erp/">
+          <span class="fr8-mark fr8-mark-lg" aria-hidden="true">FR8</span>
+          <span><b>Codea FR8 Logistics ERP</b><small>The complete platform</small></span>
+          <Icon name="arrow-right" />
+        </a>
+      </li>
+      {others.map((o) => (
+        <li>
+          <a class="conn-card" href={`/solutions/${o.slug}/`}>
+            <span class="ico ico-navy"><Icon name={o.icon} /></span>
+            <span><b>{o.name}</b><small>Codea FR8 module</small></span>
+            <Icon name="arrow-right" />
+          </a>
+        </li>
+      ))}
+      {m.extend && (
+        <li>
+          <a class="conn-card" href={m.extend.href}>
+            <span class="ico ico-coral"><Icon name={m.extend.icon} /></span>
+            <span><b>{m.extend.title}</b><small>{m.extend.text}</small></span>
+            <Icon name="arrow-right" />
+          </a>
+        </li>
+      )}
+    </ul>
+
+    <div class="section-head-row rel-head" id="customers">
+      <h3 class="h3">Customers and resources</h3>
+      <a class="link-arrow" href="/case-studies/">All case studies<Icon name="arrow-right" /></a>
+    </div>
+    <ul class="grid g-3">
+      {cases.map((c) => (
+        <li class="reveal">
+          <a class="card case" href={`/case-studies/${c.slug}/`}>
+            <div class="case-img"><Image src={c.img} alt="" width={720} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 400px" /></div>
+            <div class="case-body">
+              <span class="tag">{c.tag}</span>
+              <b>{c.title}</b>
+              <p>{c.text}</p>
+              <span class="link-arrow">Read case study<Icon name="arrow-right" /></span>
+            </div>
+          </a>
+        </li>
+      ))}
+      {m.article && (
+        <li class="reveal">
+          <a class="card case case-news" href={m.article.href}>
+            <div class="case-body">
+              <span class="tag tag-cyan">{m.article.tag}</span>
+              <b>{m.article.title}</b>
+              <span class="link-arrow">Read the article<Icon name="arrow-right" /></span>
+            </div>
+          </a>
+        </li>
+      )}
+    </ul>
+  </div>
+</section>

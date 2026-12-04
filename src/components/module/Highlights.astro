@@ -1,0 +1,16 @@
+---
+/** FR8 module page: key highlights cards. */
+import Icon from '../Icon.astro';
+import type { Module } from '../../data/fr8-modules';
+interface Props { m: Module }
+const { m } = Astro.props;
+const cols = m.highlights.length % 3 === 0 ? 'g-3' : 'g-4';
+---
+<section class="section-tight bg-surface" id="why" aria-labelledby="hl-title">
+  <div class="container">
+    <h2 class="sr-only" id="hl-title">Why Codea FR8 for {m.name.toLowerCase()}</h2>
+    <ul class:list={['grid', cols, 'hl']}>
+      {m.highlights.map((h) => <li class="reveal"><span class="ico ico-navy"><Icon name={h.icon} /></span><b>{h.title}</b><p>{h.text}</p></li>)}
+    </ul>
+  </div>
+</section>

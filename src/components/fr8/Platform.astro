@@ -1,0 +1,42 @@
+---
+/** FR8 page: platform map of all modules around one database, with the "I run a…" role filter. */
+import Icon from '../Icon.astro';
+import { platform, roles } from '../../data/fr8';
+---
+<section class="section fr8-navy" id="platform" aria-labelledby="platform-title">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">The platform</span>
+      <h2 class="h2" id="platform-title">Everything a logistics business runs on, connected</h2>
+      <p class="lead">Choose the kind of business you run to see the FR8 modules it uses. Select a module to learn more.</p>
+    </div>
+
+    <div data-role-filter>
+      <div class="role-bar" role="group" aria-label="I run a…">
+        <span class="role-label">I run a…</span>
+        <button type="button" class="role-btn" data-role="" aria-pressed="true">Any logistics business</button>
+        {roles.map((r) => <button type="button" class="role-btn" data-role={r.id} aria-pressed="false">{r.label}</button>)}
+      </div>
+      <p class="sr-only" aria-live="polite" data-role-status></p>
+
+      <div class="pmap">
+        <div class="pmap-core">
+          <span class="fr8-mark fr8-mark-lg" aria-hidden="true">FR8</span>
+          <b>Codea FR8 core</b>
+          <p>One database with workflow controls. A shipment entered once drives documents, operations, billing and reporting.</p>
+          <ul>
+            <li><Icon name="check" />Dashboards with real-time analytics</li>
+            <li><Icon name="check" />Workflow-driven modules</li>
+            <li><Icon name="check" />Email and SMS automation</li>
+          </ul>
+        </div>
+        {platform.map((m) => (
+          <a class="pmap-item" href={m.href} data-for={m.for}>
+            <span class="ico"><Icon name={m.icon} /></span>
+            <span><b>{m.name}</b><small>{m.sub}</small></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

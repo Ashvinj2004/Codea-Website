@@ -1,0 +1,20 @@
+---
+/** Case study card (image, industry tag, title, client). `filterable` adds the data attributes the case-study filters use. */
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { industries, type Case } from '../../data/cases';
+interface Props { c: Case; filterable?: boolean }
+const { c, filterable = false } = Astro.props;
+---
+<li class="reveal" data-industry={filterable ? c.industry : undefined} data-services={filterable ? c.services.join(' ') : undefined}>
+  <a class="card case" href={`/case-studies/${c.slug}/`}>
+    <div class="case-img"><Image src={c.img} alt="" width={720} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 400px" /></div>
+    <div class="case-body">
+      <span class="tag">{industries[c.industry]}</span>
+      <b>{c.title}</b>
+      <p>{c.text}</p>
+      <span class="case-client">{c.client}</span>
+      <span class="link-arrow">Read case study<Icon name="arrow-right" /></span>
+    </div>
+  </a>
+</li>

@@ -1,0 +1,55 @@
+---
+/** Homepage: cybersecurity section with the sample penetration-test report. */
+import Icon from '../Icon.astro';
+import Report from '../cyber/Report.astro';
+
+const services = [
+  { icon: 'scan-search', title: 'Security assessment', text: 'Find gaps and misconfigurations', href: '/services/cybersecurity/assessment/' },
+  { icon: 'radar', title: 'Managed SOC', text: '24/7 monitoring and response', href: '/services/cybersecurity/soc/' },
+  { icon: 'activity', title: 'SIEM', text: 'Centralized security visibility', href: '/services/cybersecurity/siem/' },
+  { icon: 'clipboard-check', title: 'Compliance', text: 'Audit-ready controls', href: '/services/cybersecurity/compliance/' },
+  { icon: 'cloud', title: 'Cloud security', text: 'AWS, Azure and GCP', href: '/services/cybersecurity/cloud-security/' },
+];
+
+const steps = [
+  { title: 'Scope', text: 'Agree targets, rules of engagement and timing.' },
+  { title: 'Test', text: 'Automated scanning plus manual, real-world attack techniques.' },
+  { title: 'Report', text: 'Every finding ranked by risk, with clear fix guidance.' },
+  { title: 'Fix', text: 'Your team or ours remediates, prioritizing critical issues.' },
+  { title: 'Retest', text: 'We verify each fix and confirm the risk is closed.' },
+];
+---
+<section class="section" id="cybersecurity" aria-labelledby="cyber-title">
+  <div class="container">
+    <div class="cyber-grid">
+      <div class="cyber-intro">
+        <span class="eyebrow">Cybersecurity</span>
+        <h2 class="h2" id="cyber-title">Find the weaknesses before attackers do</h2>
+        <p class="lead">Codea's security team tests your applications, networks and cloud the way real attackers would. Then we help you fix what we find, monitor for new threats and stay compliant.</p>
+
+        <div class="cyber-svcs">
+          <a class="svc svc-feature" href="/services/cybersecurity/vapt/">
+            <span class="ico ico-coral"><Icon name="bug" /></span>
+            <b>Vulnerability assessment & penetration testing (VAPT)</b>
+            <span>Web and mobile apps, APIs, networks, cloud, wireless and social engineering</span>
+            <span class="tag tag-coral">Most requested</span>
+          </a>
+          {services.map((s) => (
+            <a class="svc" href={s.href}><span class="ico ico-navy"><Icon name={s.icon} /></span><b>{s.title}</b><span>{s.text}</span></a>
+          ))}
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-coral" href="/contact/?topic=security">Book a security assessment</a>
+          <a class="btn btn-secondary" href="/services/cybersecurity/">Explore cybersecurity</a>
+        </div>
+      </div>
+
+      <Report />
+    </div>
+
+    <ol class="steps" aria-label="How a Codea penetration test works">
+      {steps.map((s) => <li><b>{s.title}</b><p>{s.text}</p></li>)}
+    </ol>
+  </div>
+</section>

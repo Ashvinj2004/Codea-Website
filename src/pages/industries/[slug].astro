@@ -1,0 +1,144 @@
+---
+/** Industry pages: /industries/<slug>/, built from src/data/industries.ts. */
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AppScreen from '../../components/AppScreen.astro';
+import SubNav from '../../components/SubNav.astro';
+import Faq from '../../components/Faq.astro';
+import CaseCard from '../../components/cases/CaseCard.astro';
+import CaseCta from '../../components/cases/CaseCta.astro';
+import { industryPages, type IndustryPage } from '../../data/industries';
+import { cases } from '../../data/cases';
+import { company } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/fr8.css';
+import '../../styles/cases.css';
+import '../../styles/industries.css';
+
+export function getStaticPaths() {
+  return industryPages.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+interface Props { p: IndustryPage }
+const { p } = Astro.props;
+
+const contact = `/contact/?topic=${p.topic}`;
+const related = cases.filter((c) => p.caseIndustry?.includes(c.industry)).slice(0, 3);
+const links = [
+  { href: '#products', label: 'Products' },
+  { href: '#services', label: 'Services' },
+  ...(related.length ? [{ href: '#cases', label: 'Case studies' }] : []),
+  ...(p.faq ? [{ href: '#faq', label: 'FAQ' }] : []),
+];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': p.products.map((x) => ({
+    '@type': 'SoftwareApplication',
+    name: x.name,
+    applicationCategory: 'BusinessApplication',
+    description: x.text,
+    publisher: { '@type': 'Organization', name: company.name, url: Astro.site?.toString() },
+    url: new URL(x.href ?? `/industries/${p.slug}/`, Astro.site).href,
+  })),
+};
+---
+<Base title={p.seoTitle} description={p.description} cta={{ label: p.primary, href: contact }}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <section class="in-hero" aria-labelledby="in-title">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/' }, { label: p.name, href: `/industries/${p.slug}/` }]} />
+      <div class="in-hero-grid">
+        <div>
+          <span class="eyebrow">Industries · {p.name}</span>
+          <h1 class="display" id="in-title">{p.title}</h1>
+          <p class="lead">{p.lead}</p>
+          <div class="btn-row">
+            <a class="btn btn-coral btn-lg" href={contact}>{p.primary}</a>
+            <a class="btn btn-secondary btn-lg" href="#products">See the products</a>
+          </div>
+        </div>
+        <figure class="in-screen">
+          <AppScreen screen={p.screen} label={`Illustrative example of ${p.products[0].name}: ${p.screen.title}`} />
+          <figcaption>Illustrative example</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <SubNav title={p.short} mark={false} cta={{ label: 'Book a demo', href: contact }} links={links} />
+
+  <section class="section-tight bg-surface" id="needs" aria-labelledby="needs-title">
+    <div class="container">
+      <h2 class="h3 in-sub" id="needs-title">What {p.short.toLowerCase()} businesses need from their software</h2>
+      <ul class:list={['grid', p.needs.length === 3 ? 'g-3' : 'g-4', 'in-needs']}>
+        {p.needs.map((n) => <li class="reveal"><span class="ico ico-navy"><Icon name={n.icon} /></span><b>{n.title}</b><p>{n.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="products" aria-labelledby="prod-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Products</span>
+        <h2 class="h2" id="prod-title">{p.products.length > 1 ? `Codea products for ${p.short.toLowerCase()}` : `Codea software for ${p.short.toLowerCase()}`}</h2>
+      </div>
+      <ul class="in-products">
+        {p.products.map((x, i) => (
+          <li class:list={['in-product', 'reveal', { 'in-product-lead': i === 0 }, { 'in-product-plain': !x.modules.length }]}>
+            <div class="in-product-copy">
+              <span class="in-tagline">{x.tagline}</span>
+              <h3 class="h3">{x.name}</h3>
+              <p>{x.text}</p>
+              {x.facts && <ul class="in-facts">{x.facts.map((f) => <li><Icon name="check" />{f}</li>)}</ul>}
+              {x.href && <a class="link-arrow" href={x.href}>{x.cta}<Icon name="arrow-right" /></a>}
+            </div>
+            {x.modules.length > 0 && (
+              <div class="in-modules">
+                {x.modules.map((g) => (
+                  <div>
+                    {g.title && <h4 class="in-mod-title">{g.title}</h4>}
+                    <ul class="in-chips">{g.items.map((m) => <li>{m}</li>)}</ul>
+                  </div>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight" id="services" aria-labelledby="svc-title">
+    <div class="container">
+      <h2 class="h3 in-sub" id="svc-title">Engineering and security services</h2>
+      <ul class="grid g-3">
+        {p.services.map((s) => (
+          <li class="reveal"><a class="card in-svc" href={s.href}><span class="ico ico-navy"><Icon name={s.icon} /></span><b>{s.title}</b><p>{s.text}</p><span class="link-arrow">Learn more<Icon name="arrow-right" /></span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section-tight" id="cases" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="section-head-row">
+          <h2 class="h3" id="cases-title">Case studies</h2>
+          <a class="link-arrow" href="/case-studies/">All case studies<Icon name="arrow-right" /></a>
+        </div>
+        <ul class="grid g-3">{related.map((c) => <CaseCard c={c} />)}</ul>
+      </div>
+    </section>
+  )}
+
+  {p.faq && <Faq items={p.faq} title={`Questions about Codea software for ${p.short.toLowerCase()}`} name={`${p.slug}-faq`} ask={{ label: 'Ask us', href: contact }} />}
+
+  <CaseCta
+    title={`Let's talk about your ${p.short.toLowerCase()} business`}
+    text="Tell us how you work today. We reply within one business day."
+    primary={{ label: p.primary, href: contact }}
+    secondary={{ label: 'All industries', href: '/industries/' }}
+  />
+</Base>

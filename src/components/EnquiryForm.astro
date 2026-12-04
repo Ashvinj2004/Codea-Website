@@ -1,0 +1,78 @@
+---
+/**
+ * Enquiry form on a navy band (section id "contact"). Posts to /api/contact; the backend is still to be built.
+ * Wrapped by cyber/SecurityContact.astro (topic=security) and services/ServiceContact.astro (topic=software).
+ * site.ts validates it and shows the thank-you message.
+ */
+import Icon from './Icon.astro';
+interface Point { icon: string; title: string; text: string }
+interface Props {
+  title: string;
+  eyebrow: string;
+  lead: string;
+  /** Three short reassurances shown beside the form. */
+  points: Point[];
+  /** Hidden "topic" value, matching the contact page topics (security, software, fr8…). */
+  topic: string;
+  /** Checkbox options for "What do you need?". */
+  options: string[];
+  /** Options ticked when the page loads. */
+  checked?: string[];
+  placeholder?: string;
+}
+const { title, eyebrow, lead, points, topic, options, checked = [], placeholder = '' } = Astro.props;
+---
+<section class="section fr8-navy" id="contact" aria-labelledby="contact-title">
+  <div class="container demo">
+    <div>
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="h2" id="contact-title">{title}</h2>
+      <p class="lead">{lead}</p>
+      <ul class="demo-points">
+        {points.map((p) => <li><Icon name={p.icon} /><span><b>{p.title}</b>{p.text}</span></li>)}
+      </ul>
+    </div>
+
+    <div class="demo-card">
+      <form class="form" data-validate action="/api/contact" method="post">
+        <input type="hidden" name="topic" value={topic} />
+        <div class="form-row">
+          <div class="field">
+            <label for="c-name">Full name</label>
+            <input id="c-name" name="name" autocomplete="name" required />
+            <p class="err">Enter your name</p>
+          </div>
+          <div class="field">
+            <label for="c-email">Business email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required />
+            <p class="err">Enter a valid business email</p>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="c-company">Company</label>
+            <input id="c-company" name="company" autocomplete="organization" required />
+            <p class="err">Enter your company name</p>
+          </div>
+          <div class="field">
+            <label for="c-country">Country <span class="opt">(optional)</span></label>
+            <input id="c-country" name="country" autocomplete="country-name" />
+          </div>
+        </div>
+        <fieldset class="field pick">
+          <legend>What do you need? <span class="opt">(optional)</span></legend>
+          <div class="pick-list">
+            {options.map((m, i) => <label class="pick-item"><input type="checkbox" name="services" value={m} id={`c-s${i}`} checked={checked.includes(m)} /><span>{m}</span></label>)}
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="c-msg">What should we know? <span class="opt">(optional)</span></label>
+          <textarea id="c-msg" name="message" placeholder={placeholder}></textarea>
+        </div>
+        <button class="btn btn-coral btn-lg" type="submit">Send enquiry</button>
+        <p class="form-note">We use your details only to reply to your enquiry.</p>
+      </form>
+      <div class="form-success" data-form-success hidden tabindex="-1">Thanks, we've received your enquiry. We'll reply within one business day.</div>
+    </div>
+  </div>
+</section>

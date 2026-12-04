@@ -1,0 +1,80 @@
+---
+/** Homepage: consultation form (posts to /api/consultation). */
+import Icon from '../Icon.astro';
+---
+<section class="section" id="consult" aria-labelledby="consult-title">
+  <div class="container consult">
+    <div class="stack-lg">
+      <div>
+        <span class="eyebrow">Book a consultation</span>
+        <h2 class="h2" id="consult-title" style="margin-top:12px">Talk to a Codea specialist</h2>
+      </div>
+      <p class="lead">Tell us what you run today. We'll show you Codea FR8, scope a security test, or put you in touch with the right engineering team.</p>
+      <ul class="points">
+        <li><span class="ico"><Icon name="monitor-play" /></span><div><b>Codea FR8 demo</b><span>A walkthrough built around your shipments, not a generic deck.</span></div></li>
+        <li><span class="ico ico-coral"><Icon name="shield-check" /></span><div><b>Security assessment</b><span>Scope a VAPT engagement or a full security review.</span></div></li>
+        <li><span class="ico ico-navy"><Icon name="clock" /></span><div><b>Reply within one business day</b><span>From whichever office is closest to you.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="consult-card">
+      <form class="form" data-validate action="/api/consultation" method="post">
+        <div class="form-row">
+          <div class="field">
+            <label for="c-name">Full name</label>
+            <input id="c-name" name="name" autocomplete="name" required />
+            <p class="err">Enter your name</p>
+          </div>
+          <div class="field">
+            <label for="c-email">Business email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required />
+            <p class="err">Enter a valid business email</p>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="c-company">Company <span class="opt">(optional)</span></label>
+            <input id="c-company" name="company" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="c-phone">Phone <span class="opt">(optional)</span></label>
+            <input id="c-phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-topic">I'm interested in</label>
+          <select id="c-topic" name="topic" required>
+            <option value="">Choose one</option>
+            <optgroup label="Logistics solutions">
+              <option>Codea FR8 logistics ERP</option>
+              <option>Freight forwarding</option>
+              <option>Warehouse management</option>
+              <option>Transportation & dispatch</option>
+              <option>Container freight station</option>
+              <option>Fleet or port management</option>
+            </optgroup>
+            <optgroup label="Cybersecurity">
+              <option value="security">Penetration testing (VAPT)</option>
+              <option>Managed SOC or SIEM</option>
+              <option>Compliance or security assessment</option>
+            </optgroup>
+            <optgroup label="Industries and services">
+              <option>Another Codea industry product</option>
+              <option>Build or modernize software</option>
+              <option>Cloud, QA or support</option>
+              <option>Staff augmentation</option>
+            </optgroup>
+          </select>
+          <p class="err">Choose what you're interested in</p>
+        </div>
+        <div class="field">
+          <label for="c-msg">What would you like to discuss? <span class="opt">(optional)</span></label>
+          <textarea id="c-msg" name="message"></textarea>
+        </div>
+        <button class="btn btn-coral btn-lg" type="submit">Book a consultation</button>
+        <p class="form-note">We use your details only to reply to this request.</p>
+      </form>
+      <div class="form-success" data-form-success hidden tabindex="-1">Thanks, we've received your request. A Codea specialist will reply within one business day.</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+---
+/** FR8 page: reasons to choose Codea FR8. */
+import Icon from '../Icon.astro';
+const pillars = [
+  { icon: 'database', title: 'One shared record', text: 'Operations, documents, billing and reports all work from the same shipment.' },
+  { icon: 'workflow', title: 'Enter data once', text: 'Workflow controls and automation cut re-keying and the errors that come with it.' },
+  { icon: 'globe', title: 'Built for global trade', text: 'Multiple currencies, tax rules and international transactions.' },
+  { icon: 'gauge', title: 'Real-time visibility', text: 'Live dashboards for your team and live status for customers and partners.' },
+];
+const without = [
+  'Shipment details typed again for documents, invoices and reports',
+  'Warehouse, transport, customs and accounts in separate systems',
+  'Customers calling to ask where their cargo is',
+  'Invoices raised late, or missed entirely',
+  'Month-end reports built by hand in spreadsheets',
+];
+const withFr8 = [
+  'Waybills, bills of lading and manifests generated from one booking',
+  'Forwarding, customs, warehouse, transport and CFS share one record',
+  'Customers track shipments online and get automatic notices',
+  'Invoices scheduled at any point, regardless of ETD or ETA',
+  'Statutory and management reports ready when you need them',
+];
+---
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why Codea FR8</span>
+      <h2 class="h2" id="why-title">One system instead of five disconnected tools</h2>
+      <p class="lead">Codea FR8 replaces spreadsheets, standalone accounting and separate warehouse, transport and customs tools with one integrated platform.</p>
+    </div>
+    <ul class="grid g-4 pillars">
+      {pillars.map((p) => <li class="reveal"><span class="ico ico-navy"><Icon name={p.icon} /></span><b>{p.title}</b><p>{p.text}</p></li>)}
+    </ul>
+    <div class="compare reveal">
+      <div class="compare-col">
+        <h3><Icon name="x" />Without an integrated ERP</h3>
+        <ul>{without.map((t) => <li><Icon name="minus" />{t}</li>)}</ul>
+      </div>
+      <div class="compare-col compare-fr8">
+        <h3><Icon name="check" />With Codea FR8</h3>
+        <ul>{withFr8.map((t) => <li><Icon name="check" />{t}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>

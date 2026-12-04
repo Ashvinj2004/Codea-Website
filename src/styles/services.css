@@ -1,0 +1,107 @@
+/* Services overview and software service pages (/services/…). Builds on cyber.css (hero, intro, cards) and fr8.css (navy bands, FAQ, form). */
+@layer sections {
+  /* ---------- optional blocks ---------- */
+  .sv-groups { display: grid; grid-template-columns: repeat(min(var(--n), 4), minmax(0, 1fr)); gap: 16px; }
+  .sv-groups > li { padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff; border-top: 3px solid var(--cyan); }
+  .sv-groups .check-list { margin-top: 10px; font-size: 14.5px; }
+
+  .sv-cards { display: grid; grid-template-columns: repeat(min(var(--n), 5), minmax(0, 1fr)); gap: 16px; }
+  .sv-cards[style="--n:6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sv-cards > li { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff; }
+  .sv-cards .tag { margin-bottom: 4px; }
+  .sv-cards p { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+  .sv-compare-wrap { border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff; overflow: hidden; }
+  .sv-compare { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .sv-compare th, .sv-compare td { padding: 16px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .sv-compare tbody tr:last-child > * { border-bottom: 0; }
+  .sv-compare thead th { font-size: 15px; font-weight: 700; background: var(--surface); }
+  .sv-compare tbody th { width: 22%; font-weight: 700; font-size: 14px; color: var(--muted); }
+  .sv-compare td { color: var(--muted); }
+  .sv-compare .is-us { background: color-mix(in srgb, var(--cyan) 7%, #fff); color: var(--text); font-weight: 600; }
+  .sv-compare thead .is-us { background: var(--navy); color: #fff; }
+
+  /* ---------- benefits ---------- */
+  .sv-benefits { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-xl); background: linear-gradient(120deg, var(--surface), #fff 70%); border: 1px solid var(--border); }
+  .sv-benefits .check-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 24px; font-size: 15.5px; }
+  .sv-benefits .check-list li { color: var(--text); font-weight: 600; }
+
+  /* ---------- related services ---------- */
+  .sv-related { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 12px; }
+  .sv-related .conn-card { flex-direction: column; align-items: flex-start; padding: 18px; height: 100%; }
+  .sv-related .conn-card > .icon { display: none; }
+  .sv-related .conn-card .ico { width: 38px; height: 38px; }
+  .sv-related small { line-height: 1.4; }
+
+  /* ---------- overview ---------- */
+  .sv-hero { position: relative; padding-block: 28px clamp(40px, 5vw, 64px); overflow: clip; isolation: isolate; background:
+    radial-gradient(900px 480px at 85% 10%, color-mix(in srgb, var(--cyan) 11%, transparent), transparent 60%),
+    radial-gradient(700px 400px at 8% 0%, color-mix(in srgb, var(--coral) 7%, transparent), transparent 60%), #fff; }
+  .sv-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(rgb(15 35 64 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(15 35 64 / .045) 1px, transparent 1px);
+    background-size: 48px 48px; mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 70%); }
+  .sv-hero .eyebrow { display: block; margin-top: clamp(28px, 4vw, 48px); }
+  .sv-hero .display { margin-top: 16px; max-width: 880px; font-size: clamp(34px, 3.8vw, 50px); }
+  .sv-hero .lead { margin-top: 20px; max-width: 720px; }
+  .sv-hero .btn-row { margin-top: 30px; }
+  .sv-jump { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+  .sv-jump a { font-weight: 700; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .sv-jump a::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
+  .sv-jump a:hover { color: var(--accent); }
+
+  .sv-group { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; scroll-margin-top: calc(var(--header-h) + 24px); }
+  .sv-group + .sv-group { margin-top: clamp(40px, 5vw, 64px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--border); }
+  .sv-group-head { position: sticky; top: calc(var(--header-h) + 24px); }
+  .sv-group-head .h2 { margin-top: 10px; }
+  .sv-group-head p { margin-top: 10px; color: var(--muted); }
+  .sv-group-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .sv-group-cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .sv-card { display: flex; flex-direction: column; gap: 10px; height: 100%; }
+  .sv-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); translate: 0 -2px; }
+  .sv-card .ico { margin-bottom: 4px; }
+  .sv-card p { color: var(--muted); font-size: 15px; }
+  .sv-card .link-arrow { margin-top: auto; padding-top: 6px; }
+  .sv-card-cyber { border-color: color-mix(in srgb, var(--coral) 30%, var(--border)); background: linear-gradient(120deg, #FFF6F6, #fff 55%); }
+
+  .sv-products { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(28px, 4vw, 56px); align-items: center; padding: clamp(28px, 4vw, 44px); border-radius: var(--radius-xl); background: var(--navy-deep); color: #fff; }
+  .sv-products .h3 { color: #fff; }
+  .sv-products > div > p { margin-top: 10px; color: var(--on-navy-muted); }
+  .sv-products ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sv-products a { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: var(--radius); background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .12); color: #fff; text-decoration: none; height: 100%; }
+  .sv-products a:hover { background: rgb(255 255 255 / .09); border-color: rgb(255 255 255 / .25); }
+  .sv-products a b { font-size: 16px; }
+  .sv-products a span { color: var(--on-navy-faint); font-size: 13.5px; }
+
+  .sv-also { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .sv-also a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; text-decoration: none; color: var(--text); height: 100%; }
+  .sv-also a:hover { border-color: var(--border-strong); }
+  .sv-also b { display: block; font-size: 15px; }
+  .sv-also small { color: var(--muted); font-size: 13px; }
+  .sv-also .icon { width: 18px; height: 18px; color: var(--accent); flex: none; }
+
+  @media (max-width: 1080px) {
+    .sv-groups, .sv-cards, .sv-cards[style="--n:6"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sv-groups > li:last-child:nth-child(odd), .sv-cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .sv-related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wf[style="--n:4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sv-group { grid-template-columns: minmax(0, 1fr); }
+    .sv-group-head { position: static; }
+    .sv-products { grid-template-columns: minmax(0, 1fr); }
+    .sv-also { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .sv-groups, .sv-cards, .sv-cards[style="--n:6"], .sv-related, .sv-benefits, .sv-benefits .check-list, .sv-group-cards, .sv-products ul, .sv-also { grid-template-columns: minmax(0, 1fr); }
+    .sv-related .conn-card { flex-direction: row; }
+    .wf[style="--n:4"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    /* comparison table becomes one card per row */
+    .sv-compare thead { display: none; }
+    .sv-compare, .sv-compare tbody, .sv-compare tr, .sv-compare th, .sv-compare td { display: block; width: 100%; }
+    .sv-compare tr { border-bottom: 1px solid var(--border); }
+    .sv-compare tbody tr:last-child { border-bottom: 0; }
+    .sv-compare tbody th { width: 100%; padding: 16px 18px 6px; font-size: 15px; color: var(--text); }
+    .sv-compare td { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); gap: 12px; padding: 6px 18px; border: 0; font-size: 14px; }
+    .sv-compare td:last-child { padding-bottom: 16px; }
+    .sv-compare td::before { content: attr(data-label); font-weight: 700; color: var(--faint); font-size: 12.5px; }
+    .sv-compare .is-us { background: none; }
+  }
+}

@@ -1,0 +1,12 @@
+---
+/** Row of engagement models ("Ways to work with us") used on cybersecurity and software service pages. */
+import type { Step } from '../data/cyber';
+interface Props { models: Step[]; title?: string }
+const { models, title = 'Ways to work with us' } = Astro.props;
+---
+<section class="section-tight" aria-labelledby="models-title">
+  <div class="container">
+    <h2 class="h3 cy-sub" id="models-title">{title}</h2>
+    <ul class="cy-models">{models.map((m) => <li><b>{m.title}</b><span>{m.text}</span></li>)}</ul>
+  </div>
+</section>

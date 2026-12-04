@@ -1,0 +1,18 @@
+---
+/** Compact row of related service links (software services and the cybersecurity hub). */
+import Icon from '../Icon.astro';
+import { relatedCard } from '../../data/services';
+interface Props { slugs: string[] }
+const list = Astro.props.slugs.map(relatedCard);
+---
+<ul class="sv-related" style={`--n:${list.length}`}>
+  {list.map((s) => (
+    <li>
+      <a class="conn-card" href={s.href}>
+        <span class="ico ico-navy"><Icon name={s.icon} /></span>
+        <span><b>{s.name}</b><small>{s.summary}</small></span>
+        <Icon name="arrow-right" />
+      </a>
+    </li>
+  ))}
+</ul>

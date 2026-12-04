@@ -1,0 +1,43 @@
+---
+/** FR8 page: customer logos and FR8 case study cards. */
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { caseStudies } from '../../data/cases';
+const picks = caseStudies.filter((c) => c.slug === 'nova-cfs' || c.slug === 'wga-logistics');
+---
+<section class="section bg-surface" id="customers" aria-labelledby="cust-title">
+  <div class="container">
+    <div class="section-head-row">
+      <div class="section-head">
+        <span class="eyebrow">Customers</span>
+        <h2 class="h2" id="cust-title">Trusted by logistics operators</h2>
+      </div>
+      <a class="link-arrow" href="/case-studies/">All case studies<Icon name="arrow-right" /></a>
+    </div>
+    <ul class="grid g-3">
+      {picks.map((c) => (
+        <li class="reveal">
+          <a class="card case" href={`/case-studies/${c.slug}/`}>
+            <div class="case-img"><Image src={c.img} alt="" width={720} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 400px" /></div>
+            <div class="case-body">
+              <span class="tag">{c.tag}</span>
+              <b>{c.title}</b>
+              <p>{c.text}</p>
+              <span class="link-arrow">Read case study<Icon name="arrow-right" /></span>
+            </div>
+          </a>
+        </li>
+      ))}
+      <li class="reveal">
+        <a class="card case case-news" href="/insights/news/">
+          <div class="case-body">
+            <span class="tag tag-cyan">News</span>
+            <b>Codea enables digital transformation for NCFS Freight &amp; Logistics</b>
+            <p>A strategic tie-up with an air and ocean freight leader to digitize IT operations, including system re-engineering, infrastructure and applications.</p>
+            <span class="link-arrow">Read the announcement<Icon name="arrow-right" /></span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

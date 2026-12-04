@@ -1,0 +1,113 @@
+/* Cybersecurity hub and service pages (/services/cybersecurity/…). Light Direction A, with navy bands from fr8.css. */
+@layer sections {
+  /* ---------- hero ---------- */
+  .cy-hero { position: relative; padding-block: 28px 0; overflow: clip; isolation: isolate; background:
+    radial-gradient(900px 480px at 85% 10%, color-mix(in srgb, var(--cyan) 11%, transparent), transparent 60%),
+    radial-gradient(700px 400px at 8% 0%, color-mix(in srgb, var(--coral) 7%, transparent), transparent 60%), #fff; }
+  .cy-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(rgb(15 35 64 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(15 35 64 / .045) 1px, transparent 1px);
+    background-size: 48px 48px; mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 70%); }
+  .cy-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 56px); align-items: center; padding-block: clamp(36px, 5vw, 60px) clamp(44px, 5vw, 72px); }
+  .cy-hero .display { margin-top: 16px; font-size: clamp(34px, 3.8vw, 50px); }
+  .cy-hero .lead { margin-top: 20px; max-width: 580px; }
+  .cy-hero .btn-row { margin-top: 30px; }
+  .cy-reply { margin-top: 16px; font-size: 13.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .cy-reply::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px var(--ok-bg); }
+  .cy-hero-visual { min-width: 0; }
+  .cy-hero .report { position: static; }
+  .cy-screen { margin: 0; }
+  .cy-screen .app { box-shadow: var(--shadow-lg), 0 0 0 1px rgb(15 30 51 / .06); }
+  .cy-screen figcaption { margin-top: 10px; font-size: 12.5px; color: var(--faint); text-align: right; }
+  .cy-cover { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding-block: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+  .cy-cover ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .cy-cover li { font-weight: 700; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
+  .cy-cover li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
+
+  /* ---------- service cards ---------- */
+  .cy-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .cy-card { display: flex; flex-direction: column; gap: 10px; height: 100%; }
+  .cy-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); translate: 0 -2px; }
+  .cy-card .ico { margin-bottom: 6px; }
+  .cy-card .h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .cy-card p { color: var(--muted); font-size: 15px; }
+  .cy-card .cy-solves { font-size: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .cy-card .cy-solves b { color: var(--text); }
+  .cy-card .link-arrow { margin-top: auto; padding-top: 6px; }
+  .cy-feature { grid-column: span 2; grid-row: span 2; }
+  .cy-feature .cy-card { padding: clamp(28px, 3vw, 40px); }
+  .cy-feature .h4 { font-size: 24px; }
+  .cy-card-cover { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 6px; }
+  .cy-card-cover li { padding: 6px 12px; border-radius: 99px; background: #fff; border: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+  .cy-card-deliv { margin-top: 8px; padding: 18px 20px; border-radius: var(--radius); background: rgb(255 255 255 / .75); border: 1px solid var(--border); }
+  .cy-card-deliv > b { font-size: 14px; }
+  .cy-card-deliv .check-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin-top: 6px; font-size: 14.5px; }
+  .cy-related { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .cy-related .conn-card { flex-direction: column; padding: 18px; }
+  .cy-related .conn-card > .icon { display: none; }
+  .cy-related .conn-card { align-items: flex-start; }
+  .cy-related .conn-card .ico { width: 38px; height: 38px; }
+  .cy-related small { line-height: 1.4; }
+  .cy-feature .cy-card { border-color: color-mix(in srgb, var(--coral) 35%, var(--border)); background: linear-gradient(120deg, #FFF6F6, #fff 55%); }
+  .cy-feature .cy-card p:not(.cy-solves) { font-size: 16.5px; max-width: 560px; }
+
+  /* ---------- intro / why it matters ---------- */
+  .cy-intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 72px); }
+  .cy-intro p { margin-top: 12px; color: var(--muted); font-size: 16.5px; line-height: 1.65; }
+
+  /* ---------- scope ---------- */
+  .cy-scope .card { display: flex; flex-direction: column; gap: 10px; height: 100%; }
+  .cy-scope p, .cy-stages p { color: var(--muted); font-size: 15px; }
+
+  /* ---------- split layouts ---------- */
+  .cy-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .cy-split .h2 { margin-top: 12px; }
+  .cy-split .lead { margin-top: 16px; }
+  .cy-deliverables { display: grid; gap: 10px; }
+  .cy-deliverables li { display: flex; gap: 14px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; color: var(--muted); font-size: 14.5px; }
+  .cy-deliverables .icon { width: 22px; height: 22px; color: var(--cyan-ink); flex: none; margin-top: 1px; }
+  .cy-deliverables b { display: block; color: var(--text); font-size: 15.5px; }
+  .cy-deliv { display: flex; flex-direction: column; gap: 12px; }
+  .cy-deliv .link-arrow { margin-top: 6px; }
+
+  /* framework / platform chips */
+  .cy-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .cy-chips li { flex: 1 1 150px; }
+  .cy-chips li { padding: 14px 16px; border-radius: var(--radius); background: #fff; border: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+  .cy-chips b { display: block; font-size: 16px; color: var(--text); }
+  .cy-stack { display: grid; grid-template-columns: repeat(min(var(--n), 5), minmax(0, 1fr)); gap: 12px; }
+  .cy-stack li { display: flex; flex-direction: column; gap: 6px; padding: 22px 20px; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--cyan); color: var(--muted); font-size: 14.5px; }
+  .cy-stack b { color: var(--text); font-size: 18px; }
+
+  /* ---------- stages, models, industries ---------- */
+  .cy-sub { margin-bottom: 24px; }
+  .cy-stages .card { display: flex; flex-direction: column; gap: 10px; }
+  .cy-stages .check-list { margin-top: 4px; }
+  .cy-models { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff; }
+  .cy-models li { display: flex; flex-direction: column; gap: 4px; padding: 22px; border-right: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+  .cy-models li:last-child { border-right: 0; }
+  .cy-models b { color: var(--text); font-size: 16px; }
+  .cy-ind { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .cy-ind li { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: var(--radius-lg); border: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+  .cy-ind .ico { margin-bottom: 4px; }
+  .cy-ind b { color: var(--text); font-size: 16px; }
+
+  @media (max-width: 1080px) {
+    .cy-hero-grid, .cy-split { grid-template-columns: minmax(0, 1fr); }
+    .cy-hero-visual { max-width: 640px; }
+    .cy-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cy-feature { grid-row: auto; }
+    .cy-related { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cy-cards li:last-child:nth-child(even) { grid-column: 1 / -1; }
+    .cy-stack { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .cy-models { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cy-models li:nth-child(2n) { border-right: 0; }
+    .cy-models li:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+  }
+  @media (max-width: 760px) {
+    .cy-cards, .cy-intro, .cy-models, .cy-card-deliv .check-list, .cy-related { grid-template-columns: minmax(0, 1fr); }
+    .cy-related .conn-card { flex-direction: row; }
+    .cy-feature { grid-column: auto; }
+    .cy-models li { border-right: 0; border-bottom: 1px solid var(--border); }
+    .cy-models li:last-child { border-bottom: 0; }
+  }
+}

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import Hero from '../components/home/Hero.astro';
+import Logos from '../components/home/Logos.astro';
+import Flagship from '../components/home/Flagship.astro';
+import Cyber from '../components/home/Cyber.astro';
+import Industries from '../components/home/Industries.astro';
+import Services from '../components/home/Services.astro';
+import Proof from '../components/home/Proof.astro';
+import Presence from '../components/home/Presence.astro';
+import Insights from '../components/home/Insights.astro';
+import Consult from '../components/home/Consult.astro';
+---
+<Base
+  title="Logistics ERP software and enterprise engineering | Codea Technologies"
+  description="Codea FR8 is the logistics ERP for freight forwarders, warehouses, transport companies and container freight stations, backed by Codea's software engineering and cybersecurity teams since 2008."
+  cta={{ label: 'Book a consultation', href: '#consult' }}
+>
+  <Hero />
+  <Logos />
+  <Flagship />
+  <Cyber />
+  <Industries />
+  <Services />
+  <Proof />
+  <Presence />
+  <Insights />
+  <Consult />
+</Base>

@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/fr8/Hero.astro';
+import SubNav from '../../components/SubNav.astro';
+import Why from '../../components/fr8/Why.astro';
+import Platform from '../../components/fr8/Platform.astro';
+import Modules from '../../components/fr8/Modules.astro';
+import Tour from '../../components/fr8/Tour.astro';
+import Documents from '../../components/fr8/Documents.astro';
+import Deployment from '../../components/fr8/Deployment.astro';
+import Customers from '../../components/fr8/Customers.astro';
+import Implementation from '../../components/fr8/Implementation.astro';
+import Faq from '../../components/Faq.astro';
+import Demo from '../../components/fr8/Demo.astro';
+import { company } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/fr8.css';
+
+const description = 'Codea FR8 is a logistics ERP for freight forwarders, NVOCCs, customs brokers, CFS operators, warehouses and transport companies. Air and sea freight, customs, WMS, transport and accounting in one system, in the cloud or on your servers.';
+
+const productLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Codea FR8',
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'Logistics ERP',
+  operatingSystem: 'Web',
+  description,
+  url: new URL('/solutions/logistics-erp/', Astro.site).href,
+  publisher: { '@type': 'Organization', name: company.name, url: Astro.site?.toString() },
+  featureList: ['Air freight', 'Sea freight', 'Customs clearance', 'Warehouse management', 'Transportation and dispatch', 'Container freight station', 'Cargo tracking', 'Foreign trade zones', 'Multi-currency accounting'],
+};
+---
+<Base
+  title="Codea FR8 logistics ERP software for freight, warehouse and CFS | Codea Technologies"
+  description={description}
+  cta={{ label: 'Request a demo', href: '#demo' }}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
+  <Hero />
+  <SubNav />
+  <Why />
+  <Platform />
+  <Modules />
+  <Tour />
+  <Documents />
+  <Deployment />
+  <Customers />
+  <Implementation />
+  <Faq />
+  <Demo />
+</Base>

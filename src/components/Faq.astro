@@ -1,0 +1,30 @@
+---
+/** FAQ accordion built on native <details>, plus FAQPage JSON-LD. Defaults to the Codea FR8 questions; pass `items`, `title`, a unique `name` and `ask` elsewhere. */
+import Icon from './Icon.astro';
+import { faq as fr8Faq } from '../data/fr8';
+interface Props { items?: { q: string; a: string }[]; title?: string; name?: string; ask?: { label: string; href: string } }
+const { items: faq = fr8Faq, title = 'Questions about Codea FR8', name = 'fr8-faq', ask = { label: 'Ask a logistics specialist', href: '#demo' } } = Astro.props;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<section class="section bg-surface" id="faq" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h2" id="faq-title">{title}</h2>
+      <p class="lead">Something else? <a class="text-link" href={ask.href}>{ask.label}</a>.</p>
+    </div>
+    <div class="faq">
+      {faq.map((f, i) => (
+        <details name={name} open={i === 0}>
+          <summary>{f.q}<Icon name="plus" /></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</section>

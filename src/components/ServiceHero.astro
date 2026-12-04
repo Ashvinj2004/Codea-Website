@@ -1,0 +1,44 @@
+---
+/**
+ * Light split hero used by the cybersecurity and software service pages: breadcrumbs, heading, lead and buttons
+ * on the left, a visual (passed in the default slot) on the right, and an optional strip of covered items below.
+ */
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props {
+  crumbs: { label: string; href: string }[];
+  eyebrow: string;
+  title: string;
+  lead: string;
+  primary: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  /** Strip under the hero, e.g. { label: 'We test', items: ['Web applications', …] }. */
+  cover?: { label: string; items: string[] };
+  /** Short reassurance line under the buttons. */
+  reply?: string;
+}
+const { crumbs, eyebrow, title, lead, primary, secondary, cover, reply = 'We reply within one business day.' } = Astro.props;
+---
+<section class="cy-hero" id="overview" aria-labelledby="cy-title">
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <div class="cy-hero-grid">
+      <div>
+        <span class="eyebrow">{eyebrow}</span>
+        <h1 class="display" id="cy-title">{title}</h1>
+        <p class="lead">{lead}</p>
+        <div class="btn-row">
+          <a class="btn btn-coral btn-lg" href={primary.href}>{primary.label}</a>
+          {secondary && <a class="btn btn-secondary btn-lg" href={secondary.href}>{secondary.label}</a>}
+        </div>
+        <p class="cy-reply">{reply}</p>
+      </div>
+      <div class="cy-hero-visual"><slot /></div>
+    </div>
+    {cover && (
+      <div class="cy-cover">
+        <span>{cover.label}</span>
+        <ul>{cover.items.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    )}
+  </div>
+</section>

@@ -1,0 +1,134 @@
+---
+/** Homepage: Codea FR8 flagship section with module tabs. */
+import Icon from '../Icon.astro';
+
+type Row = string[];
+const modules: {
+  id: string; icon: string; name: string; sub: string; title: string; text: string; points: string[];
+  link: { label: string; href: string };
+  ui: { title: string; meta: string; head?: string[]; rows: Row[] };
+}[] = [
+  {
+    id: 'ff', icon: 'plane', name: 'Freight forwarding', sub: 'Air and sea, AWB, BL',
+    title: 'Air and sea freight, from booking to billing',
+    text: 'Waybills, bills of lading and manifests generated from one booking, with vessel schedules, container load plans and tracking.',
+    points: ['AWB, HAWB, BL, HBL and manifests', 'Built for forwarders and NVOCCs', 'Settlement in multiple currencies'],
+    link: { label: 'Freight forwarding software', href: '/solutions/freight-forwarding-software/' },
+    ui: { title: 'Shipments', meta: 'All branches', head: ['Ref', 'Route', 'ETA', 'Status'], rows: [
+      ['HBL-0318', 'NYC → COK', '14 Dec', 'info:At sea'], ['HAWB-7781', 'LHR → JFK', '03 Dec', 'ok:Delivered'],
+      ['HBL-0322', 'DOH → ADL', '09 Dec', 'warn:Customs'], ['HAWB-7790', 'COK → DXB', '05 Dec', 'gray:Booked'] ] },
+  },
+  {
+    id: 'wh', icon: 'warehouse', name: 'Warehouse (WMS)', sub: 'Barcodes, orders, alerts',
+    title: 'Inventory you can trust, in real time',
+    text: 'Barcode scanning, shipment and order management, notifications and alerts, with a mobile app for warehouse teams.',
+    points: ['Real-time stock tracking', 'Lower labor costs, higher accuracy', 'Scales with your sites'],
+    link: { label: 'Warehouse management system', href: '/solutions/warehouse-management-system/' },
+    ui: { title: 'Recent scans', meta: 'Kochi WH-2', head: ['Barcode', 'Item', 'Bin', 'Action'], rows: [
+      ['890123450012', 'Pallet · auto parts', 'A-14-03', 'ok:Put away'], ['890123450021', 'Carton · textiles', 'C-02-11', 'info:Picked'],
+      ['890123450038', 'Drum · chemicals', 'H-01-02', 'warn:Hold'] ] },
+  },
+  {
+    id: 'tms', icon: 'truck', name: 'Transport & dispatch', sub: 'Trips, drivers, routes',
+    title: 'Every trip planned, every driver informed',
+    text: 'Bookings, vehicle and driver allocation, pickup, route planning and delivery, with SMS and email updates for every stakeholder.',
+    points: ['Trip, route and container planning', 'Driver mobile app', 'Integrated with accounts'],
+    link: { label: 'Transportation management', href: '/solutions/transportation-management-system/' },
+    ui: { title: 'Dispatch board', meta: '96 trips today', head: ['Trip', 'Driver', 'Route', 'Status'], rows: [
+      ['TRP-5520', 'R. Menon', 'CFS → WH-2', 'info:En route'], ['TRP-5521', 'S. Nair', 'Port → CFS', 'ok:Delivered'],
+      ['TRP-5527', 'Unassigned', 'CFS → Port', 'coral:Needs driver'] ] },
+  },
+  {
+    id: 'cfs', icon: 'container', name: 'Container freight station', sub: 'Stuffing, storage, demurrage',
+    title: 'Run a CFS without revenue leaks',
+    text: 'Stuffing, de-stuffing, aggregation and segregation of cargo, with storage, demurrage and billing in the same system.',
+    points: ['Containers in and out', 'Foreign trade zone cargo', 'Demurrage alerts before free time ends'],
+    link: { label: 'Container freight station software', href: '/solutions/container-freight-station-software/' },
+    ui: { title: 'Containers at risk', meta: 'Free time ending', head: ['Container', 'Consignee', 'Free time', ''], rows: [
+      ['TGHU 551902', 'Apex Imports', 'Ends today', 'coral:Notify'], ['SEGU 778134', 'Harbor Foods', '1 day', 'warn:Watch'],
+      ['MSCU 482113', 'Malabar Eng.', '4 days', 'ok:OK'] ] },
+  },
+  {
+    id: 'fleet', icon: 'gauge', name: 'Fleet management', sub: 'Codea iFleet',
+    title: 'Fleet costs and maintenance under control',
+    text: 'Codea iFleet tracks every vehicle from first start to last stop, with preventive maintenance, parts, work orders and GPS-linked fuel data.',
+    points: ['From 10 to 10,000 assets', 'Preventive maintenance reminders', 'Fuel management'],
+    link: { label: 'Fleet management software', href: '/solutions/fleet-management-software/' },
+    ui: { title: 'Maintenance due', meta: '248 vehicles', head: ['Vehicle', 'Service', 'Due', ''], rows: [
+      ['TRK-1042', 'Oil + filter', '12,000 mi', 'warn:Due'], ['VAN-0218', 'Brakes', '05 Dec', 'coral:Overdue'], ['TRK-1107', 'Tires', '08 Dec', 'gray:Planned'] ] },
+  },
+  {
+    id: 'port', icon: 'anchor', name: 'Port management', sub: 'Codea PMIS',
+    title: 'Ports that run on information, not paper',
+    text: 'Codea PMIS replaces manual, outdated systems and slow paper-based processes with a modern port management information system.',
+    points: ['Digital port operations', 'Connected to FR8 and CFS', 'Real-time visibility'],
+    link: { label: 'Port management system', href: '/solutions/port-management-system/' },
+    ui: { title: 'Berth schedule', meta: 'This week', head: ['Vessel', 'Berth', 'ETA', ''], rows: [
+      ['MSC Aurora', 'B2', '14 Dec', 'info:Scheduled'], ['Maersk Kent', 'B4', '09 Dec', 'ok:Berthed'], ['CMA Rhone', 'B1', '05 Dec', 'gray:Departed'] ] },
+  },
+];
+
+const cell = (v: string, i: number) => {
+  const m = v.match(/^(ok|info|warn|coral|gray):(.+)$/);
+  return m ? { chip: m[1], text: m[2] } : { mono: i === 0, text: v };
+};
+---
+<section class="section flagship" id="fr8" aria-labelledby="fr8-title">
+  <div class="container">
+    <div class="flag-head">
+      <div>
+        <span class="eyebrow">Flagship product · Codea FR8</span>
+        <h2 class="h2" id="fr8-title">One logistics ERP for forwarding, warehousing, transport and CFS</h2>
+      </div>
+      <div>
+        <p>Codea FR8 runs the whole operation on one database. A shipment entered once drives documents, warehouse and transport tasks, invoices and reports, in any currency.</p>
+        <div class="btn-row">
+          <a class="btn btn-light" href="/solutions/logistics-erp/">Explore Codea FR8</a>
+          <a class="btn btn-ghost-light" href="/solutions/logistics-erp/#demo">Request a demo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flag-body" data-tabs data-autoplay="7000">
+      <div class="flag-tabs" role="tablist" aria-label="Codea FR8 modules">
+        {modules.map((m, i) => (
+          <button class="flag-tab" type="button" data-tab={m.id} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`fr8-${m.id}`} id={`fr8-tab-${m.id}`}>
+            <span class="ico"><Icon name={m.icon} /></span><b>{m.name}</b><span>{m.sub}</span>
+          </button>
+        ))}
+      </div>
+      <div>
+        {modules.map((m, i) => (
+          <div class="flag-panel" data-panel={m.id} id={`fr8-${m.id}`} aria-labelledby={`fr8-tab-${m.id}`} hidden={i !== 0}>
+            <div>
+              <h3>{m.title}</h3>
+              <p>{m.text}</p>
+              <ul class="check-list">{m.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
+              <a class="link-arrow" href={m.link.href}>{m.link.label}<Icon name="arrow-right" /></a>
+            </div>
+            <div class="app" role="img" aria-label={`Illustration of the Codea FR8 ${m.name} screen`}>
+              <div class="app-main">
+                <div class="app-title"><b>{m.ui.title}</b><span>{m.ui.meta}</span></div>
+                <table class="tbl">
+                  {m.ui.head && <thead><tr>{m.ui.head.map((h) => <th>{h}</th>)}</tr></thead>}
+                  <tbody>
+                    {m.ui.rows.map((r) => (
+                      <tr>{r.map((v, ci) => { const c = cell(v, ci); return <td class={c.mono ? 'mono' : undefined}>{c.chip ? <span class={`chip chip-${c.chip}`}>{c.text}</span> : c.text}</td>; })}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <ul class="flag-foot">
+      <li><Icon name="database" /><span><b>One shared database</b>Enter a shipment once</span></li>
+      <li><Icon name="coins" /><span><b>Multi-currency, multi-tax</b>Built for global trade</span></li>
+      <li><Icon name="share-2" /><span><b>Partner visibility</b>Automated notices and live status</span></li>
+      <li><Icon name="smartphone" /><span><b>Mobile apps</b>For warehouse teams and drivers</span></li>
+    </ul>
+  </div>
+</section>

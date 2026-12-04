@@ -1,0 +1,32 @@
+---
+/** FR8 page: cloud and on-premise deployment options and integrations. */
+import Icon from '../Icon.astro';
+import { integrations } from '../../data/fr8';
+---
+<section class="section" id="deployment" aria-labelledby="deploy-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Deployment &amp; integration</span>
+      <h2 class="h2" id="deploy-title">Runs where you want, connects to what you use</h2>
+      <p class="lead">From a single-line entry to complex consolidations, FR8 scales with your volume and fits into the systems you already have.</p>
+    </div>
+
+    <div class="grid g-2 deploy">
+      <div class="deploy-card reveal">
+        <span class="ico"><Icon name="cloud" /></span>
+        <h3 class="h4">Codea cloud</h3>
+        <p>We host FR8 for you in a secure data centre. No servers to buy or maintain.</p>
+      </div>
+      <div class="deploy-card reveal">
+        <span class="ico ico-navy"><Icon name="server" /></span>
+        <h3 class="h4">Your own servers</h3>
+        <p>Install FR8 on your own infrastructure and keep full control of where your data lives.</p>
+      </div>
+    </div>
+
+    <h3 class="h4 int-title">Integrations</h3>
+    <ul class="grid g-3 ints">
+      {integrations.map((x) => <li class="reveal"><span class="ico ico-navy"><Icon name={x.icon} /></span><div><b>{x.title}</b><p>{x.text}</p></div></li>)}
+    </ul>
+  </div>
+</section>

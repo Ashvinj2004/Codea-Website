@@ -1,0 +1,89 @@
+---
+/** FR8 page: navy hero with headline, key facts and the product screen illustration. */
+import Icon from '../Icon.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import { brochure } from '../../data/fr8';
+---
+<section class="fr8-hero" id="overview" aria-labelledby="fr8-title">
+  <div class="container">
+    <Breadcrumbs class="crumbs-dark" items={[
+      { label: 'Home', href: '/' },
+      { label: 'Solutions', href: '/solutions/logistics-erp/' },
+      { label: 'Codea FR8 Logistics ERP', href: '/solutions/logistics-erp/' },
+    ]} />
+    <div class="fr8-hero-grid">
+      <div>
+        <span class="eyebrow"><span class="fr8-mark" aria-hidden="true">FR8</span>Codea FR8 · Logistics ERP</span>
+        <h1 class="display" id="fr8-title">The logistics ERP that runs your entire operation</h1>
+        <p class="lead">Air and sea freight, customs, warehousing, transport and container freight stations in one system, with multi-currency accounting built in. Enter a shipment once and it flows from booking to billing.</p>
+        <div class="btn-row">
+          <a class="btn btn-coral btn-lg" href="#demo">Request a demo</a>
+          <a class="btn btn-ghost-light btn-lg" href="#tour"><Icon name="play" />Take the product tour</a>
+        </div>
+        <a class="fr8-brochure" href={brochure.href} download><Icon name="download" />Download the FR8 brochure <span>({brochure.size})</span></a>
+        <ul class="fr8-facts">
+          <li><Icon name="layers" /><span><b>One database</b>Air, sea, road and storage</span></li>
+          <li><Icon name="cloud" /><span><b>Cloud or on-premise</b>Hosted by Codea or on your servers</span></li>
+          <li><Icon name="globe" /><span><b>Global-ready</b>Multiple currencies and tax rules</span></li>
+        </ul>
+      </div>
+
+      <div class="fr8-hero-visual">
+        <div class="app" role="img" aria-label="Illustration of the Codea FR8 dashboard with active shipments, containers at the CFS, trips today, receivables, a weekly volume chart and live shipments">
+          <div class="app-bar"><i></i><i></i><i></i><div class="app-url">fr8.codeatech.com/dashboard</div></div>
+          <div class="app-body">
+            <div class="app-side">
+              <div class="app-logo"><b>C</b>Codea FR8</div>
+              <span class="app-nav on"><Icon name="layout-dashboard" />Dashboard</span>
+              <span class="app-nav"><Icon name="plane" />Air freight</span>
+              <span class="app-nav"><Icon name="ship" />Sea freight</span>
+              <span class="app-nav"><Icon name="stamp" />Customs</span>
+              <span class="app-nav"><Icon name="warehouse" />Warehouse</span>
+              <span class="app-nav"><Icon name="truck" />Transport</span>
+              <span class="app-nav"><Icon name="container" />CFS</span>
+              <span class="app-nav"><Icon name="receipt" />Billing</span>
+            </div>
+            <div class="app-main">
+              <div class="app-title"><b>Operations overview</b><span>Today</span></div>
+              <div class="kpis">
+                <div class="kpi"><small>Active shipments</small><strong>1,284</strong><em>+6.2%</em></div>
+                <div class="kpi"><small>At CFS</small><strong>342</strong><em>18 to de-stuff</em></div>
+                <div class="kpi"><small>Trips today</small><strong>96</strong><em>91 on time</em></div>
+                <div class="kpi"><small>Receivables</small><strong>$214k</strong><em class="down">12 overdue</em></div>
+              </div>
+              <div class="app-2col">
+                <div class="app-card">
+                  <div class="app-h">Live shipments <span>View all</span></div>
+                  <table class="tbl">
+                    <thead><tr><th>Ref</th><th>Route</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td class="mono">HBL-0318</td><td>NYC → COK</td><td><span class="chip chip-info">At sea</span></td></tr>
+                      <tr><td class="mono">HAWB-7781</td><td>LHR → JFK</td><td><span class="chip chip-ok">Delivered</span></td></tr>
+                      <tr><td class="mono">HBL-0322</td><td>DOH → ADL</td><td><span class="chip chip-warn">Customs</span></td></tr>
+                      <tr><td class="mono">TRP-5520</td><td>CFS → WH-2</td><td><span class="chip chip-gray">En route</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="app-card">
+                  <div class="app-h">Volume <span>TEU / week</span></div>
+                  <div class="bars" aria-hidden="true"><span style="height:42%"></span><span style="height:58%"></span><span style="height:50%"></span><span style="height:71%"></span><span style="height:64%"></span><span class="hi" style="height:88%"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card fc-a" aria-hidden="true"><span class="ico" style="background:var(--ok-bg);color:var(--ok)"><Icon name="file-check" /></span><div><b>Bill of lading issued</b><span>HBL-0318 · sent to consignee</span></div></div>
+        <div class="float-card fc-b" aria-hidden="true"><span class="ico"><Icon name="container" /></span><div><b>Container de-stuffed</b><span>MSCU 482113 · CFS bay 4</span></div></div>
+      </div>
+    </div>
+
+    <div class="fr8-trust">
+      <span>Trusted by logistics operators including</span>
+      <ul>
+        <li>Nova Container Freight Station</li>
+        <li>WGA Logistics, Doha</li>
+        <li>NCFS Freight &amp; Logistics</li>
+      </ul>
+    </div>
+  </div>
+</section>

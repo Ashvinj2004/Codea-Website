@@ -1,0 +1,22 @@
+---
+/** FR8 page: implementation steps from kick-off to go-live. TODO_CONFIRM: drafted typical rollout, to confirm with Codea. */
+const steps = [
+  { title: 'Discover', text: 'Map your locations, modules, documents and reports.' },
+  { title: 'Configure', text: 'Set up workflows, document formats, currencies and tax rules.' },
+  { title: 'Migrate', text: 'Bring across customers, rates and open shipments.' },
+  { title: 'Train', text: 'Hands-on sessions for operations and accounts teams.' },
+  { title: 'Go live & support', text: 'Launch with Codea on hand, then ongoing support.' },
+];
+---
+<section class="section" id="implementation" aria-labelledby="impl-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Implementation</span>
+      <h2 class="h2" id="impl-title">From first call to go-live</h2>
+      <p class="lead">Delivered by Codea's engineering hub in Kochi, with teams in the United States, United Kingdom and Australia.</p>
+    </div>
+    <ol class="impl">
+      {steps.map((s, i) => <li class="reveal"><span class="impl-n">{String(i + 1).padStart(2, '0')}</span><b>{s.title}</b><p>{s.text}</p></li>)}
+    </ol>
+  </div>
+</section>

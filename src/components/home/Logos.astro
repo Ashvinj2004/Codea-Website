@@ -1,0 +1,16 @@
+---
+/** Homepage: scrolling client logo strip (static when reduced motion is on). */
+import { Image } from 'astro:assets';
+import { clients } from '../../data/site';
+const names = clients.map((c) => c.name).join(', ');
+---
+<section class="logos" aria-label="Selected clients">
+  <div class="container"><p>Trusted by global brands and growing businesses</p></div>
+  <div class="logo-marquee">
+    <ul class="logo-track">
+      {clients.map((c) => <li><Image src={c.src} alt={c.name} height={88} /></li>)}
+      {clients.map((c) => <li aria-hidden="true"><Image src={c.src} alt="" height={88} /></li>)}
+    </ul>
+  </div>
+  <p class="sr-only">Clients include {names}.</p>
+</section>

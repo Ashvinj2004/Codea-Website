@@ -1,0 +1,286 @@
+/**
+ * Small progressive-enhancement layer. Everything works without it;
+ * it adds menus, tabs, live office clocks, counters and form validation.
+ */
+const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
+const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- header: scrolled state + mega menus ---------- */
+function header() {
+  const hdr = $('[data-header]');
+  if (!hdr) return;
+  const scrim = $('[data-mega-scrim]');
+  const onScroll = () => hdr.toggleAttribute('data-scrolled', scrollY > 8);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  let open: string | null = null;
+  let timer: number | undefined;
+  const set = (id: string | null) => {
+    open = id;
+    $$('[data-menu]', hdr).forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.menu === id)));
+    $$('[data-mega]', hdr).forEach((m) => m.toggleAttribute('data-open', m.dataset.mega === id));
+    scrim?.toggleAttribute('data-open', !!id);
+    document.documentElement.style.setProperty('--hdr-bottom', `${hdr.getBoundingClientRect().bottom}px`);
+  };
+  const hover = matchMedia('(hover: hover)');
+  $$('[data-menu]', hdr).forEach((b) => {
+    b.addEventListener('click', () => set(open === b.dataset.menu ? null : b.dataset.menu!));
+    b.addEventListener('mouseenter', () => { clearTimeout(timer); if (hover.matches) set(b.dataset.menu!); });
+    b.addEventListener('mouseleave', () => { timer = window.setTimeout(() => set(null), 180); });
+  });
+  $$('[data-mega]', hdr).forEach((m) => {
+    m.addEventListener('mouseenter', () => clearTimeout(timer));
+    m.addEventListener('mouseleave', () => { timer = window.setTimeout(() => set(null), 180); });
+  });
+  scrim?.addEventListener('click', () => set(null));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && open) { const btn = $(`[data-menu="${open}"]`, hdr); set(null); btn?.focus(); }
+  });
+}
+
+/* ---------- mobile drawer (native dialog) ---------- */
+function drawer() {
+  const d = $<HTMLDialogElement>('[data-drawer]');
+  if (!d) return;
+  $$('[data-drawer-open]').forEach((b) => b.addEventListener('click', () => d.showModal()));
+  $$('[data-drawer-close]', d).forEach((b) => b.addEventListener('click', () => d.close()));
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  $$('a', d).forEach((a) => a.addEventListener('click', () => d.close()));
+}
+
+/* ---------- site search (native dialog, Ctrl/Cmd+K) ---------- */
+function search() {
+  const dlg = $<HTMLDialogElement>('[data-search]');
+  const input = $<HTMLInputElement>('[data-search-input]');
+  const list = $('[data-search-list]');
+  const data: { t: string; d: string; g: string; href: string }[] = JSON.parse($('#search-index')?.textContent || '[]');
+  if (!dlg || !input || !list) return;
+  let active = 0;
+  let shown = data;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const render = () => {
+    const q = input.value.trim().toLowerCase();
+    shown = data.filter((i) => !q || `${i.t} ${i.d} ${i.g}`.toLowerCase().includes(q));
+    if (!shown.length) { list.innerHTML = `<div class="search-empty">No results for “${esc(input.value)}”. Try “warehouse”, “VAPT” or “fleet”.</div>`; return; }
+    active = Math.min(active, shown.length - 1);
+    let last = '';
+    list.innerHTML = shown.map((i, n) => {
+      const head = i.g !== last ? `<div class="search-group">${(last = i.g)}</div>` : '';
+      return `${head}<a class="search-item" role="option" href="${i.href}" aria-selected="${n === active}"><b>${esc(i.t)}</b><span>${esc(i.d)}</span></a>`;
+    }).join('');
+  };
+  const open = () => { input.value = ''; active = 0; render(); dlg.showModal(); input.focus(); };
+  $$('[data-search-open]').forEach((b) => b.addEventListener('click', open));
+  $('[data-search-close]', dlg)?.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  input.addEventListener('input', () => { active = 0; render(); });
+  addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : open(); }
+    if (!dlg.open) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); active = (active + (e.key === 'ArrowDown' ? 1 : shown.length - 1)) % shown.length; render(); }
+    if (e.key === 'Enter' && shown[active]) location.href = shown[active].href;
+  });
+}
+
+/* ---------- tabs (ARIA tabs pattern, optional autoplay) ---------- */
+function tabs() {
+  $$('[data-tabs]').forEach((root) => {
+    const own = <T extends HTMLElement>(sel: string) => $$<T>(sel, root).filter((el) => el.closest('[data-tabs]') === root);
+    const tabs = own('[data-tab]');
+    const panels = own('[data-panel]');
+    let timer: number | undefined;
+    const select = (id: string, focus = false) => {
+      tabs.forEach((t) => { const on = t.dataset.tab === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+    };
+    const stop = () => { clearInterval(timer); timer = undefined; root.removeAttribute('data-playing'); };
+    tabs.forEach((t, i) => {
+      t.setAttribute('role', 'tab');
+      t.addEventListener('click', () => { stop(); root.dataset.stopped = ''; select(t.dataset.tab!); });
+      t.addEventListener('keydown', (e) => {
+        const keys = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'];
+        if (!keys.includes(e.key)) return;
+        e.preventDefault(); stop(); root.dataset.stopped = '';
+        const fwd = e.key === 'ArrowRight' || e.key === 'ArrowDown';
+        select(tabs[(i + (fwd ? 1 : tabs.length - 1)) % tabs.length].dataset.tab!, true);
+      });
+    });
+    panels.forEach((p) => p.setAttribute('role', 'tabpanel'));
+    select((tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0]).dataset.tab!);
+
+    const ms = Number(root.dataset.autoplay);
+    if (!ms || reduceMotion()) return;
+    root.style.setProperty('--autoplay', `${ms}ms`);
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !timer && !('stopped' in root.dataset)) {
+        root.setAttribute('data-playing', '');
+        timer = window.setInterval(() => {
+          const cur = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+          select(tabs[(cur + 1) % tabs.length].dataset.tab!);
+        }, ms);
+      } else if (!e.isIntersecting) stop();
+    }, { threshold: 0.35 }).observe(root);
+    root.addEventListener('focusin', () => { stop(); root.dataset.stopped = ''; });
+  });
+}
+
+/* ---------- live office clocks ---------- */
+function clocks() {
+  const els = $$('[data-tz]');
+  if (!els.length) return;
+  const tick = () => els.forEach((el) => {
+    const tz = el.dataset.tz!;
+    const now = new Date();
+    const time = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' }).format(now);
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(now);
+    const wd = parts.find((p) => p.type === 'weekday')!.value;
+    const hr = Number(parts.find((p) => p.type === 'hour')!.value);
+    const open = !['Sat', 'Sun'].includes(wd) && hr >= 9 && hr < 18;
+    const t = $('[data-time]', el); if (t) t.textContent = time;
+    const s = $('[data-state]', el);
+    if (s) { s.textContent = open ? 'Open now' : 'Closed now'; s.toggleAttribute('data-open', open); }
+  });
+  tick();
+  setInterval(tick, 30_000);
+}
+
+/* ---------- counters (final value is in the HTML; JS only animates it) ---------- */
+function counters() {
+  if (reduceMotion()) return;
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target as HTMLElement;
+    const end = Number(el.dataset.count);
+    const suffix = el.dataset.suffix ?? '';
+    const t0 = performance.now();
+    const step = (t: number) => {
+      const p = Math.min(1, (t - t0) / 1400);
+      el.textContent = Math.round(end * (1 - (1 - p) ** 3)) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 0.4 });
+  $$('[data-count]').forEach((el) => io.observe(el));
+}
+
+/* ---------- forms: inline validation, then submit ---------- */
+function forms() {
+  $$<HTMLFormElement>('form[data-validate]').forEach((form) => {
+    form.noValidate = true;
+    const fields = $$('.field', form).filter((f) => $<HTMLInputElement>('input, select, textarea', f)?.required);
+    // Link each error message to its input so screen readers read it out with the field.
+    fields.forEach((f) => {
+      const input = $<HTMLInputElement>('input, select, textarea', f)!;
+      const err = $('.err', f);
+      if (!err) return;
+      err.id ||= `${input.id || input.name}-err`;
+      input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), err.id].filter(Boolean).join(' '));
+    });
+    const check = (f: HTMLElement) => {
+      const input = $<HTMLInputElement>('input, select, textarea', f)!;
+      const ok = input.checkValidity() && input.value.trim() !== '';
+      f.toggleAttribute('data-invalid', !ok);
+      input.setAttribute('aria-invalid', String(!ok));
+      return ok;
+    };
+    // listen on the field so radio groups re-check whichever option is picked
+    fields.forEach((f) => ['input', 'change'].forEach((ev) => f.addEventListener(ev, () => f.hasAttribute('data-invalid') && check(f))));
+    form.addEventListener('submit', (e) => {
+      const bad = fields.filter((f) => !check(f));
+      if (bad.length) { e.preventDefault(); $<HTMLInputElement>('input, select, textarea', bad[0])!.focus(); return; }
+      // TODO: wire to the server-side handler once Codea confirms the hosting stack.
+      e.preventDefault();
+      const done = $('[data-form-success]', form.parentElement!);
+      form.hidden = true;
+      if (done) { done.hidden = false; done.focus(); }
+    });
+  });
+}
+
+/* ---------- case studies: industry + service filters (all cards show without JS) ---------- */
+function caseFilter() {
+  const root = $('[data-case-filter]');
+  if (!root) return;
+  const btns = $$<HTMLButtonElement>('[data-group]', root);
+  const cards = $$('[data-industry]', root);
+  const status = $('[data-case-status]', root)!;
+  const empty = $('[data-case-empty]', root)!;
+  const state: Record<string, string> = { industry: '', services: '' };
+  const apply = () => {
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = (!state.industry || c.dataset.industry === state.industry) && (!state.services || c.dataset.services!.split(' ').includes(state.services));
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(state[b.dataset.group!] === b.dataset.value)));
+    empty.hidden = shown > 0;
+    status.textContent = shown === cards.length ? `Showing all ${shown} case studies` : `Showing ${shown} of ${cards.length} case studies`;
+  };
+  btns.forEach((b) => b.addEventListener('click', () => { state[b.dataset.group!] = b.dataset.value!; apply(); }));
+  $('[data-case-reset]', root)?.addEventListener('click', () => { state.industry = ''; state.services = ''; apply(); });
+}
+
+/* ---------- contact page: /contact/?topic=security preselects that topic ---------- */
+function topicFromUrl() {
+  const topic = new URLSearchParams(location.search).get('topic');
+  if (!topic) return;
+  const input = $<HTMLInputElement>(`input[name="topic"][value="${CSS.escape(topic)}"]`);
+  if (input) input.checked = true;
+}
+
+/* ---------- "I run a…" filter: dims modules a business type doesn't use ---------- */
+function roleFilter() {
+  $$('[data-role-filter]').forEach((root) => {
+    const btns = $$<HTMLButtonElement>('[data-role]', root);
+    const items = $$('[data-for]', root);
+    const status = $('[data-role-status]', root);
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const role = b.dataset.role!;
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let shown = 0;
+      items.forEach((it) => {
+        const on = !role || it.dataset.for!.split(' ').includes(role);
+        it.toggleAttribute('data-dim', !on);
+        if (on) shown++;
+      });
+      if (status) status.textContent = role ? `${shown} modules highlighted for ${b.textContent!.trim()}` : 'Showing all modules';
+    }));
+  });
+}
+
+/* ---------- sticky in-page nav: highlight the section in view ---------- */
+function subnav() {
+  const nav = $('[data-subnav]');
+  if (!nav) return;
+  const links = $$<HTMLAnchorElement>('a[href^="#"]', nav).filter((a) => a.getAttribute('href')!.length > 1 && !a.classList.contains('btn'));
+  const map = new Map(links.map((a) => [a.getAttribute('href')!.slice(1), a]));
+  const visible = new Set<string>();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
+    const current = [...map.keys()].find((id) => visible.has(id));
+    links.forEach((a) => a.removeAttribute('aria-current'));
+    if (current) {
+      const a = map.get(current)!;
+      a.setAttribute('aria-current', 'true');
+      const ul = a.closest('ul')!; // on phones the link row scrolls sideways: keep the current one in view
+      if (ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: a.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    }
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+}
+
+header();
+roleFilter();
+subnav();
+drawer();
+search();
+tabs();
+clocks();
+counters();
+topicFromUrl();
+caseFilter();
+forms();

@@ -1,0 +1,18 @@
+---
+/** FR8 module page: the workflow the module covers, step by step. */
+import type { Module } from '../../data/fr8-modules';
+interface Props { m: Module }
+const { m } = Astro.props;
+---
+<section class="section fr8-navy" id="workflow" aria-labelledby="wf-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h2" id="wf-title">One record, from start to finish</h2>
+      <p class="lead">Each step picks up where the last one finished, so nothing is typed twice.</p>
+    </div>
+    <ol class="wf" style={`--n:${m.steps.length}`}>
+      {m.steps.map((s, i) => <li class="reveal"><span class="wf-n">{i + 1}</span><b>{s.title}</b><span>{s.text}</span></li>)}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,183 @@
+---
+/** FR8 page: product tour, a vertical tab list that swaps the screen illustration. */
+import Icon from '../Icon.astro';
+import { tour } from '../../data/fr8';
+const bar = (url: string) => `<div class="app-bar"><i></i><i></i><i></i><div class="app-url">${url}</div></div>`;
+---
+<section class="section fr8-navy fr8-tour" id="tour" aria-labelledby="tour-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Product tour</span>
+      <h2 class="h2" id="tour-title">Follow one shipment through Codea FR8</h2>
+      <p class="lead">Six steps, one record. Select a step, or let the tour play.</p>
+    </div>
+
+    <div class="tour" data-tabs data-autoplay="6500">
+      <div class="tour-steps" role="tablist" aria-label="Product tour steps" aria-orientation="vertical">
+        {tour.map((t, i) => (
+          <button type="button" class="tour-step" data-tab={t.id} aria-controls={`tp-${t.id}`} id={`tt-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'}>
+            <span class="tour-n">{i + 1}</span>
+            <span><b>{t.title}</b><span>{t.text}</span></span>
+          </button>
+        ))}
+      </div>
+
+      <div class="tour-stage">
+        <!-- 1 dashboard -->
+        <div class="tour-panel" data-panel="t1" id="tp-t1" aria-labelledby="tt-t1">
+          <p class="tour-cap"><b>{tour[0].title}</b> {tour[0].text}</p>
+          <div class="app app-solo">
+          <Fragment set:html={bar('fr8.codeatech.com/dashboard')} />
+          <div class="app-main">
+            <div class="app-title"><b>Operations overview</b><span>Today</span></div>
+            <div class="kpis">
+              <div class="kpi"><small>Active shipments</small><strong>1,284</strong><em>+6.2%</em></div>
+              <div class="kpi"><small>At CFS</small><strong>342</strong><em>18 to de-stuff</em></div>
+              <div class="kpi"><small>Trips today</small><strong>96</strong><em>91 on time</em></div>
+              <div class="kpi"><small>Receivables</small><strong>$214k</strong><em class="down">12 overdue</em></div>
+            </div>
+            <div class="app-2col">
+              <div class="app-card"><div class="app-h">By trade lane <span>Shipments</span></div>
+                <table class="tbl"><tbody>
+                  <tr><td>USA → India</td><td>412</td><td><span class="chip chip-ok">+8%</span></td></tr>
+                  <tr><td>UK → USA</td><td>306</td><td><span class="chip chip-ok">+5%</span></td></tr>
+                  <tr><td>Gulf → Australia</td><td>221</td><td><span class="chip chip-gray">0%</span></td></tr>
+                  <tr><td>India → Gulf</td><td>145</td><td><span class="chip chip-ok">+3%</span></td></tr>
+                </tbody></table>
+              </div>
+              <div class="app-card"><div class="app-h">Volume <span>TEU</span></div><div class="bars" aria-hidden="true"><span style="height:40%"></span><span style="height:55%"></span><span style="height:48%"></span><span style="height:70%"></span><span style="height:62%"></span><span class="hi" style="height:86%"></span></div></div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- 2 booking -->
+        <div class="tour-panel" data-panel="t2" id="tp-t2" aria-labelledby="tt-t2" hidden>
+          <p class="tour-cap"><b>{tour[1].title}</b> {tour[1].text}</p>
+          <div class="app app-solo">
+          <Fragment set:html={bar('fr8.codeatech.com/sea/booking/new')} />
+          <div class="app-main">
+            <div class="app-title"><b>New sea booking</b><span class="chip chip-gray">Draft · HBL-0318</span></div>
+            <dl class="ui-form">
+              <div><dt>Shipper</dt><dd>Atlantic Machinery Inc., New York</dd></div>
+              <div><dt>Consignee</dt><dd>Malabar Engineering Pvt. Ltd., Kochi</dd></div>
+              <div><dt>Port of loading</dt><dd>USNYC · New York</dd></div>
+              <div><dt>Port of discharge</dt><dd>INCOK · Kochi</dd></div>
+              <div><dt>Service</dt><dd>Sea · FCL</dd></div>
+              <div><dt>Containers</dt><dd>2 × 40' HC</dd></div>
+              <div><dt>Commodity</dt><dd>Industrial machinery parts</dd></div>
+              <div><dt>Billing currency</dt><dd>USD</dd></div>
+            </dl>
+            <div class="ui-actions"><span class="ui-btn">Save draft</span><span class="ui-btn ui-btn-primary">Confirm booking</span></div>
+          </div>
+        </div>
+        </div>
+
+        <!-- 3 documents -->
+        <div class="tour-panel" data-panel="t3" id="tp-t3" aria-labelledby="tt-t3" hidden>
+          <p class="tour-cap"><b>{tour[2].title}</b> {tour[2].text}</p>
+          <div class="app app-solo">
+          <Fragment set:html={bar('fr8.codeatech.com/sea/HBL-0318/documents')} />
+          <div class="app-main">
+            <div class="app-title"><b>Documents · HBL-0318</b><span>Generated from booking</span></div>
+            <div class="ui-doc">
+              <div class="ui-doc-head"><b>HOUSE BILL OF LADING</b><span class="mono">No. HBL-0318 · Original</span></div>
+              <dl>
+                <div><dt>Shipper</dt><dd>Atlantic Machinery Inc.</dd></div>
+                <div><dt>Consignee</dt><dd>Malabar Engineering Pvt. Ltd.</dd></div>
+                <div><dt>Port of loading</dt><dd>New York, USNYC</dd></div>
+                <div><dt>Port of discharge</dt><dd>Kochi, INCOK</dd></div>
+                <div><dt>Vessel / voyage</dt><dd>MSC Aurora · 248E</dd></div>
+                <div><dt>Containers</dt><dd class="mono">MSCU 482113, MSCU 482120</dd></div>
+              </dl>
+            </div>
+            <div class="ui-chips"><span class="chip chip-ok">HBL</span><span class="chip chip-ok">MBL</span><span class="chip chip-ok">Manifest</span><span class="chip chip-ok">Load plan</span><span class="chip chip-info">Pre-alert · scheduled</span></div>
+          </div>
+        </div>
+        </div>
+
+        <!-- 4 tracking -->
+        <div class="tour-panel" data-panel="t4" id="tp-t4" aria-labelledby="tt-t4" hidden>
+          <p class="tour-cap"><b>{tour[3].title}</b> {tour[3].text}</p>
+          <div class="app app-solo">
+          <Fragment set:html={bar('fr8.codeatech.com/sea/HBL-0318/tracking')} />
+          <div class="app-main">
+            <div class="app-title"><b>Tracking · HBL-0318</b><span class="chip chip-info">At sea</span></div>
+            <div class="app-2col">
+              <div class="app-card"><div class="app-h">Milestones <span>Auto-notified</span></div>
+                <ol class="ui-timeline">
+                  <li data-done><b>Booking confirmed</b><span>Shipper and consignee notified · 18 Nov</span></li>
+                  <li data-done><b>HBL and MBL issued</b><span>Sent to consignee · 21 Nov</span></li>
+                  <li data-done><b>Vessel departed New York</b><span>MSC Aurora · 22 Nov</span></li>
+                  <li data-now><b>In transit</b><span>ETA Kochi · 14 Dec</span></li>
+                  <li><b>Cargo arrival notice</b><span>Scheduled · 11 Dec</span></li>
+                </ol>
+              </div>
+              <div class="app-card"><div class="app-h">Notices sent</div>
+                <table class="tbl"><tbody>
+                  <tr><td>Consignee</td><td><span class="chip chip-ok">Email</span></td></tr>
+                  <tr><td>Shipper</td><td><span class="chip chip-ok">Email</span></td></tr>
+                  <tr><td>Kochi agent</td><td><span class="chip chip-info">Portal</span></td></tr>
+                  <tr><td>Driver</td><td><span class="chip chip-gray">SMS</span></td></tr>
+                </tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- 5 invoice -->
+        <div class="tour-panel" data-panel="t5" id="tp-t5" aria-labelledby="tt-t5" hidden>
+          <p class="tour-cap"><b>{tour[4].title}</b> {tour[4].text}</p>
+          <div class="app app-solo">
+          <Fragment set:html={bar('fr8.codeatech.com/billing/INV-5521')} />
+          <div class="app-main">
+            <div class="app-title"><b>Invoice INV-5521</b><span class="chip chip-info">Scheduled before ETA</span></div>
+            <div class="app-card">
+              <table class="tbl">
+                <thead><tr><th>Charge</th><th>Basis</th><th>Currency</th><th class="num">Amount</th></tr></thead>
+                <tbody>
+                  <tr><td>Ocean freight</td><td>2 × 40' HC</td><td>USD</td><td class="num">$6,800.00</td></tr>
+                  <tr><td>Origin handling</td><td>Per container</td><td>USD</td><td class="num">$640.00</td></tr>
+                  <tr><td>Documentation</td><td>Per BL</td><td>USD</td><td class="num">$120.00</td></tr>
+                  <tr><td>Destination charges</td><td>Per container</td><td>INR</td><td class="num">₹72,000</td></tr>
+                </tbody>
+              </table>
+              <div class="ui-total"><span>Total (USD equivalent)</span><b>$8,420.00</b></div>
+            </div>
+            <div class="ui-actions"><span class="ui-btn">Preview PDF</span><span class="ui-btn ui-btn-primary">Send to customer</span></div>
+          </div>
+        </div>
+        </div>
+
+        <!-- 6 report -->
+        <div class="tour-panel" data-panel="t6" id="tp-t6" aria-labelledby="tt-t6" hidden>
+          <p class="tour-cap"><b>{tour[5].title}</b> {tour[5].text}</p>
+          <div class="app app-solo">
+          <Fragment set:html={bar('fr8.codeatech.com/reports/revenue')} />
+          <div class="app-main">
+            <div class="app-title"><b>Revenue report</b><span>This quarter</span></div>
+            <div class="kpis">
+              <div class="kpi"><small>Revenue</small><strong>$2.84M</strong><em>+12%</em></div>
+              <div class="kpi"><small>Gross margin</small><strong>18.6%</strong><em>+1.1 pts</em></div>
+              <div class="kpi"><small>Shipments</small><strong>3,912</strong><em>+7%</em></div>
+              <div class="kpi"><small>Days to collect</small><strong>41</strong><em>−4 days</em></div>
+            </div>
+            <div class="app-2col">
+              <div class="app-card"><div class="app-h">Top customers <span>Revenue</span></div>
+                <table class="tbl"><tbody>
+                  <tr><td>Atlantic Machinery</td><td class="num">$184k</td></tr>
+                  <tr><td>Harbor Foods</td><td class="num">$142k</td></tr>
+                  <tr><td>Apex Imports</td><td class="num">$121k</td></tr>
+                </tbody></table>
+              </div>
+              <div class="app-card"><div class="app-h">Monthly revenue</div><div class="bars" aria-hidden="true"><span style="height:52%"></span><span style="height:60%"></span><span style="height:57%"></span><span style="height:68%"></span><span style="height:74%"></span><span class="hi" style="height:90%"></span></div></div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+    <p class="tour-note"><Icon name="info" />Illustrative screens with sample data.</p>
+  </div>
+</section>

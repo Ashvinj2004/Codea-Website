@@ -1,0 +1,78 @@
+---
+/** FR8 page: the navy "Request a demo" form (posts to /api/demo). */
+import Icon from '../Icon.astro';
+import { roles, brochure } from '../../data/fr8';
+interface Props { checked?: string[]; title?: string }
+const { checked = [], title = 'See Codea FR8 running your operation' } = Astro.props;
+const interests = ['Air freight', 'Sea freight', 'Customs clearance', 'Warehouse', 'Transport & dispatch', 'CFS', 'Cargo tracking', 'Accounting & billing', 'Foreign trade zones'];
+---
+<section class="section fr8-navy" id="demo" aria-labelledby="demo-title">
+  <div class="container demo">
+    <div>
+      <span class="eyebrow">Request a demo</span>
+      <h2 class="h2" id="demo-title">{title}</h2>
+      <p class="lead">Tell us how you work. A logistics specialist will walk you through the modules that matter to you, using workflows like yours.</p>
+      <ul class="demo-points">
+        <li><Icon name="monitor-play" /><span><b>A demo built around your business</b>Forwarding, CFS, warehouse or transport, or all of them.</span></li>
+        <li><Icon name="route" /><span><b>Your documents and workflows</b>See how a shipment moves from booking to billing.</span></li>
+        <li><Icon name="cloud" /><span><b>Cloud or on-premise</b>We'll talk through the setup that suits you.</span></li>
+      </ul>
+      <a class="demo-brochure" href={brochure.href} download>
+        <span class="ico"><Icon name="file-text" /></span>
+        <span><b>Codea FR8 brochure</b>Modules and features to share with your team · {brochure.size}</span>
+        <Icon name="download" />
+      </a>
+    </div>
+
+    <div class="demo-card">
+      <form class="form" data-validate action="/api/demo" method="post">
+        <input type="hidden" name="product" value="Codea FR8" />
+        <div class="form-row">
+          <div class="field">
+            <label for="d-name">Full name</label>
+            <input id="d-name" name="name" autocomplete="name" required />
+            <p class="err">Enter your name</p>
+          </div>
+          <div class="field">
+            <label for="d-email">Business email</label>
+            <input id="d-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required />
+            <p class="err">Enter a valid business email</p>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="d-company">Company</label>
+            <input id="d-company" name="company" autocomplete="organization" required />
+            <p class="err">Enter your company name</p>
+          </div>
+          <div class="field">
+            <label for="d-country">Country <span class="opt">(optional)</span></label>
+            <input id="d-country" name="country" autocomplete="country-name" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="d-type">Your business</label>
+          <select id="d-type" name="business" required>
+            <option value="">Choose one</option>
+            {roles.map((r) => <option>{r.label}</option>)}
+            <option>Other</option>
+          </select>
+          <p class="err">Choose your type of business</p>
+        </div>
+        <fieldset class="field pick">
+          <legend>Modules you're interested in <span class="opt">(optional)</span></legend>
+          <div class="pick-list">
+            {interests.map((m, i) => <label class="pick-item"><input type="checkbox" name="modules" value={m} id={`d-m${i}`} checked={checked.includes(m)} /><span>{m}</span></label>)}
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="d-msg">Anything we should know? <span class="opt">(optional)</span></label>
+          <textarea id="d-msg" name="message" placeholder="Locations, shipment volumes, systems you use today…"></textarea>
+        </div>
+        <button class="btn btn-coral btn-lg" type="submit">Request a demo</button>
+        <p class="form-note">We use your details only to arrange your demo.</p>
+      </form>
+      <div class="form-success" data-form-success hidden tabindex="-1">Thanks, we've received your request. A Codea logistics specialist will be in touch to arrange your demo.</div>
+    </div>
+  </div>
+</section>

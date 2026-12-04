@@ -1,0 +1,50 @@
+---
+/** Homepage: industry cards linking to the industry pages. */
+import Icon from '../Icon.astro';
+
+const items = [
+  { icon: 'factory', title: 'Manufacturing & distribution', text: 'Production, purchase, inventory and multi-branch distribution.', tags: ['Quarto ERP'], href: '/industries/manufacturing/' },
+  { icon: 'shopping-bag', title: 'Retail', text: 'Multi-store POS, loyalty, payments and stocktake.', tags: ['Retail ERP suite'], href: '/industries/retail/' },
+  { icon: 'hotel', title: 'Hospitality', text: 'Restaurant POS, lodging management and reservations.', tags: ['Hospitality suite'], href: '/industries/hospitality/' },
+  { icon: 'stethoscope', title: 'Healthcare', text: 'Clinic workflows, appointments, labs and billing.', tags: ['Codea Treat'], href: '/industries/healthcare/' },
+  { icon: 'car', title: 'Automotive', text: 'Software for automotive brands, dealers and service networks.', tags: ['Custom solutions'], href: '/industries/automotive/' },
+  { icon: 'landmark', title: 'Financial services', text: 'Core banking, insurance, eWallet and audit.', tags: ['COFIS'], href: '/industries/financial-services/' },
+];
+---
+<section class="section bg-surface" aria-labelledby="ind-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Industries</span>
+      <h2 class="h2" id="ind-title">Industry software beyond logistics</h2>
+      <p class="lead">The engineering behind Codea FR8 also powers ERP products for manufacturers, retailers, hotels, clinics and financial institutions.</p>
+    </div>
+    <ul class="grid g-4">
+      <li class="reveal">
+        <a class="card ind ind-lead" href="/industries/logistics/">
+          <span class="ico"><Icon name="ship" /></span>
+          <b>Logistics & supply chain</b>
+          <p>Forwarding, warehousing, transport, CFS, fleet and ports.</p>
+          <span class="prods"><span class="tag tag-cyan">Codea FR8</span><span class="tag tag-cyan">iFleet</span><span class="tag tag-cyan">PMIS</span></span>
+        </a>
+      </li>
+      {items.map((i) => (
+        <li class="reveal">
+          <a class="card ind" href={i.href}>
+            <span class="ico"><Icon name={i.icon} /></span>
+            <b>{i.title}</b>
+            <p>{i.text}</p>
+            <span class="prods">{i.tags.map((t) => <span class="tag tag-cyan">{t}</span>)}</span>
+          </a>
+        </li>
+      ))}
+      <li class="reveal">
+        <a class="card ind ind-cta" href="/contact/">
+          <span class="ico ico-coral"><Icon name="message-square" /></span>
+          <b>Something else?</b>
+          <p>Tell us what you run. We'll tell you honestly whether we're the right fit.</p>
+          <span class="prods"><span class="link-arrow">Book a consultation<Icon name="arrow-right" /></span></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

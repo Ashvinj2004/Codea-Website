@@ -1,0 +1,115 @@
+---
+/** Case study detail pages: /case-studies/<slug>/, built from src/data/cases.ts. */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CaseCard from '../../components/cases/CaseCard.astro';
+import CaseCta from '../../components/cases/CaseCta.astro';
+import { cases, industries, serviceLabels, type Case } from '../../data/cases';
+import { company } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/cases.css';
+
+export function getStaticPaths() {
+  return cases.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+interface Props { c: Case }
+const { c } = Astro.props;
+
+// "More case studies": same industry first, then same service, then the rest
+const score = (x: Case) => (x.industry === c.industry ? 2 : 0) + (x.services.some((s) => c.services.includes(s)) ? 1 : 0);
+const more = cases.filter((x) => x.slug !== c.slug).sort((a, b) => score(b) - score(a)).slice(0, 3);
+
+const facts = [
+  { label: 'Client', value: c.client },
+  { label: 'Industry', value: industries[c.industry] },
+  c.facts.location && { label: 'Location', value: c.facts.location },
+  c.facts.period && { label: 'Engagement', value: c.facts.period },
+  c.facts.team && { label: 'Codea team', value: c.facts.team },
+].filter(Boolean) as { label: string; value: string }[];
+
+const topicLabel = { fr8: 'Request an FR8 demo', software: 'Start a similar project', products: 'Talk to us about Codea Quiq' }[c.topic];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: c.title,
+  description: c.description,
+  url: new URL(`/case-studies/${c.slug}/`, Astro.site).href,
+  image: new URL(c.img.src, Astro.site).href,
+  about: c.named ? { '@type': 'Organization', name: c.client } : undefined,
+  author: { '@type': 'Organization', name: company.name, url: Astro.site?.toString() },
+  publisher: { '@type': 'Organization', name: company.name, logo: { '@type': 'ImageObject', url: new URL(company.logoUrl, Astro.site).href } },
+};
+const sections = [
+  { id: 'client', title: 'About the client', s: { text: c.about, points: [] as string[] } },
+  { id: 'challenge', title: 'The challenge', s: c.challenge },
+  { id: 'solution', title: 'What we built', s: c.solution },
+  { id: 'results', title: 'Results', s: c.results },
+];
+---
+<Base title={`${c.title}: case study`} description={c.description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <section class="cd-hero" aria-labelledby="cd-title">
+    <Image class="cd-hero-img" src={c.img} alt="" width={1920} widths={[800, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="container">
+      <Breadcrumbs class="crumbs-dark" items={[{ label: 'Home', href: '/' }, { label: 'Case studies', href: '/case-studies/' }, { label: c.named ? c.client : c.title, href: `/case-studies/${c.slug}/` }]} />
+      <span class="eyebrow">Case study · {industries[c.industry]}</span>
+      <h1 class="display" id="cd-title">{c.title}</h1>
+      <p class="lead">{c.text}</p>
+    </div>
+  </section>
+
+  <div class="cd-facts">
+    <div class="container">
+      <dl>{facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+    </div>
+  </div>
+
+  <section class="section cd-body" aria-label="Case study">
+    <div class="container cd-grid">
+      <article class="cd-main">
+        {sections.map((x) => (
+          <section id={x.id} aria-labelledby={`${x.id}-title`}>
+            <h2 class="h3" id={`${x.id}-title`}>{x.title}</h2>
+            {x.s.text && <p>{x.s.text}</p>}
+            {x.s.points.length > 0 && <ul class="check-list">{x.s.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>}
+          </section>
+        ))}
+      </article>
+
+      <aside class="cd-aside" aria-label="At a glance">
+        <div class="card">
+          <h2 class="h4">At a glance</h2>
+          <h3 class="cd-k">Services</h3>
+          <ul class="cd-chips">{c.services.map((s) => <li>{serviceLabels[s]}</li>)}</ul>
+          <h3 class="cd-k">Key features</h3>
+          <ul class="cd-chips">{c.features.map((f) => <li>{f}</li>)}</ul>
+          {c.tech.length > 0 && (<>
+            <h3 class="cd-k">Technologies</h3>
+            <ul class="cd-chips cd-tech">{c.tech.map((t) => <li>{t}</li>)}</ul>
+          </>)}
+          {c.related && (<>
+            <h3 class="cd-k">Related</h3>
+            <ul class="cd-related">{c.related.map((r) => <li><a class="link-arrow" href={r.href}>{r.label}<Icon name="arrow-right" /></a></li>)}</ul>
+          </>)}
+          <a class="btn btn-coral cd-btn" href={`/contact/?topic=${c.topic}`}>{topicLabel}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-tight bg-surface" aria-labelledby="more-title">
+    <div class="container">
+      <div class="section-head-row">
+        <h2 class="h3" id="more-title">More case studies</h2>
+        <a class="link-arrow" href="/case-studies/">All case studies<Icon name="arrow-right" /></a>
+      </div>
+      <ul class="grid g-3">{more.map((x) => <CaseCard c={x} />)}</ul>
+    </div>
+  </section>
+
+  <CaseCta />
+</Base>

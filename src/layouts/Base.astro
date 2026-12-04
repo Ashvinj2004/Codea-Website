@@ -1,0 +1,68 @@
+---
+/**
+ * Page shell for every page: <html lang>, title, description, canonical and Open Graph tags, Organization JSON-LD,
+ * skip link, header, <main id="main"> and footer. Pages can add tags to <head> with slot="head".
+ */
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { company, offices, FOUNDED_YEAR } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  cta?: { label: string; href: string };
+  ogImage?: string;
+}
+const { title, description, cta, ogImage } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Organization structured data (helps Google show the right company details)
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.name,
+  url: Astro.site?.toString(),
+  logo: new URL(company.logoUrl, Astro.site).href,
+  foundingDate: String(FOUNDED_YEAR),
+  email: company.email,
+  telephone: company.phone,
+  address: { '@type': 'PostalAddress', streetAddress: '719 Carmans Road', addressLocality: 'Massapequa Park', addressRegion: 'NY', postalCode: '11762', addressCountry: 'US' },
+  location: offices.map((o) => ({ '@type': 'Place', name: `${o.entity}, ${o.city}`, address: o.addr })),
+  areaServed: ['US', 'GB', 'AU', 'IN'],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0F2A4A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <Header cta={cta} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+/**
+ * Inline Lucide icon, rendered at build time (no client JavaScript).
+ * Usage: <Icon name="ship" />  — names are Lucide kebab-case names.
+ * Fails the build on an unknown name, so typos never ship as blank space.
+ */
+import * as icons from 'lucide-static';
+
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+  label?: string;
+}
+
+const { name, size, class: className, label } = Astro.props;
+const key = name.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
+const svg = (icons as Record<string, string>)[key];
+if (!svg) throw new Error(`Icon "${name}" (${key}) does not exist in lucide-static`);
+
+const attrs = [
+  `class="icon${className ? ' ' + className : ''}"`,
+  label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"',
+  size ? `width="${size}" height="${size}"` : '',
+].join(' ');
+
+// Strip size/class from the outer <svg> only: inner <rect> shapes need their own width and height.
+const html = svg
+  .trim()
+  .replace(/^<svg\b[^>]*>/, (tag) => tag.replace(/\s(class|width|height)="[^"]*"/g, '').replace('<svg', `<svg ${attrs}`));
+---
+<Fragment set:html={html} />

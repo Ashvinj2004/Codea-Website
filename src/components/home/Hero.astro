@@ -1,0 +1,64 @@
+---
+/** Homepage: hero with headline, calls to action and the FR8 screen illustration. */
+import Icon from '../Icon.astro';
+import { FOUNDED_YEAR } from '../../data/site';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div>
+      <a class="pill" href="/solutions/logistics-erp/"><b>Codea FR8</b>Explore the logistics ERP<Icon name="arrow-right" /></a>
+      <h1 class="display" id="hero-title">Logistics ERP that keeps freight and supply chains moving</h1>
+      <p class="lead">Codea FR8 runs freight forwarding, warehousing, transport and container freight stations in one system. Behind it is an enterprise engineering and cybersecurity team that has served clients since {FOUNDED_YEAR}.</p>
+      <div class="btn-row">
+        <a class="btn btn-coral btn-lg" href="/contact/">Book a consultation</a>
+        <a class="btn btn-secondary btn-lg" href="/solutions/logistics-erp/">Explore Codea FR8</a>
+      </div>
+      <ul class="trust">
+        <li><Icon name="users" />500+ clients served</li>
+        <li><Icon name="globe" />Operating in 6 countries</li>
+        <li><Icon name="award" />NASSCOM member</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <div class="app" role="img" aria-label="Illustration of the Codea FR8 operations dashboard showing active shipments, containers at the CFS, trips and on-time rate">
+        <div class="app-bar"><i></i><i></i><i></i><div class="app-url">fr8.codeatech.com/dashboard</div></div>
+        <div class="app-body">
+          <div class="app-side">
+            <div class="app-logo"><b>C</b>Codea FR8</div>
+            <span class="app-nav on"><Icon name="layout-dashboard" />Dashboard</span>
+            <span class="app-nav"><Icon name="package" />Shipments</span>
+            <span class="app-nav"><Icon name="warehouse" />Warehouse</span>
+            <span class="app-nav"><Icon name="truck" />Transport</span>
+            <span class="app-nav"><Icon name="container" />CFS</span>
+            <span class="app-nav"><Icon name="receipt" />Billing</span>
+            <span class="app-nav"><Icon name="chart-column" />Reports</span>
+          </div>
+          <div class="app-main">
+            <div class="app-title"><b>Operations overview</b><span>Today, all branches</span></div>
+            <div class="kpis">
+              <div class="kpi"><small>Active shipments</small><strong>1,284</strong><em>+6.2%</em></div>
+              <div class="kpi"><small>At CFS</small><strong>342</strong><em>18 to de-stuff</em></div>
+              <div class="kpi"><small>Trips today</small><strong>96</strong><em>91 on time</em></div>
+              <div class="kpi"><small>On-time rate</small><strong>96.8%</strong><em>+0.4 pts</em></div>
+            </div>
+            <div class="app-card">
+                <div class="app-h">Recent shipments <span>View all</span></div>
+                <table class="tbl">
+                  <thead><tr><th>Ref</th><th>Route</th><th>ETA</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">HBL-0318</td><td>NYC → COK</td><td>14 Dec</td><td><span class="chip chip-info">In transit</span></td></tr>
+                    <tr><td class="mono">HAWB-7781</td><td>LHR → JFK</td><td>03 Dec</td><td><span class="chip chip-ok">Delivered</span></td></tr>
+                    <tr><td class="mono">HBL-0322</td><td>DOH → ADL</td><td>09 Dec</td><td><span class="chip chip-warn">Customs</span></td></tr>
+                    <tr><td class="mono">TRP-5520</td><td>CFS → WH-2</td><td>Today</td><td><span class="chip chip-gray">En route</span></td></tr>
+                  </tbody>
+                </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float-card fc-1" aria-hidden="true"><span class="ico" style="background:var(--ok-bg);color:var(--ok)"><Icon name="file-check" /></span><div><b>Bill of lading issued</b><span>HBL-0318 · sent to consignee</span></div></div>
+      <div class="float-card fc-2" aria-hidden="true"><span class="ico"><Icon name="receipt" /></span><div><b>Invoice generated</b><span>Multi-currency · USD / INR</span></div></div>
+    </div>
+  </div>
+</section>

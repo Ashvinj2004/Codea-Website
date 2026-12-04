@@ -1,0 +1,39 @@
+---
+/** FR8 module page: navy hero with breadcrumbs, headline and screen illustration. */
+import Icon from '../Icon.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import AppScreen from '../AppScreen.astro';
+import { brochure } from '../../data/fr8';
+import type { Module } from '../../data/fr8-modules';
+interface Props { m: Module }
+const { m } = Astro.props;
+---
+<section class="fr8-hero mod-hero" id="overview" aria-labelledby="mod-title">
+  <div class="container">
+    <Breadcrumbs class="crumbs-dark" items={[
+      { label: 'Home', href: '/' },
+      { label: 'Codea FR8', href: '/solutions/logistics-erp/' },
+      { label: m.name, href: `/solutions/${m.slug}/` },
+    ]} />
+    <div class="fr8-hero-grid">
+      <div>
+        <span class="eyebrow"><span class="fr8-mark" aria-hidden="true">FR8</span>Codea FR8 · {m.name}</span>
+        <h1 class="display" id="mod-title">{m.title}</h1>
+        <p class="lead">{m.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn-coral btn-lg" href="#demo">Request a demo</a>
+          <a class="btn btn-ghost-light btn-lg" href="/solutions/logistics-erp/">Explore the full FR8 platform</a>
+        </div>
+        <a class="fr8-brochure" href={brochure.href} download><Icon name="download" />Download the FR8 brochure <span>({brochure.size})</span></a>
+      </div>
+      <div class="fr8-hero-visual">
+        <AppScreen screen={m.hero} label={`Illustration of the Codea FR8 ${m.name.toLowerCase()} screen: ${m.hero.title}`} />
+        <div class="float-card fc-a" aria-hidden="true"><span class="ico" style="background:var(--ok-bg);color:var(--ok)"><Icon name={m.heroNote.icon} /></span><div><b>{m.heroNote.title}</b><span>{m.heroNote.text}</span></div></div>
+      </div>
+    </div>
+    <div class="fr8-trust">
+      <span>Built for</span>
+      <ul>{m.audience.map((a) => <li>{a}</li>)}</ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+/** Security enquiry form (topic=security) for the cybersecurity hub and service pages. */
+import EnquiryForm from '../EnquiryForm.astro';
+import { interests } from '../../data/cyber';
+interface Props { checked?: string[]; title?: string }
+const { checked = [], title = 'Tell us what you need protected' } = Astro.props;
+---
+<EnquiryForm
+  title={title}
+  checked={checked}
+  eyebrow="Talk to a security specialist"
+  lead="Tell us what you want tested, monitored or made compliant. We will scope it with you and send a quote that fits."
+  points={[
+    { icon: 'clock', title: 'A reply within one business day', text: 'With the questions we need to scope your request.' },
+    { icon: 'scan-search', title: 'Scoped before we quote', text: 'Cost depends on what is in scope, so we agree that first.' },
+    { icon: 'shield-check', title: 'Startups to enterprises', text: 'One-time tests, projects or ongoing managed security.' },
+  ]}
+  topic="security"
+  options={interests}
+  placeholder="Applications, networks or cloud in scope, deadlines, the standard you need to meet…"
+/>
