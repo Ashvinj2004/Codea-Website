@@ -77,8 +77,57 @@
   .pmap-item[data-dim] { opacity: .28; filter: grayscale(1); }
 
   /* ---------- modules ---------- */
-  .mod-visual { position: relative; padding: clamp(16px, 3vw, 36px); border-radius: var(--radius-xl); background: linear-gradient(150deg, var(--surface-2), var(--surface)); }
-  .mod-visual .app { position: relative; }
+  /* capability screen (module pages): a layered composition. A tinted backdrop sits behind, the screen sits
+     forward and overhangs its right edge with a deep soft shadow, and lifts a little under the pointer.
+     The screen's type is set larger here than in the small hero mock-ups. */
+  .mod-visual { position: relative; isolation: isolate; padding: clamp(28px, 4vw, 48px) 0 clamp(28px, 4vw, 48px) clamp(24px, 4vw, 48px); }
+  .mod-visual::before {
+    content: ""; position: absolute; z-index: -1; inset: 0 clamp(48px, 9vw, 120px) 0 0; border-radius: var(--radius-xl);
+    background:
+      radial-gradient(90% 80% at 100% 100%, rgb(34 203 235 / .16), transparent 70%),
+      radial-gradient(70% 70% at 0% 0%, rgb(255 255 255 / .9), transparent 70%),
+      linear-gradient(150deg, #E6EEF8, #F3F7FB);
+    border: 1px solid #E1E8F1;
+  }
+  .mod-visual .app {
+    position: relative; font-size: 13px;
+    box-shadow: 0 0 0 1px rgb(15 30 51 / .07), 0 2px 4px rgb(15 30 51 / .05), 0 16px 32px -12px rgb(15 30 51 / .18), 0 44px 90px -24px rgb(15 30 51 / .34);
+    transition: translate .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .mod-visual:hover .app { translate: 0 -6px; box-shadow: 0 0 0 1px rgb(15 30 51 / .08), 0 2px 4px rgb(15 30 51 / .05), 0 22px 40px -12px rgb(15 30 51 / .22), 0 56px 110px -24px rgb(15 30 51 / .40); }
+  .mod-visual .app-bar { height: 40px; padding-inline: 14px; }
+  .mod-visual .app-bar i { width: 11px; height: 11px; }
+  .mod-visual .app-url { height: 24px; font-size: 12.5px; max-width: 340px; }
+  .mod-visual .app-main { padding: clamp(16px, 2vw, 24px); gap: 16px; }
+  .mod-visual .app-title b { font-size: 17px; }
+  .mod-visual .app-title span { font-size: 12.5px; }
+  .mod-visual .kpi { padding: 12px 14px; border-radius: 10px; }
+  .mod-visual .kpi small { font-size: 12px; }
+  .mod-visual .kpi strong { font-size: 22px; }
+  .mod-visual .kpi em { font-size: 12px; }
+  .mod-visual .app-card { padding: 12px 16px; border-radius: 10px; }
+  .mod-visual .app-card :is(h3, .app-h) { font-size: 13.5px; }
+  .mod-visual .tbl { font-size: 13.5px; }
+  .mod-visual .tbl th { padding: 8px 10px; }
+  .mod-visual .tbl td { padding: 11px 10px; }
+  .mod-visual .mono { font-size: 12.5px; }
+  .mod-visual .chip { min-height: 24px; padding: 0 10px; font-size: 12px; }
+  @media (prefers-reduced-motion: reduce) { .mod-visual:hover .app { translate: none; } }
+  /* phones: keep the whole table on screen */
+  @media (max-width: 560px) {
+    .mod-visual { padding: 18px 0 18px 10px; }
+    .mod-visual::before { inset-inline-end: 28px; }
+    .mod-visual .app-main { padding: 12px; gap: 12px; }
+    .mod-visual .app-title b { font-size: 15px; }
+    .mod-visual .app-card { padding: 8px 10px; }
+    .mod-visual .tbl { font-size: 11.5px; }
+    .mod-visual .tbl :is(th, td) { padding-inline: 4px; }
+    .mod-visual .tbl td { padding-block: 9px; }
+    .mod-visual .mono { font-size: 10.5px; }
+    .mod-visual .chip { min-height: 22px; padding: 0 6px; font-size: 10.5px; }
+    .mod-visual .kpi { padding: 10px; }
+    .mod-visual .kpi strong { font-size: 18px; }
+  }
   .app-solo .app-main { min-height: 0; }
   .app-solo .kpis { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
 
@@ -346,7 +395,7 @@
   .cap-tab .icon { width: 18px; height: 18px; }
   .cap-tab:hover { color: var(--text); border-color: var(--navy); }
   .cap-tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .cap-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .cap-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
   .cap-panel[hidden] { display: none; }
   .cap-copy > p { color: var(--muted); font-size: 16.5px; line-height: 1.65; margin-top: 12px; }
   .cap-copy .h3 { font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -0.015em; }
