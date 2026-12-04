@@ -82,6 +82,10 @@
   .app-solo .app-main { min-height: 0; }
   .app-solo .kpis { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
 
+  /* Why FR8: heading beside the road / sea / air collage (white background, blends into the page) */
+  .why-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: clamp(24px, 4vw, 64px); align-items: center; margin-bottom: clamp(32px, 4vw, 48px); }
+  .why-head .section-head { margin-bottom: 0; }
+  .why-modes { width: 100%; height: auto; mix-blend-mode: multiply; }
   /* module cards: a compact grid, each linking to its module page */
   .mod-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .mod-grid > li { scroll-margin-top: calc(var(--header-h) + 72px); }
@@ -232,6 +236,8 @@
 
   /* ---------- responsive ---------- */
   @media (max-width: 1080px) {
+    .why-head { grid-template-columns: minmax(0, 1fr); }
+    .why-modes { max-width: 420px; }
     .mod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mod-grid > li:last-child:nth-child(3n+1) { grid-column: auto; }
     .mod-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }

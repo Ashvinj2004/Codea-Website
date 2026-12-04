@@ -1,6 +1,8 @@
 ---
-/** FR8 page: reasons to choose Codea FR8. */
+/** FR8 page: reasons to choose Codea FR8, with the old site's road, sea and air collage beside the heading. */
+import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
+import { img } from '../../data/site';
 const pillars = [
   { icon: 'database', title: 'One shared record', text: 'Operations, documents, billing and reports all work from the same shipment.' },
   { icon: 'workflow', title: 'Enter data once', text: 'Workflow controls and automation cut re-keying and the errors that come with it.' },
@@ -24,10 +26,13 @@ const withFr8 = [
 ---
 <section class="section" id="why" aria-labelledby="why-title">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Why Codea FR8</span>
-      <h2 class="h2" id="why-title">One system instead of five disconnected tools</h2>
-      <p class="lead">Codea FR8 replaces spreadsheets, standalone accounting and separate warehouse, transport and customs tools with one integrated platform.</p>
+    <div class="why-head">
+      <div class="section-head">
+        <span class="eyebrow">Why Codea FR8</span>
+        <h2 class="h2" id="why-title">One system instead of five disconnected tools</h2>
+        <p class="lead">Codea FR8 replaces spreadsheets, standalone accounting and separate warehouse, transport and customs tools with one integrated platform.</p>
+      </div>
+      <Image class="why-modes" src={img('photos/fr8-modes.jpg')} alt="Trucks, a container ship and a plane: road, sea and air freight" width={800} widths={[480, 800]} sizes="(max-width: 1080px) 90vw, 460px" />
     </div>
     <ul class="grid g-4 pillars">
       {pillars.map((p) => <li class="reveal"><span class="ico ico-navy"><Icon name={p.icon} /></span><b>{p.title}</b><p>{p.text}</p></li>)}
