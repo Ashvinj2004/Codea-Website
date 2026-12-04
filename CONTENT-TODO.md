@@ -91,6 +91,14 @@ Agreed 2026-12-04: use the old site's claims, keep the drafted steps for now, an
 - [ ] The screens on these pages are illustrations. Fine, or do you have real (anonymised) ones?
 - [ ] A DevOps, testing or staff augmentation case study or client quote (those pages have none)
 
+### Homepage
+- [x] Testimonials: searched review sites on 2026-12-04. Added the verified GoodFirms review from Gregory Humphrey
+      (Chainbooks) next to Tangent's. Nothing else verifiable was found; a logistics-client quote is still wanted.
+- [x] Photos come from the old site (Codea holds the licence), resized into `src/assets/images/photos/`.
+- [ ] The consultation section says the FR8 demo is "built around your shipments, not a generic deck" and replies
+      come "from whichever office is closest to you". Keep, or tone down?
+- [ ] Ship scroll animation: still undecided.
+
 ### Company
 - [ ] Leadership names, titles, photos and short bios
 - [ ] Current job openings

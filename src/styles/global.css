@@ -155,20 +155,22 @@
     font-size: 15px; font-weight: 700; white-space: nowrap;
     transition: background-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease), transform .2s var(--ease);
   }
-  .btn .icon { width: 18px; height: 18px; }
-  .btn:active { transform: translateY(1px); }
+  .btn .icon { width: 18px; height: 18px; transition: translate .2s var(--ease); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:hover .icon:last-child { translate: 2px 0; }
+  .btn:active { transform: translateY(0); }
   .btn-sm { min-height: 38px; padding: 0 16px; font-size: 14px; }
   .btn-lg { min-height: 52px; padding: 0 26px; font-size: 16px; }
   .btn-coral { background: var(--coral-ink); color: #fff; }
-  .btn-coral:hover { background: var(--coral-deep); }
+  .btn-coral:hover { background: var(--coral-deep); box-shadow: 0 10px 22px -8px rgb(191 52 58 / .6); }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-primary:hover { background: var(--primary-hover); }
   .btn-secondary { color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); background: #fff; }
-  .btn-secondary:hover { box-shadow: inset 0 0 0 1px var(--text); }
+  .btn-secondary:hover { background: #F1F6FB; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy), 0 10px 22px -10px rgb(15 30 51 / .4); }
   .btn-light { background: #fff; color: var(--navy); }
-  .btn-light:hover { background: #E9EEF5; }
+  .btn-light:hover { background: #fff; box-shadow: 0 10px 24px -8px rgb(0 0 0 / .45); }
   .btn-ghost-light { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .45); }
-  .btn-ghost-light:hover { box-shadow: inset 0 0 0 1px #fff; background: rgb(255 255 255 / .06); }
+  .btn-ghost-light:hover { box-shadow: inset 0 0 0 1.5px #fff, 0 10px 24px -10px rgb(0 0 0 / .5); background: rgb(255 255 255 / .12); }
   .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
   .link-arrow { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--accent); font-size: 15px; }
   .link-arrow .icon { width: 16px; height: 16px; transition: translate .2s var(--ease); }
@@ -255,8 +257,22 @@
   .tag { display: inline-flex; width: fit-content; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 700; }
   .tag-cyan { background: #E3F4F9; color: #036A80; }
   .tag-coral { background: #FDECEC; color: #B8363C; }
-  .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; transition: border-color .2s, box-shadow .25s var(--ease), translate .25s var(--ease); }
-  a.card:hover, .card-link:hover { border-color: var(--border-strong); box-shadow: var(--shadow); translate: 0 -2px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
+
+  /* Every clickable card or tile gets the same hover and keyboard-focus feedback:
+     it lifts, gains a cyan border and a deeper shadow, and its icon fills in. */
+  :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a) {
+    transition: border-color .2s var(--ease), box-shadow .25s var(--ease), translate .25s var(--ease), background-color .2s var(--ease);
+  }
+  :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):is(:hover, :focus-visible) {
+    border-color: color-mix(in srgb, var(--cyan-ink) 55%, var(--border)); box-shadow: var(--shadow-lg); translate: 0 -3px;
+  }
+  :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a) .ico { transition: background-color .2s var(--ease), color .2s var(--ease); }
+  :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):is(:hover, :focus-visible) .ico { background: var(--navy); color: #fff; }
+  :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):is(:hover, :focus-visible) .ico-coral { background: var(--coral-ink); color: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover, :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):hover { transform: none; translate: none; }
+  }
   .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #E6F6FA; color: var(--cyan-ink); flex: none; }
   .ico .icon { width: 22px; height: 22px; }
   .ico-coral { background: #FDECEC; color: var(--coral-ink); }
@@ -371,10 +387,10 @@
   .site-footer { background: var(--navy-deep); color: #A9B6C8; padding-block: 72px 32px; font-size: 14.5px; }
   .site-footer a:hover { color: #fff; }
   .ft-top { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px; }
-  .ft-brand img { height: 34px; width: auto; filter: brightness(0) invert(1); }
+  .ft-brand > img { height: 34px; width: auto; filter: brightness(0) invert(1); } /* white logo on navy; badges keep their colours */
   .ft-brand p { margin-top: 18px; max-width: 320px; line-height: 1.65; }
   .ft-badges { display: flex; gap: 12px; align-items: center; margin-top: 22px; }
-  .ft-badges img { height: 34px; width: auto; border-radius: 4px; background: #fff; padding: 4px 8px; }
+  .ft-badges img { height: 40px; width: auto; border-radius: 6px; background: #fff; padding: 5px 10px; }
   .ft-col h2 { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 14px; letter-spacing: 0; }
   .ft-col li { padding-block: 4px; }
   .ft-offices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--navy-line); font-size: 13.5px; line-height: 1.6; }

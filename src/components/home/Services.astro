@@ -1,21 +1,25 @@
 ---
-/** Homepage: service groups linking to the service pages. */
+/** Homepage: the three service groups (from the Services menu in site.ts), each listing its service pages. */
+import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import { menus } from '../../data/site';
-
+import { menus, img } from '../../data/site';
 const groups = menus.find((m) => m.id === 'services')!.groups;
 const icons: Record<string, { name: string; tone?: string }> = {
   Build: { name: 'code-xml' },
   'Modernize & scale': { name: 'refresh-cw' },
-  Support: { name: 'shield-check', tone: 'ico-coral' },
+  'Assure & support': { name: 'shield-check', tone: 'ico-coral' },
 };
 ---
 <section class="section" aria-labelledby="svc-title">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Services</span>
-      <h2 class="h2" id="svc-title">Enterprise software engineering</h2>
-      <p class="lead">The teams that build Codea's products also build, modernize and support software for other businesses, from a single project to a long-term partnership.</p>
+    <div class="svc-head">
+      <div class="section-head">
+        <span class="eyebrow">Services</span>
+        <h2 class="h2" id="svc-title">Enterprise software engineering</h2>
+        <p class="lead">The teams that build Codea's products also build, modernize and support software for other businesses, from a single project to a long-term partnership.</p>
+        <a class="link-arrow" href="/services/">All services<Icon name="arrow-right" /></a>
+      </div>
+      <Image class="svc-photo" src={img('photos/engineering-team.jpg')} alt="Software engineers working together at their desks" width={760} widths={[480, 760]} sizes="(max-width: 1080px) 100vw, 560px" />
     </div>
     <div class="grid g-3">
       {groups.map((g) => (

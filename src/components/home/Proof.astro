@@ -4,8 +4,7 @@ import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { testimonials } from '../../data/site';
 import { caseStudies } from '../../data/cases';
-const t = testimonials[0];
-const initials = t.name.split(' ').map((p) => p[0]).join('');
+const initials = (name: string) => name.split(' ').map((p) => p[0]).join('');
 ---
 <section class="section bg-surface" aria-labelledby="proof-title">
   <div class="container">
@@ -32,17 +31,25 @@ const initials = t.name.split(' ').map((p) => p[0]).join('');
       ))}
     </ul>
 
-    <figure class="quote reveal">
-      <div class="side">
-        <Image src={t.logo} alt={t.org} height={104} />
-        <div class="stat-num">10 years</div>
-        <div class="stat-label">working with Codea</div>
-      </div>
-      <div>
-        <Icon name="quote" class="q-mark" />
-        <blockquote><p>“{t.quote}”</p></blockquote>
-        <figcaption><span class="av" aria-hidden="true">{initials}</span><span><b>{t.name}</b><br /><span class="muted small">{t.org}</span></span></figcaption>
-      </div>
-    </figure>
+    <div class="quotes">
+      {testimonials.map((t, n) => (
+        <figure class:list={['quote', 'reveal', { 'quote-main': n === 0 }]}>
+          <div class="side">
+            {t.logo && <Image src={t.logo} alt={t.org} height={104} />}
+            <div class="stat-num">{t.highlight.value}</div>
+            <div class="stat-label">{t.highlight.label}</div>
+          </div>
+          <div>
+            <Icon name="quote" class="q-mark" />
+            <blockquote><p>“{t.quote}”</p></blockquote>
+            <figcaption>
+              <span class="av" aria-hidden="true">{initials(t.name)}</span>
+              <span><b>{t.name}</b><br /><span class="muted small">{t.role ? `${t.role}, ${t.org}` : t.org}</span></span>
+            </figcaption>
+            {t.source && <a class="quote-src" href={t.source.href} rel="noopener" target="_blank">{t.source.label}<Icon name="external-link" /><span class="sr-only"> (opens in a new tab)</span></a>}
+          </div>
+        </figure>
+      ))}
+    </div>
   </div>
 </section>

@@ -3,9 +3,6 @@
   .ct-hero { position: relative; padding-block: 28px clamp(56px, 7vw, 96px); overflow: clip; isolation: isolate; background:
     radial-gradient(900px 480px at 90% 0%, color-mix(in srgb, var(--cyan) 10%, transparent), transparent 60%),
     radial-gradient(700px 400px at 5% 0%, color-mix(in srgb, var(--coral) 6%, transparent), transparent 60%), #fff; }
-  .ct-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background-image: linear-gradient(rgb(15 35 64 / .04) 1px, transparent 1px), linear-gradient(90deg, rgb(15 35 64 / .04) 1px, transparent 1px);
-    background-size: 48px 48px; mask-image: radial-gradient(ellipse at 20% 10%, #000 15%, transparent 65%); }
   .ct-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-areas: "intro card" "aside card"; grid-template-rows: auto 1fr; column-gap: clamp(32px, 5vw, 72px); align-items: start; padding-top: clamp(28px, 4vw, 48px); }
   .ct-intro { grid-area: intro; }
   .ct-aside { grid-area: aside; }
@@ -20,8 +17,7 @@
   .ct-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-weight: 800; font-size: 13px; }
 
   .ct-direct { display: grid; gap: 10px; }
-  .ct-direct a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; transition: border-color .2s, box-shadow .2s; }
-  .ct-direct a:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+  .ct-direct a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
   .ct-direct .ico { width: 40px; height: 40px; border-radius: 10px; }
   .ct-direct small { display: block; font-size: 12.5px; color: var(--muted); }
   .ct-direct b { font-size: 16px; overflow-wrap: anywhere; }

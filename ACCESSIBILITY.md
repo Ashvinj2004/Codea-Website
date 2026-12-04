@@ -16,7 +16,8 @@ already does, how it was checked, what is still open, and the checklist to follo
   `<details>`/`<summary>`.
 
 ### Keyboard and focus
-- Every control is a real `<a>` or `<button>`. A visible focus ring is shown with `:focus-visible`.
+- Every control is a real `<a>` or `<button>`. A visible focus ring is shown with `:focus-visible`, and clickable
+  cards show the same lift and highlight on keyboard focus as on mouse hover.
 - Header mega menus: buttons with `aria-expanded` and `aria-controls`; **Escape** closes the menu and returns
   focus to its button.
 - Search and the mobile menu use the native `<dialog>` element, so focus is trapped inside and **Escape** closes them.
@@ -54,8 +55,8 @@ already does, how it was checked, what is still open, and the checklist to follo
 
   The bright `--coral` (3.3:1 with white) is for decoration only (dots, icon backgrounds), never behind text.
 - Information is never given by colour alone (status pills have text; errors have a message).
-- **`prefers-reduced-motion`** turns off smooth scrolling, scroll reveals, page transitions and the moving
-  logo strip.
+- **`prefers-reduced-motion`** turns off smooth scrolling, scroll reveals, page transitions, the moving logo
+  strip and the lift on hovered buttons and cards.
 - Layouts reflow down to 320px wide with no sideways scrolling, so the site works at 400% zoom.
 
 ## How it was checked

@@ -94,7 +94,7 @@ export const menus: Menu[] = [
         { label: 'Cloud consulting & support', desc: 'AWS migration and managed cloud', href: '/services/cloud-consulting/' },
         { label: 'DevOps', desc: 'CI/CD and automation', href: '/services/devops/' },
       ]},
-      { group: 'Support', items: [
+      { group: 'Assure & support', items: [
         { label: 'Cybersecurity', desc: 'VAPT, SOC, SIEM and compliance', href: '/services/cybersecurity/' },
         { label: 'Software testing & QA', desc: 'Manual and automated testing', href: '/services/software-testing/' },
         { label: 'Application maintenance', desc: 'Long-term support', href: '/services/application-maintenance/' },
@@ -181,12 +181,39 @@ export const stats = [
   { value: 200, suffix: '+', label: 'Client teams augmented' },
 ];
 
-export const testimonials = [
+export type Testimonial = {
+  quote: string;
+  name: string;
+  role?: string;
+  org: string;
+  logo?: ImageMetadata;
+  /** Short fact shown beside the quote, e.g. how long they have worked with Codea. */
+  highlight: { value: string; label: string };
+  /** Where the review was published, if not given to Codea directly. */
+  source?: { label: string; href: string };
+};
+
+/**
+ * Client testimonials. Tangent's is from the old site's "Client Speak" block (Codea confirmed it may be used).
+ * Chainbooks' is a verified GoodFirms review (Jan 2020), shortened, linked to the original.
+ * Searched 2026-12-04: no other verifiable reviews of this Codea were found (Thumbtack and the old testimonials
+ * subdomain could not be checked; a second GoodFirms review is from a small sound studio and was left out).
+ */
+export const testimonials: Testimonial[] = [
   {
     quote: 'I have been working with Codea for the last 10 years and I would highly recommend them to anyone who wants to outsource their software projects. I always have a responsive point of contact who is easy to get hold of. My project turnaround times are short and I rarely have to send anything back for a quality review.',
     name: 'Nelli Nosrati',
     org: 'Tangent Inc',
     logo: C('tangent-new.png'),
+    highlight: { value: '10 years', label: 'working with Codea' },
+  },
+  {
+    quote: '…we have been tremendously pleased with both their professional quality and responsiveness. Couldn’t ask for a better partner!',
+    name: 'Gregory Humphrey',
+    role: 'President and Founder',
+    org: 'Chainbooks',
+    highlight: { value: '8 years', label: '5 websites built and updated' },
+    source: { label: 'Verified review on GoodFirms', href: 'https://www.goodfirms.co/company/codea-technologies' },
   },
 ];
 

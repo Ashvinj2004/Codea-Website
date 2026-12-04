@@ -60,7 +60,8 @@ Only commit images a page actually uses; remove any that stop being used.
 **Add a case study.** Add an entry to `cases` in `src/data/cases.ts` and its banner image to
 `src/assets/images/case-studies/banners/<slug>.jpg`. It appears on the index, in the filters and on related pages.
 
-**Add an image.** Put it in `src/assets/images/` (the maintainer can supply old-site images) and render it
+**Add an image.** Put it in `src/assets/images/` (photographs go in `photos/`, resized to at most 2000px wide;
+the maintainer can supply old-site images, which Codea holds the licence for) and render it
 with Astro's `<Image>` so it is resized and converted to WebP. Write real `alt` text, or `alt=""` if it is
 decorative.
 
@@ -94,6 +95,12 @@ area stylesheet imported by the page. Use `Base` as the layout and `Breadcrumbs`
 - Class prefixes show where a style lives: `cy-` cyber.css, `sv-` services.css, `in-` industries.css,
   `cs-`/`cd-` cases.css, `ct-` contact.css, `fr8-` fr8.css. Service pages reuse some `cy-` and `fr8-` classes
   (hero, intro, navy bands, FAQ, form). That is intentional; do not duplicate them.
+- **Hover and focus feedback is shared.** Any clickable card (`a.card`, `.conn-card`, `.svc`…) lifts, gains a cyan
+  border and its icon fills in, on both hover and keyboard focus; buttons lift and gain a shadow. This lives in
+  `global.css`. Do not add per-page `:hover` rules that change border, shadow or position, or the effect becomes
+  inconsistent; add a new selector to the shared list instead.
+- **No decorative grid or dot patterns** in backgrounds. Use plain surfaces, the soft colour glows already in the
+  hero styles, or a real photograph.
 - Mobile breakpoints are `max-width: 1080px` (tablet) and `max-width: 760px` (phone). Check 375px, 768px and
   1024px widths: nothing may scroll sideways, and a lone last card in a grid should span the row.
 

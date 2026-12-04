@@ -12,11 +12,11 @@ const services = [
 ];
 
 const steps = [
-  { title: 'Scope', text: 'Agree targets, rules of engagement and timing.' },
-  { title: 'Test', text: 'Automated scanning plus manual, real-world attack techniques.' },
-  { title: 'Report', text: 'Every finding ranked by risk, with clear fix guidance.' },
-  { title: 'Fix', text: 'Your team or ours remediates, prioritizing critical issues.' },
-  { title: 'Retest', text: 'We verify each fix and confirm the risk is closed.' },
+  { icon: 'clipboard-list', title: 'Scope', text: 'Agree targets, rules of engagement and timing.' },
+  { icon: 'crosshair', title: 'Test', text: 'Automated scanning plus manual, real-world attack techniques.' },
+  { icon: 'file-text', title: 'Report', text: 'Every finding ranked by risk, with clear fix guidance.' },
+  { icon: 'wrench', title: 'Fix', text: 'Your team or ours remediates, critical issues first.' },
+  { icon: 'shield-check', title: 'Retest', text: 'We verify each fix and confirm the risk is closed.' },
 ];
 ---
 <section class="section" id="cybersecurity" aria-labelledby="cyber-title">
@@ -48,8 +48,22 @@ const steps = [
       <Report />
     </div>
 
-    <ol class="steps" aria-label="How a Codea penetration test works">
-      {steps.map((s) => <li><b>{s.title}</b><p>{s.text}</p></li>)}
-    </ol>
+    <div class="ptest">
+      <div class="ptest-head">
+        <h3 class="h4" id="ptest-title">How a penetration test works</h3>
+        <a class="link-arrow" href="/services/cybersecurity/vapt/">Penetration testing in detail<Icon name="arrow-right" /></a>
+      </div>
+      <ol class="ptest-steps" aria-labelledby="ptest-title">
+        {steps.map((st, i) => (
+          <li class:list={{ 'is-last': i === steps.length - 1 }}>
+            <span class="ptest-ico"><Icon name={st.icon} /></span>
+            <span class="ptest-n">Step {i + 1}</span>
+            <b>{st.title}</b>
+            <p>{st.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="ptest-note"><Icon name="rotate-ccw" />Retesting your fixes is part of every engagement.</p>
+    </div>
   </div>
 </section>
