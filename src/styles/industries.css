@@ -44,6 +44,19 @@
   .in-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .in-chips li { padding: 5px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-size: 13px; font-weight: 600; }
   .in-product-plain { gap: 0; }
+  /* hover (and keyboard focus on its link): the card takes the navy tile tint, a navy edge grows down its left
+     side, it lifts, and its feature chips turn navy. transform (not translate) because .reveal animates translate. */
+  .in-product { position: relative; overflow: hidden; transition: background .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease); }
+  .in-product::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--navy); scale: 1 0; transform-origin: top; transition: scale .35s var(--ease); }
+  .in-chips li { transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease); }
+  .in-product:is(:hover, :focus-within) {
+    background: var(--tile-hover); border-color: color-mix(in srgb, var(--navy) 40%, var(--border)); box-shadow: var(--shadow-lg); transform: translateY(-3px);
+    --muted: #3D4A5E; --accent: #02596B;
+  }
+  .in-product:is(:hover, :focus-within) .in-tagline { color: #02596B; }
+  .in-product:is(:hover, :focus-within)::before { scale: 1 1; }
+  .in-product:is(:hover, :focus-within) .in-chips li { background: var(--navy); border-color: var(--navy); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .in-product:is(:hover, :focus-within) { transform: none; } }
 
   /* services */
   .in-svc { display: flex; flex-direction: column; gap: 8px; height: 100%; }

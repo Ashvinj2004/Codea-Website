@@ -426,7 +426,7 @@
   :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):is(:hover, :focus-visible) {
     background: var(--hover-bg, var(--tile-hover)); border-color: color-mix(in srgb, var(--navy) 35%, var(--border)); box-shadow: var(--shadow-lg); translate: 0 -3px;
     /* darker secondary text so it stays readable on the tinted tile (WCAG AA) */
-    --muted: #3D4A5E; --faint: #4F5B6D;
+    --muted: #3D4A5E; --faint: #4F5B6D; --accent: #02596B;
   }
   @media (prefers-reduced-motion: reduce) {
     .btn:hover, :is(a.card, .card-link, .conn-card, .svc, .extend-card, .ct-direct a):hover { transform: none; translate: none; }
