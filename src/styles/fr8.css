@@ -79,18 +79,6 @@
   /* ---------- modules ---------- */
   .mod-visual { position: relative; padding: clamp(16px, 3vw, 36px); border-radius: var(--radius-xl); background: linear-gradient(150deg, var(--surface-2), var(--surface)); }
   .mod-visual .app { position: relative; }
-  /* full-width photo band (module/PhotoBand.astro): as it scrolls in it opens from a rounded card to the full
-     screen width; as it scrolls away the photo drifts down, zooms in a little and fades out */
-  .mod-band { height: clamp(240px, 36vw, 560px); overflow: hidden; }
-  .mod-band img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .mod-band { animation: band-open linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-      .mod-band img { animation: band-leave linear both; animation-timeline: view(); animation-range: cover 55% exit 100%; }
-    }
-  }
-  @keyframes band-open { from { clip-path: inset(0 8% round 32px); } to { clip-path: inset(0 0 round 0); } }
-  @keyframes band-leave { from { opacity: 1; scale: 1; translate: 0 0; } to { opacity: 0; scale: 1.12; translate: 0 20%; } }
   .app-solo .app-main { min-height: 0; }
   .app-solo .kpis { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
 

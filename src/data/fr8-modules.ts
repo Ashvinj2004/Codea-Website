@@ -17,7 +17,6 @@ export type Module = {
   audience: string[];
   hero: Screen;
   heroNote: { icon: string; title: string; text: string };
-  banner?: string;         // wide photo (path under src/assets/images/) for the full-width band above the capabilities
   groups: Group[];
   highlights: { icon: string; title: string; text: string }[];
   steps: { title: string; text: string }[];
@@ -46,7 +45,6 @@ export const fr8Modules: Module[] = [
       head: ['Ref', 'Route', 'Mode', 'Status'], rows: [
       ['HBL-0318', 'NYC → COK', 'Sea', 'info:At sea'], ['HAWB-7781', 'LHR → JFK', 'Air', 'ok:Delivered'],
       ['HBL-0322', 'DOH → ADL', 'Sea', 'warn:Customs'], ['HAWB-7790', 'COK → DXB', 'Air', 'gray:Booked'] ] },
-    banner: 'photos/logistics-port.jpg',
     heroNote: { icon: 'file-check', title: 'House BL issued', text: 'HBL-0318 · sent to consignee' },
     groups: [
       { id: 'air-export', label: 'Air export', icon: 'plane-takeoff',
@@ -125,7 +123,6 @@ export const fr8Modules: Module[] = [
       head: ['Barcode', 'Item', 'Bin', 'Action'], rows: [
       ['890123450012', 'Pallet · auto parts', 'A-14-03', 'ok:Put away'], ['890123450021', 'Carton · textiles', 'C-02-11', 'info:Picked'],
       ['890123450038', 'Drum · chemicals', 'H-01-02', 'warn:Hold'], ['890123450041', 'Pallet · tiles', 'B-07-01', 'gray:Receiving'] ] },
-    banner: 'photos/fr8-warehouse.jpg',
     heroNote: { icon: 'scan-line', title: 'Pallet received', text: 'Dock 3 · 1.2 × 1.0 × 1.4 m · 640 kg' },
     groups: [
       { id: 'receive', label: 'Receiving', icon: 'package-open',
@@ -199,7 +196,6 @@ export const fr8Modules: Module[] = [
       head: ['Trip', 'Driver', 'Route', 'Status'], rows: [
       ['TRP-5520', 'R. Menon', 'CFS → WH-2', 'info:En route'], ['TRP-5521', 'S. Nair', 'Port → CFS', 'ok:Delivered'],
       ['TRP-5524', 'A. Joseph', 'WH-2 → Client', 'gray:Assigned'], ['TRP-5527', 'Unassigned', 'CFS → Port', 'coral:Needs driver'] ] },
-    banner: 'photos/fr8-tracking.jpg',
     heroNote: { icon: 'message-square', title: 'SMS sent to consignee', text: 'TRP-5520 · arriving in 25 min' },
     groups: [
       { id: 'plan', label: 'Planning', icon: 'map',
