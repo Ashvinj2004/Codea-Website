@@ -1,6 +1,7 @@
 ---
 /**
  * Homepage hero: a full-width slideshow that scrolls to the right, showing that Codea is more than Codea FR8.
+ * The F1 slide comes first (the user's choice); the page's h1 is visually hidden so it doesn't depend on slide order.
  *
  * Each photo slide is a "scene": the photo plus cut-out layers animated with CSS while the slide is visible
  * (styles and timings in src/styles/home-hero.css; the slideshow itself is carousels() in src/scripts/site.ts).
@@ -28,15 +29,15 @@ import { FOUNDED_YEAR, img } from '../../data/site';
 type Link = { label: string; href: string };
 type Slide = { id: string; eyebrow: string; title: string; lead: string; primary: Link; secondary: Link };
 const slides: Slide[] = [
+  { id: 'f1', eyebrow: 'Engineering teams', title: "Let's build smarter, together",
+    lead: 'Skilled engineers who join your team and work your way, from a single project to a long-term partnership. Start with a one-month trial.',
+    primary: { label: 'Build your team', href: '/services/staff-augmentation/' }, secondary: { label: 'All services', href: '/services/' } },
   { id: 'port', eyebrow: 'Codea Technologies', title: 'Software that keeps freight and business moving, securely',
     lead: 'We build Codea FR8, the logistics ERP for forwarders, warehouses and container freight stations. Our engineering and cybersecurity teams build, modernize and protect software for businesses in every industry.',
     primary: { label: 'Book a consultation', href: '/contact/' }, secondary: { label: 'Explore Codea FR8', href: '/solutions/logistics-erp/' } },
   { id: 'cyber', eyebrow: 'Cybersecurity', title: 'Find and fix your security risks before attackers do',
     lead: 'Penetration testing, security assessments, managed SOC, SIEM and compliance. Every engagement ends with a retest of your fixes.',
     primary: { label: 'See penetration testing', href: '/services/cybersecurity/vapt/' }, secondary: { label: 'All security services', href: '/services/cybersecurity/' } },
-  { id: 'f1', eyebrow: 'Engineering teams', title: "Let's build smarter, together",
-    lead: 'Skilled engineers who join your team and work your way, from a single project to a long-term partnership. Start with a one-month trial.',
-    primary: { label: 'Build your team', href: '/services/staff-augmentation/' }, secondary: { label: 'All services', href: '/services/' } },
   { id: 'retail', eyebrow: 'Retail software', title: 'One retail suite for every store and channel',
     lead: 'Point of sale, loyalty, payments and stocktake with Quiq Retail, ready for e-commerce and m-commerce.',
     primary: { label: 'Explore retail software', href: '/industries/retail/' }, secondary: { label: 'All industries', href: '/industries/' } },
@@ -58,15 +59,16 @@ const f1Video = existsSync(join(process.cwd(), 'public/video/f1.mp4'));
 const bg = (path: string, first = false) => ({ src: img(path), alt: '', widths: [960, 1440, 1920], sizes: '100vw', loading: first ? 'eager' as const : 'lazy' as const, fetchpriority: first ? 'high' as const : 'auto' as const });
 ---
 <section class="hs" data-carousel data-interval="7000" data-hover-pause=".hs-content .btn-row, .hs-dots" aria-roledescription="carousel" aria-label="What Codea does">
+  <!-- the page heading stays the same whichever slide is first; each slide title is an h2 -->
+  <h1 class="sr-only">Codea Technologies: logistics ERP, software engineering and cybersecurity</h1>
   <ul class="hs-track" data-carousel-track>
     {slides.map((s, i) => {
-      const Heading = i === 0 ? 'h1' : 'h2';
       return (
         <li class:list={['hs-slide', `hs-${s.id}`, { 'is-active': i === 0 }]} data-slide data-title={s.title} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
 
           {s.id === 'port' && (
             <div class="hs-scene" style="--fx: 62%" aria-hidden="true">
-              <Image class="hs-bg" {...bg('hero/port.jpg', true)} />
+              <Image class="hs-bg" {...bg('hero/port.jpg')} />
               <span class="hs-sun"></span>
               <Image class="hs-ship" src={img('hero/port-ship.png')} alt="" widths={[400, 660]} sizes="25vw" />
             </div>
@@ -93,13 +95,13 @@ const bg = (path: string, first = false) => ({ src: img(path), alt: '', widths: 
 
           {s.id === 'f1' && f1Video && (
             <div class="hs-scene" style="--fx: 55%" aria-hidden="true">
-              <video class="hs-bg" src="/video/f1.mp4" poster="/video/f1-poster.jpg" muted playsinline preload="metadata" data-slide-video></video>
+              <video class="hs-bg" src="/video/f1.mp4" poster="/video/f1-poster.jpg" muted playsinline preload="auto" data-slide-video></video>
             </div>
           )}
 
           {s.id === 'f1' && !f1Video && (
             <div class="hs-scene" style="--fx: 55%" aria-hidden="true">
-              <Image class="hs-bg" {...bg('hero/f1-track-empty.jpg')} />
+              <Image class="hs-bg" {...bg('hero/f1-track-empty.jpg', true)} />
               <span class="hs-lamp" style="--x: 4%; --y: 8%"></span>
               <span class="hs-lamp" style="--x: 43.5%; --y: 11%; --d: .4s"></span>
               <span class="hs-lamp" style="--x: 52%; --y: 1%; --d: .9s"></span>
@@ -153,7 +155,7 @@ const bg = (path: string, first = false) => ({ src: img(path), alt: '', widths: 
 
           <div class="container hs-content">
             <span class="hs-eyebrow">{s.eyebrow}</span>
-            <Heading class="hs-title" id={i === 0 ? 'hero-title' : undefined}>{s.title}</Heading>
+            <h2 class="hs-title">{s.title}</h2>
             <p class="hs-lead">{s.lead}</p>
             <div class="btn-row">
               <a class="btn btn-coral btn-lg" href={s.primary.href}>{s.primary.label}</a>
