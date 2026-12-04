@@ -60,7 +60,7 @@
   .hs-slide.is-active .hs-scene:not(.hs-scene-plain) { animation: hs-drift 7s linear both; }
   @keyframes hs-drift { from { scale: 1.06; } to { scale: 1; } }
 
-  /* ---------- 1. port: the ship sails toward the viewer ---------- */
+  /* ---------- 1. port: the ship sails toward the viewer, the sun glows ---------- */
   .hs-ship { position: absolute; left: 64.11%; top: 45.79%; width: 17.08%; height: auto; transform-origin: 78% 6%; }
   /* scaling about the bridge keeps the photo's own ship hidden underneath */
   .hs-slide.is-active .hs-ship { animation: hs-sail 7s cubic-bezier(.45, 0, .55, 1) both; }
@@ -68,39 +68,31 @@
   .hs-sun { position: absolute; left: 58%; top: 6%; width: 18%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 214 140 / .7), rgb(255 160 60 / .22) 45%, transparent 70%); mix-blend-mode: screen; opacity: .7; }
   .hs-slide.is-active .hs-sun { animation: hs-glow 3.5s ease-in-out infinite alternate; }
   @keyframes hs-glow { from { opacity: .5; scale: .92; } to { opacity: .95; scale: 1.06; } }
-  .hs-shimmer { position: absolute; left: 0; right: 0; top: 42%; bottom: 0; background: repeating-linear-gradient(172deg, transparent 0 22px, rgb(255 205 150 / .16) 22px 24px, transparent 24px 52px); mix-blend-mode: screen; mask-image: linear-gradient(180deg, transparent, #000 35%, #000 70%, transparent); opacity: 0; }
-  .hs-slide.is-active .hs-shimmer { animation: hs-shimmer 7s linear both; }
-  @keyframes hs-shimmer { 0% { opacity: 0; background-position: 0 0; } 15% { opacity: .9; } 85% { opacity: .9; } 100% { opacity: .6; background-position: 0 260px; } }
 
-  /* ---------- 3. F1 car races toward the viewer ---------- */
-  .hs-car { position: absolute; left: 32.86%; top: 56.32%; width: 39.64%; height: auto; transform-origin: 38% 60%; }
-  .hs-slide.is-active .hs-car { animation: hs-race 7s cubic-bezier(.5, 0, .8, .4) both; }
-  @keyframes hs-race {
-    0%, 8% { transform: none; filter: none; opacity: 1; }
-    78% { transform: translate(7%, 9%) scale(1.55); opacity: 1; filter: drop-shadow(0 24px 22px rgb(0 0 0 / .4)); }
-    92% { transform: translate(26%, 30%) scale(2.6); opacity: 1; filter: blur(2px); }
-    100% { transform: translate(40%, 46%) scale(3.4); opacity: 0; filter: blur(8px); }
-  }
-  .hs-speed { position: absolute; inset: 0; opacity: 0; background: repeating-linear-gradient(100deg, transparent 0 46px, rgb(255 255 255 / .1) 46px 48px, transparent 48px 120px); mix-blend-mode: screen; mask-image: radial-gradient(ellipse at 52% 70%, transparent 20%, #000 70%); }
-  .hs-slide.is-active .hs-speed { animation: hs-speed 7s linear both; }
-  @keyframes hs-speed { 0% { opacity: 0; background-position: 0 0; } 30% { opacity: .5; } 90% { opacity: 1; } 100% { opacity: 0; background-position: -2400px 0; } }
+  /* ---------- 3. F1 car drives a little forward ---------- */
+  /* it grows from its rear wing toward the front, so the photo's own car stays hidden underneath */
+  .hs-car { position: absolute; left: 32.86%; top: 56.32%; width: 39.64%; height: auto; transform-origin: 6% 30%; }
+  .hs-slide.is-active .hs-car { animation: hs-drive 7s cubic-bezier(.45, 0, .55, 1) both; }
+  @keyframes hs-drive { from { scale: 1; } to { scale: 1.12; } }
   .hs-lamp { position: absolute; left: var(--x); top: var(--y); width: 9%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(220 240 255 / .9), rgb(120 200 255 / .25) 45%, transparent 70%); mix-blend-mode: screen; opacity: .5; }
   .hs-slide.is-active .hs-lamp { animation: hs-flicker 1.8s ease-in-out var(--d, 0s) infinite alternate; }
   @keyframes hs-flicker { 0% { opacity: .3; } 40% { opacity: .85; } 55% { opacity: .5; } 100% { opacity: .95; } }
 
   /* ---------- 4. retail: an interaction on the kiosk screen ---------- */
-  /* .hs-kiosk is the screen's area in the photo; its children are sized with cqw (percent of the screen width) */
+  /* .hs-kiosk is the screen's area in the photo; its children are sized with cqw (percent of the screen width).
+     The kiosk is turned at an angle, so things drawn on it are slanted to match the screen's own content
+     (its text slopes down to the right, about 11° at the salad bowl and 16° at the bottom card). */
   .hs-kiosk { position: absolute; left: 59.11%; top: 15.26%; width: 25.52%; height: 84.74%; overflow: hidden; container-type: inline-size; }
   .hs-glare { position: absolute; top: -20%; left: -70%; width: 45%; height: 140%; rotate: 14deg; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .2), transparent); opacity: 0; }
   .hs-slide.is-active .hs-glare { animation: hs-glare 1.6s ease-in-out .3s both; }
   @keyframes hs-glare { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 1; translate: 520% 0; } }
-  .hs-touch { position: absolute; left: 33.7%; top: 63.1%; width: 16cqw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .55), rgb(255 255 255 / .2) 60%, transparent); opacity: 0; }
+  .hs-touch { position: absolute; left: 33.7%; top: 63.1%; width: 16cqw; aspect-ratio: 1; translate: -50% -50%; transform: skewY(11deg); border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .55), rgb(255 255 255 / .2) 60%, transparent); opacity: 0; }
   .hs-slide.is-active .hs-touch { animation: hs-touch .9s var(--ease) 1.5s both; }
   @keyframes hs-touch { 0% { opacity: 1; scale: .25; } 100% { opacity: 0; scale: 1.5; } }
-  .hs-select { position: absolute; left: 9.8%; top: 46.6%; width: 48.4%; height: 32.3%; border-radius: 4cqw; border: .9cqw solid rgb(38 170 110 / .95); box-shadow: 0 0 4cqw rgb(38 170 110 / .45), inset 0 0 3cqw rgb(38 170 110 / .15); opacity: 0; }
+  .hs-select { position: absolute; left: 9.8%; top: 45%; width: 48.4%; height: 30%; transform: skewY(11deg); transform-origin: center; border-radius: 4cqw; border: .9cqw solid rgb(38 170 110 / .95); box-shadow: 0 0 4cqw rgb(38 170 110 / .45), inset 0 0 3cqw rgb(38 170 110 / .15); opacity: 0; }
   .hs-slide.is-active .hs-select { animation: hs-select .35s var(--ease) 1.75s both; }
   @keyframes hs-select { from { opacity: 0; scale: .94; } to { opacity: 1; scale: 1; } }
-  .hs-orderbar { position: absolute; left: 4%; right: 4%; bottom: 9%; display: flex; align-items: center; gap: 3cqw; padding: 3cqw 3.2cqw; border-radius: 3.5cqw; background: #1E7A52; color: #fff; font-size: 3.4cqw; line-height: 1.25; box-shadow: 0 -1cqw 4cqw rgb(0 0 0 / .25); filter: brightness(.92) saturate(.92); translate: 0 160%; opacity: 0; }
+  .hs-orderbar { position: absolute; left: 4%; right: 4%; bottom: 17%; transform: skewY(15deg); transform-origin: center; display: flex; align-items: center; gap: 3cqw; padding: 3cqw 3.2cqw; border-radius: 3.5cqw; background: #1E7A52; color: #fff; font-size: 3.4cqw; line-height: 1.25; box-shadow: 0 -1cqw 4cqw rgb(0 0 0 / .25); filter: brightness(.92) saturate(.92); translate: 0 160%; opacity: 0; }
   .hs-slide.is-active .hs-orderbar { animation: hs-sheet .55s cubic-bezier(.2, .8, .2, 1) 2.3s both; }
   @keyframes hs-sheet { from { translate: 0 160%; opacity: 1; } to { translate: 0 0; opacity: 1; } }
   .hs-ob-check { width: 8cqw; height: 8cqw; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #1E7A52; }
@@ -118,36 +110,37 @@
   @keyframes hs-lock { from { opacity: 0; scale: 1.6; } to { opacity: 1; scale: 1; } }
   @keyframes hs-pulse { to { box-shadow: 0 0 22px rgb(124 255 158 / .9), inset 0 0 18px rgb(124 255 158 / .4); } }
 
-  /* ---------- 6. footballer: the kick ---------- */
-  /* the player pivots on his hand: he swings his leg into the ball, then falls away after the strike */
-  .hs-player { position: absolute; left: 51.61%; top: 0; width: 24.27%; height: auto; transform-origin: 14% 100%; }
-  .hs-slide.is-active .hs-player { animation: hs-body 7s both; }
-  @keyframes hs-body {
-    0% { rotate: 4deg; animation-timing-function: cubic-bezier(.55, 0, .85, .45); }
-    28% { rotate: 0deg; animation-timing-function: cubic-bezier(.1, .6, .3, 1); }
-    42% { rotate: -1.6deg; translate: 0 0; animation-timing-function: ease-in-out; }
-    100% { rotate: -2.6deg; translate: 0 1.2%; }
+  /* ---------- 6. footballer: a slow bicycle kick ---------- */
+  /* three cut-outs over a background with the player painted out: the raised leg swings from the hip (it sits
+     under the body layer so the joint stays hidden), the body barely moves, and the ball stays in shot */
+  .hs-leg { position: absolute; left: 58.65%; top: 0; width: 5.57%; height: auto; transform-origin: 50.5% 93.4%; }
+  .hs-body { position: absolute; left: 51.61%; top: 33.58%; width: 24.27%; height: auto; transform-origin: 13.9% 100%; }
+  .hs-slide.is-active .hs-leg { animation: hs-leg 7s both; }
+  .hs-slide.is-active .hs-body { animation: hs-bodymove 7s ease-in-out both; }
+  @keyframes hs-leg {
+    0% { rotate: 6deg; animation-timing-function: cubic-bezier(.45, 0, .7, .4); }
+    55% { rotate: -4deg; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+    72% { rotate: -5deg; animation-timing-function: ease-in-out; }
+    100% { rotate: -3deg; }
   }
-  /* the ball is there from the start: it drops onto his foot, is struck, and shoots away */
+  @keyframes hs-bodymove { 0% { rotate: .8deg; } 55% { rotate: 0deg; } 100% { rotate: -.5deg; } }
   .hs-ball { position: absolute; left: 51.15%; top: 4.84%; width: 7.6%; height: auto; }
   .hs-slide.is-active .hs-ball { animation: hs-ball 7s both; }
   @keyframes hs-ball {
-    0% { transform: translate(-8%, -14%) rotate(0deg); opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .9, .6); }
-    28% { transform: translate(12%, 9%) rotate(-150deg); opacity: 1; animation-timing-function: cubic-bezier(.15, .7, .3, 1); }
-    40% { opacity: 1; filter: blur(.5px); }
-    54% { transform: translate(-560%, -30%) rotate(-640deg) scale(1.5); opacity: 0; filter: blur(2px); }
-    100% { transform: translate(-560%, -30%) scale(1.5); opacity: 0; }
+    0% { transform: translate(0, 0) rotate(0deg); animation-timing-function: ease-in-out; }
+    55% { transform: translate(7%, 4%) rotate(-50deg); animation-timing-function: cubic-bezier(.15, .6, .3, 1); }
+    100% { transform: translate(-75%, -22%) rotate(-280deg); }
   }
-  .hs-flash { position: absolute; left: 58.6%; top: 8.9%; width: 15%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .95), rgb(160 220 255 / .45) 40%, transparent 70%); mix-blend-mode: screen; opacity: 0; }
+  .hs-flash { position: absolute; left: 59.4%; top: 7.5%; width: 11%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .95), rgb(160 220 255 / .45) 40%, transparent 70%); mix-blend-mode: screen; opacity: 0; }
   .hs-slide.is-active .hs-flash { animation: hs-flash 7s linear both; }
-  @keyframes hs-flash { 0%, 27% { opacity: 0; scale: .3; } 30% { opacity: 1; scale: 1; } 40%, 100% { opacity: 0; scale: 1.6; } }
+  @keyframes hs-flash { 0%, 53% { opacity: 0; scale: .3; } 57% { opacity: .85; scale: 1; } 70%, 100% { opacity: 0; scale: 1.5; } }
   /* turf and spray bursting from the strike (one dot, many shadows) */
-  .hs-spray { position: absolute; left: 58.6%; top: 8.9%; width: 6px; height: 6px; border-radius: 50%; opacity: 0;
+  .hs-spray { position: absolute; left: 59.4%; top: 7.5%; width: 6px; height: 6px; border-radius: 50%; opacity: 0;
     box-shadow: -60px -20px 0 -1px #2E3B1F, -90px 30px 0 0 #3A2A1A, -40px 60px 0 -1px #F2F5FF, 50px -40px 0 -1px #F2F5FF, 80px 10px 0 0 #2E3B1F,
       30px 70px 0 -1px #3A2A1A, -110px -50px 0 -2px #F2F5FF, 110px 50px 0 -2px #F2F5FF, -20px -80px 0 -1px #2E3B1F, 10px 100px 0 -2px #F2F5FF,
       -130px 10px 0 -2px #3A2A1A, 140px -20px 0 -2px #2E3B1F; }
   .hs-slide.is-active .hs-spray { animation: hs-spray 7s linear both; }
-  @keyframes hs-spray { 0%, 28% { opacity: 0; scale: .2; } 31% { opacity: 1; scale: .6; } 50% { opacity: 0; scale: 1.7; } 100% { opacity: 0; } }
+  @keyframes hs-spray { 0%, 54% { opacity: 0; scale: .2; } 58% { opacity: .9; scale: .5; } 80% { opacity: 0; scale: 1.4; } 100% { opacity: 0; } }
 
   /* ---------- slide indicators ---------- */
   .hs-controls { position: absolute; left: 0; right: 0; bottom: 30px; pointer-events: none; }
@@ -167,11 +160,16 @@
   .hs-trust .icon { width: 17px; height: 17px; color: var(--cyan-ink); }
 
   @media (max-width: 1080px) {
-    .hs-scan { display: none; }
-    .hs-cyber::before { background: none; }
+    /* the findings panel shrinks beside a narrower text column */
+    .hs-cyber .hs-content > * { max-width: min(600px, 54%); }
+    .hs-scan { right: 3%; width: 42%; scale: .88; transform-origin: right center; }
   }
   @media (max-width: 760px) {
     .hs { --hs-h: clamp(560px, 86svh, 680px); }
+    /* phones: the panel sits above the text, showing its first findings */
+    .hs-cyber .hs-content > * { max-width: none; }
+    .hs-scan { top: 18px; right: 50%; translate: 50% 0; width: min(380px, 88%); scale: .86; transform-origin: top center; padding: 16px; }
+    .hs-scan li:nth-child(n+3), .hs-scan-foot { display: none; }
     .hs-slide { align-items: flex-end; }
     .hs-slide::before { background: linear-gradient(0deg, rgb(7 22 41 / .95) 0%, rgb(7 22 41 / .8) 45%, rgb(7 22 41 / .15) 75%, transparent); }
     .hs-content { padding-block: 24px 80px; }
@@ -185,6 +183,6 @@
     .hs-fixed { opacity: 1; }
     .hs-open { opacity: 0; }
     .hs-bar i { width: 100%; }
-    .hs-beam, .hs-shimmer, .hs-speed, .hs-glare, .hs-touch, .hs-select, .hs-orderbar, .hs-sweep, .hs-flash, .hs-spray { display: none; }
+    .hs-beam, .hs-glare, .hs-touch, .hs-select, .hs-orderbar, .hs-sweep, .hs-flash, .hs-spray { display: none; }
   }
 }
