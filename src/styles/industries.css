@@ -50,24 +50,16 @@
 
   /* ---------- hub ---------- */
   .in-hub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .in-hub-lead { grid-column: span 2; }
-  .in-hub-cta { grid-column: span 2; }
-  .in-hub-card { display: flex; flex-direction: column; gap: 10px; height: 100%; }
-  .in-hub-card .ico { margin-bottom: 4px; }
+  /* hub cards are photo cards (.ind in home.css): photo, name, what it covers, product chips, link */
   .in-hub-card p { color: var(--muted); font-size: 15px; }
-  .in-hub-card .in-chips { margin-top: 4px; }
+  .in-hub-card .in-chips { margin-top: 2px; }
   .in-hub-card .link-arrow { margin-top: auto; padding-top: 8px; }
-  .in-hub-lead .in-hub-card { --hover-bg: var(--tile-hover-coral); background: linear-gradient(120deg, #FFF6F6, #fff 55%); border-color: color-mix(in srgb, var(--coral) 30%, var(--border)); }
-  .in-hub-lead .h4 { font-size: 24px; }
-  .in-hub-cta .in-hub-card { background: var(--surface); border-style: dashed; }
 
   @media (max-width: 1080px) {
     .in-hero-grid { grid-template-columns: minmax(0, 1fr); }
     .in-screen { max-width: 640px; }
     .in-product-lead { grid-template-columns: minmax(0, 1fr); }
     .in-hub { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .in-hub-lead { grid-column: 1 / -1; }
-    .in-hub-cta { grid-column: auto; }
   }
   @media (max-width: 760px) {
     .in-products, .in-hub { grid-template-columns: minmax(0, 1fr); }

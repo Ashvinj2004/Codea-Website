@@ -17,6 +17,8 @@ export type Product = {
   facts?: string[];
   href?: string;
   cta?: string;
+  /** a module of a suite rather than a named product: left out of the product chips on /industries/ */
+  generic?: boolean;
 };
 
 export type IndustryPage = {
@@ -25,6 +27,7 @@ export type IndustryPage = {
   short: string;
   icon: string;
   card: string;
+  photo: string;           // card photo on /industries/ (path under src/assets/images/), same as the homepage card
   seoTitle: string;
   description: string;
   title: string;
@@ -56,6 +59,7 @@ export const industryPages: IndustryPage[] = [
     short: 'Logistics',
     icon: 'ship',
     card: 'Forwarding, warehousing, transport, CFS, fleet and ports.',
+    photo: 'photos/logistics-port.jpg',
     seoTitle: 'Logistics & supply chain software: ERP, WMS, TMS, fleet and ports',
     description: 'Codea software for freight forwarders, NVOCCs, customs brokers, CFS operators, warehouses, transport companies, fleets and ports: Codea FR8, iFleet, PMIS and Quiq SCM.',
     title: 'Software for logistics and supply chain businesses',
@@ -119,6 +123,7 @@ export const industryPages: IndustryPage[] = [
     short: 'Manufacturing',
     icon: 'factory',
     card: 'Production, purchase, inventory and multi-branch distribution.',
+    photo: 'photos/manufacturing-plant.jpg',
     seoTitle: 'ERP for manufacturing and distribution: Codea Quarto ERP',
     description: 'Codea Quarto ERP for small and medium manufacturers and distributors with multiple branches or warehouses: production, purchase, inventory, sales, accounting, payroll, CRM and offline sync. Plus Codea Oxive for ready-mix plants.',
     title: 'ERP for manufacturers and distributors',
@@ -193,6 +198,7 @@ export const industryPages: IndustryPage[] = [
     short: 'Retail',
     icon: 'shopping-bag',
     card: 'Multi-store POS, loyalty, payments and stocktake.',
+    photo: 'photos/retail-store.jpg',
     seoTitle: 'Retail software: POS, loyalty and retail ERP',
     description: 'Codea retail software for supermarkets, chains, franchises and online stores: Codea Quiq Retail cloud POS with loyalty, integrated payments, inventory, WMS and stocktake, plus retail ERP and e-commerce.',
     title: 'Retail software for stores, chains and franchises',
@@ -258,6 +264,7 @@ export const industryPages: IndustryPage[] = [
     short: 'Hospitality',
     icon: 'hotel',
     card: 'Restaurant POS, lodging management and reservations.',
+    photo: 'photos/hospitality.jpg',
     seoTitle: 'Hospitality software: hotel, restaurant POS and lodging management',
     description: 'Codea hospitality software for hotels, resorts, casinos, restaurants and food service: point of sale, lodging management, commission-free online booking, inventory and procurement, and restaurant management.',
     title: 'Hospitality software for hotels, restaurants and food service',
@@ -308,12 +315,14 @@ export const industryPages: IndustryPage[] = [
       },
       {
         name: 'Inventory & procurement',
+        generic: true,
         tagline: 'For hotels, casinos, resorts, restaurants and campuses',
         text: 'Manages food service and supply inventory and purchasing to cut food and labour costs, shorten procurement cycles, reduce stock-outs and improve delivery times.',
         modules: [],
       },
       {
         name: 'Restaurant management',
+        generic: true,
         tagline: 'For restaurant chains and operators',
         text: 'Reduces guest wait times, speeds up food delivery and streamlines operations.',
         modules: [{ title: '', items: ['Reservations', 'Point of sale', 'Payment gateway', 'Insights & analytics', 'Chat desk'] }],
@@ -335,6 +344,7 @@ export const industryPages: IndustryPage[] = [
     short: 'Healthcare',
     icon: 'stethoscope',
     card: 'Clinic workflows, appointments, labs and billing.',
+    photo: 'photos/healthcare.jpg',
     seoTitle: 'Clinic management software: Codea Treat and Quiq Pharma',
     description: 'Codea Treat clinic management software with smart token appointments, digital prescriptions, lab, pharmacy, video consultation and a patient app. Plus Codea Quiq Pharma for pharmacies, clinics and small hospitals.',
     title: 'Clinic and pharmacy management software',
@@ -406,6 +416,7 @@ export const industryPages: IndustryPage[] = [
     short: 'Financial services',
     icon: 'landmark',
     card: 'Core banking, insurance, eWallet and audit.',
+    photo: 'photos/finance-coins.jpg',
     seoTitle: 'Financial services software: COFIS and Smart Audit',
     description: 'Codea software for banks, insurers, NBFCs and fintechs: the COFIS suite for core banking, insurance and eWallets, Smart Audit for audit management, and cybersecurity compliance for RBI, PCI DSS and SOC 2.',
     title: 'Software for banks, insurers and fintechs',

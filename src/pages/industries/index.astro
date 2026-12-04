@@ -1,10 +1,12 @@
 ---
 /** Industries hub: /industries/ */
 import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
 import Icon from '../../components/Icon.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CaseCta from '../../components/cases/CaseCta.astro';
 import { industryPages } from '../../data/industries';
+import { img } from '../../data/site';
 import '../../styles/home.css';
 import '../../styles/cases.css';
 import '../../styles/industries.css';
@@ -21,29 +23,24 @@ import '../../styles/industries.css';
 
   <section class="section-tight" aria-label="Industries">
     <div class="container">
+      <!-- photo cards, the same photos as the homepage industry cards; chips show the named products only -->
       <ul class="in-hub">
-        {industryPages.map((p, i) => (
-          <li class:list={['reveal', { 'in-hub-lead': i === 0 }]}>
-            <a class="card in-hub-card" href={`/industries/${p.slug}/`}>
-              <span class:list={['ico', i === 0 ? 'ico-coral' : 'ico-navy']}><Icon name={p.icon} /></span>
-              <h2 class="h4">{p.name}</h2>
-              <p>{p.card}</p>
-              <ul class="in-chips">{p.products.map((x) => <li>{x.name}</li>)}</ul>
-              <span class="link-arrow">Explore {p.short.toLowerCase()}<Icon name="arrow-right" /></span>
+        {industryPages.map((p) => (
+          <li class="reveal">
+            <a class="card ind in-hub-card" href={`/industries/${p.slug}/`}>
+              <div class="ind-img"><Image src={img(p.photo)} alt="" width={640} widths={[400, 640]} sizes="(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 400px" /></div>
+              <div class="ind-body">
+                <h2 class="h4">{p.name}</h2>
+                <p>{p.card}</p>
+                <ul class="in-chips">{p.products.filter((x) => !x.generic).map((x) => <li>{x.name}</li>)}</ul>
+                <span class="link-arrow">Explore {p.short.toLowerCase()}<Icon name="arrow-right" /></span>
+              </div>
             </a>
           </li>
         ))}
-        <li class="reveal in-hub-cta">
-          <a class="card in-hub-card" href="/contact/">
-            <span class="ico ico-coral"><Icon name="message-square" /></span>
-            <h2 class="h4">Something else?</h2>
-            <p>Tell us what you run. We'll tell you honestly whether we're the right fit, or build what you need.</p>
-            <span class="link-arrow">Book a consultation<Icon name="arrow-right" /></span>
-          </a>
-        </li>
       </ul>
     </div>
   </section>
 
-  <CaseCta title="Not sure where to start?" text="Tell us about your business. We reply within one business day." primary={{ label: 'Book a consultation', href: '/contact/' }} secondary={{ label: 'See case studies', href: '/case-studies/' }} />
+  <CaseCta title="Something else, or not sure where to start?" text="Tell us what you run. We'll tell you honestly whether we're the right fit, or build what you need. We reply within one business day." primary={{ label: 'Book a consultation', href: '/contact/' }} secondary={{ label: 'See case studies', href: '/case-studies/' }} />
 </Base>
