@@ -337,6 +337,7 @@ export const products: Record<string, Product> = {
         screen: { url: u('quiq', 'office/dashboard'), title: 'Process dashboard', meta: 'This month', head: ['Process', 'Requests', 'Avg. time', 'Status'], rows: [
           ['Purchasing', '86', '1.2 days', 'ok:On target'], ['Expenses', '142', '0.8 days', 'ok:On target'], ['Contracts', '19', '3.6 days', 'warn:Slow'], ['IT requests', '64', '1.0 days', 'ok:On target'] ] } },
     ],
+    stepsPhoto: 'photos/office-desks.jpg', // from the old Quiq Office page
     stepsTitle: 'Why manual processes fail, and what changes',
     steps: [
       { title: 'Request', text: 'A digital form instead of an emailed spreadsheet.' },
