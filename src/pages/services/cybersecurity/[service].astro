@@ -84,6 +84,32 @@ const scopeCols = s.scope.items.length % 3 === 0 || s.scope.items.length === 5 ?
         <h2 class="h2" id="scope-title">{s.scope.title}</h2>
         <p class="lead">{s.scope.lead}</p>
       </div>
+      {s.scope.groups ? (
+        <div class="cy-stagesplit">
+          {s.scope.groups.map((g, gi) => (
+            <Fragment>
+              {gi > 0 && (
+                <div class="cy-flow" aria-hidden="true">
+                  <span><Icon name="arrow-right" /></span>
+                </div>
+              )}
+              <div class:list={['cy-stage', { 'is-wide': g.items.length > 3 }]}>
+                <span class="cy-stage-kicker"><b>{gi + 1}</b>{g.kicker}</span>
+                <h3 class="h3">{g.title}</h3>
+                <p class="cy-stage-text">{g.text}</p>
+                <ul class="cy-scope cy-scope-mini">
+                  {g.items.map((t) => s.scope.items.find((x) => x.title === t)!).map((it) => (
+                    <li class="reveal">
+                      <span class="ico ico-navy"><Icon name={it.icon} /></span>
+                      <div><h4 class="h4">{it.title}</h4><p>{it.text}</p></div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Fragment>
+          ))}
+        </div>
+      ) : (
       <ul class:list={['grid', scopeCols, 'cy-scope']}>
         {s.scope.items.map((it) => (
           <li class="card reveal">
@@ -93,6 +119,7 @@ const scopeCols = s.scope.items.length % 3 === 0 || s.scope.items.length === 5 ?
           </li>
         ))}
       </ul>
+      )}
     </div>
   </section>
 

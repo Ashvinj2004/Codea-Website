@@ -28,7 +28,8 @@ export type CyberService = {
   cta: string;
   screen: Screen;
   intro: { problem: string; whatTitle: string; what: string };
-  scope: { title: string; lead: string; items: Item[] };
+  /** `groups` splits the scope into stages (VAPT: find, then prove); each lists its items by title. */
+  scope: { title: string; lead: string; items: Item[]; groups?: { kicker: string; title: string; text: string; items: string[] }[] };
   approach: Step[];
   deliverables: Step[];
   stack?: { id: string; nav: string; title: string; lead: string; items: { name: string; text: string }[]; note?: string };
@@ -91,6 +92,11 @@ export const services: CyberService[] = [
         { icon: 'wifi', title: 'Wireless', text: 'Wi-Fi security, segmentation and whether a nearby attacker could reach your internal network.' },
         { icon: 'users', title: 'Social engineering', text: 'Controlled phishing tests that show how well your people and processes hold up.' },
         { icon: 'settings', title: 'Configuration and patching', text: 'Systems checked for missing updates, default settings and weak hardening.' },
+      ],
+      // the old VAPT page split its scope into assessment and testing
+      groups: [
+        { kicker: 'Find', title: 'Vulnerability assessment', text: 'A systematic review of your networks, systems and configuration that uncovers weaknesses.', items: ['Networks and servers', 'Configuration and patching', 'Cloud'] },
+        { kicker: 'Prove', title: 'Penetration testing', text: 'Targeted, controlled attacks that show which weaknesses can really be exploited and how well your controls hold up.', items: ['Web applications', 'Mobile apps (iOS and Android)', 'APIs', 'Wireless', 'Social engineering'] },
       ],
     },
     approach: [

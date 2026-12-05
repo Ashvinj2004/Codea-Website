@@ -53,6 +53,38 @@
   /* ---------- scope ---------- */
   .cy-scope .card { display: flex; flex-direction: column; gap: 10px; height: 100%; }
   .cy-scope p, .cy-stages p { color: var(--muted); font-size: 15px; }
+  /* scope split into stages: find (assessment) then prove (testing), on /services/cybersecurity/vapt/ */
+  .cy-stagesplit { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 2fr); align-items: stretch; }
+  .cy-stage { display: flex; flex-direction: column; padding: clamp(20px, 2.5vw, 28px); border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--surface); }
+  .cy-stage.is-wide { background: color-mix(in srgb, var(--navy) 5%, #fff); border-color: color-mix(in srgb, var(--navy) 22%, var(--border)); }
+  .cy-stage-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .cy-stage-kicker b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12px; letter-spacing: 0; }
+  .cy-stage .h3 { margin-top: 10px; }
+  .cy-stage-text { margin-top: 6px; color: var(--muted); font-size: 15px; }
+  .cy-scope-mini { display: grid; gap: 10px; margin-top: 18px; }
+  .cy-stage.is-wide .cy-scope-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cy-stage.is-wide .cy-scope-mini li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .cy-scope-mini li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff; transition: border-color .25s, translate .25s var(--ease); }
+  .cy-scope-mini li:hover { border-color: var(--navy); translate: 0 -2px; }
+  .cy-scope-mini .h4 { font-size: 15.5px; }
+  .cy-scope-mini p { margin-top: 4px; font-size: 14px; line-height: 1.55; }
+  /* the arrow between the stages: a dashed line that flows from find to prove */
+  .cy-flow { position: relative; display: grid; place-items: center; }
+  .cy-flow::before { content: ""; position: absolute; inset: 50% 6px auto; height: 2px; background: repeating-linear-gradient(90deg, var(--cyan) 0 6px, transparent 6px 12px); background-size: 24px 2px; }
+  .cy-flow span { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; box-shadow: 0 0 0 4px #fff; }
+  .cy-flow span .icon { width: 18px; height: 18px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cy-flow::before { animation: cy-flow 1.2s linear infinite; }
+    @keyframes cy-flow { to { background-position: 24px 0; } }
+  }
+  @media (max-width: 1080px) {
+    .cy-stagesplit { grid-template-columns: minmax(0, 1fr); }
+    .cy-flow { height: 72px; }
+    .cy-flow::before { inset: 6px auto 6px 50%; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--cyan) 0 6px, transparent 6px 12px); background-size: 2px 24px; }
+    .cy-flow span { rotate: 90deg; }
+    @media (prefers-reduced-motion: no-preference) { @keyframes cy-flow { to { background-position: 0 24px; } } }
+  }
+  @media (max-width: 600px) { .cy-stage.is-wide .cy-scope-mini { grid-template-columns: minmax(0, 1fr); } }
 
   /* ---------- split layouts ---------- */
   .cy-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
