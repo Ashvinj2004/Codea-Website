@@ -1,10 +1,10 @@
 ---
-/** FR8 module page: capabilities as tabs, each with its screen illustration. */
+/** Capabilities as tabs, each with its screen illustration. Used by FR8 module pages and the other product pages. */
 import Icon from '../Icon.astro';
 import AppScreen from '../AppScreen.astro';
-import type { Module } from '../../data/fr8-modules';
-interface Props { m: Module }
-const { m } = Astro.props;
+import type { Group } from '../../data/fr8-modules';
+interface Props { m: { name: string; groups: Group[] }; brand?: string }
+const { m, brand = 'Codea FR8' } = Astro.props;
 ---
 <section class="section" id="capabilities" aria-labelledby="cap-title">
   <div class="container">
@@ -29,7 +29,7 @@ const { m } = Astro.props;
             <ul class="mod-points">{g.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
           </div>
           <div class="mod-visual">
-            <AppScreen screen={g.screen} label={`Illustration of the Codea FR8 ${g.label.toLowerCase()} screen: ${g.screen.title}`} />
+            <AppScreen screen={g.screen} label={`Illustration of the ${brand} ${g.label.toLowerCase()} screen: ${g.screen.title}`} />
           </div>
         </div>
       ))}

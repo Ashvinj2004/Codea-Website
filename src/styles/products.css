@@ -1,0 +1,19 @@
+/* Product pages outside FR8 (/solutions/<product>/). Most styles come from fr8.css (hero, tabs, workflow band). */
+@layer sections {
+  .pr-sub { margin-bottom: 24px; }
+  .pr-rel { display: flex; flex-direction: column; gap: 10px; height: 100%; }
+  .pr-rel .ico { margin-bottom: 4px; }
+  .pr-rel b { font-size: 17px; }
+  .pr-rel p { font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+  .pr-rel .link-arrow { margin-top: auto; padding-top: 6px; }
+
+  .pr-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .pr-overview .section-head { margin-bottom: 0; }
+  .pr-ov-text + .pr-ov-text { margin-top: 14px; }
+  .pr-ask { display: flex; gap: 18px; align-items: flex-start; }
+  .pr-ask b { font-size: 18px; }
+  .pr-ask p { margin-top: 8px; color: var(--muted); line-height: 1.6; }
+  .pr-ask .link-arrow { margin-top: 14px; }
+
+  @media (max-width: 1080px) { .pr-overview { grid-template-columns: minmax(0, 1fr); } }
+}

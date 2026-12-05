@@ -1,0 +1,137 @@
+---
+/**
+ * A Codea product page (iFleet, PMIS, Quiq SCM, HRMS, Office, Pharma), built from an entry in src/data/products.ts.
+ * Same building blocks as the FR8 module pages: navy hero with a screen illustration, highlights, capability tabs,
+ * the workflow band, FAQ and an enquiry form (topic "products").
+ */
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import Todo from '../Todo.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import AppScreen from '../AppScreen.astro';
+import SubNav from '../SubNav.astro';
+import Faq from '../Faq.astro';
+import EnquiryForm from '../EnquiryForm.astro';
+import Capabilities from '../module/Capabilities.astro';
+import Steps from '../module/Steps.astro';
+import type { Product } from '../../data/products';
+import { company } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/fr8.css';
+import '../../styles/products.css';
+
+interface Props { p: Product }
+const { p } = Astro.props;
+const url = `/solutions/${p.slug}/`;
+const hasGroups = p.groups.length > 0;
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: p.name,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description: p.description,
+  url: new URL(url, Astro.site).href,
+  publisher: { '@type': 'Organization', name: company.name, url: Astro.site?.toString() },
+  ...(hasGroups ? { featureList: p.groups.map((g) => g.label) } : {}),
+};
+const links = [
+  ...(hasGroups ? [{ href: '#capabilities', label: 'Capabilities' }] : [{ href: '#overview-text', label: 'Overview' }]),
+  ...(p.steps ? [{ href: '#workflow', label: 'How it works' }] : []),
+  { href: '#faq', label: 'FAQ' },
+  { href: '#contact', label: 'Contact' },
+];
+const hlCols = p.highlights.length % 3 === 0 ? 'g-3' : 'g-4';
+---
+<Base title={p.seoTitle} description={p.description} cta={{ label: 'Book a demo', href: '#contact' }}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <section class="fr8-hero mod-hero" id="overview" aria-labelledby="pr-title">
+    <div class="container">
+      <Breadcrumbs class="crumbs-dark" items={[{ label: 'Home', href: '/' }, { label: 'Solutions', href: '/solutions/logistics-erp/' }, { label: p.name, href: url }]} />
+      <div class="fr8-hero-grid">
+        <div>
+          <span class="eyebrow">{p.name} · {p.short}</span>
+          <h1 class="display" id="pr-title">{p.title}</h1>
+          <p class="lead">{p.lead}</p>
+          <div class="btn-row">
+            <a class="btn btn-coral btn-lg" href="#contact">Book a demo</a>
+            <a class="btn btn-ghost-light btn-lg" href={hasGroups ? '#capabilities' : '#overview-text'}>{hasGroups ? "See what's included" : 'Read the overview'}</a>
+          </div>
+        </div>
+        <div class="fr8-hero-visual">
+          <AppScreen screen={p.hero} label={`Illustration of the ${p.name} screen: ${p.hero.title}`} />
+          <div class="float-card fc-a" aria-hidden="true"><span class="ico" style="background:var(--ok-bg);color:var(--ok)"><Icon name={p.heroNote.icon} /></span><div><b>{p.heroNote.title}</b><span>{p.heroNote.text}</span></div></div>
+        </div>
+      </div>
+      <div class="fr8-trust">
+        <span>Built for</span>
+        <ul>{p.audience.map((a) => <li>{a}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <SubNav title={p.name} mark={false} cta={{ label: 'Book a demo', href: '#contact' }} links={links} />
+
+  <section class="section-tight bg-surface" id="why" aria-labelledby="hl-title">
+    <div class="container">
+      <h2 class="sr-only" id="hl-title">Why {p.name}</h2>
+      <ul class:list={['grid', hlCols, 'hl']}>
+        {p.highlights.map((h) => <li class="reveal"><span class="ico ico-navy"><Icon name={h.icon} /></span><b>{h.title}</b><p>{h.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {hasGroups ? (
+    <Capabilities m={{ name: p.name, groups: p.groups }} brand={p.name} />
+  ) : (
+    <section class="section" id="overview-text" aria-labelledby="ov-title">
+      <div class="container pr-overview">
+        <div class="section-head">
+          <span class="eyebrow">Overview</span>
+          <h2 class="h2" id="ov-title">{p.overview?.title}</h2>
+          {p.overview?.text.map((t) => <p class="lead pr-ov-text">{t}</p>)}
+        </div>
+        <div class="card pr-ask">
+          <span class="ico ico-navy"><Icon name="monitor-play" /></span>
+          <div>
+            <b>See {p.name} with your own processes</b>
+            <p>Tell us how your port runs today, and we will walk you through how {p.name} fits.</p>
+            {p.todo && <p><Todo note={p.todo} /></p>}
+            <a class="link-arrow" href="#contact">Book a walkthrough<Icon name="arrow-right" /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.steps && <Steps m={{ steps: p.steps }} title={p.stepsTitle} lead="Each step picks up where the last one finished, so nothing is typed twice." />}
+
+  <section class="section-tight" aria-labelledby="rel-title">
+    <div class="container">
+      <h2 class="h3 pr-sub" id="rel-title">Works well with</h2>
+      <ul class="grid g-3">
+        {p.related.map((r) => (
+          <li class="reveal"><a class="card pr-rel" href={r.href}><span class="ico ico-navy"><Icon name={r.icon} /></span><b>{r.title}</b><p>{r.text}</p><span class="link-arrow">Learn more<Icon name="arrow-right" /></span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={p.faq} title={`Questions about ${p.name}`} name={`${p.slug}-faq`} ask={{ label: 'Ask a product specialist', href: '#contact' }} />
+
+  <EnquiryForm
+    title={`See ${p.name} in action`}
+    eyebrow="Book a demo"
+    lead={`Tell us how you work today. A product specialist will show you ${p.name} using workflows like yours.`}
+    points={[
+      { icon: 'clock', title: 'A reply within one business day', text: 'With a time for your demo.' },
+      { icon: 'monitor-play', title: 'A demo built around you', text: 'The parts of the product that matter to your team.' },
+      { icon: 'puzzle', title: 'Fits your other systems', text: 'Ask us how it connects to the software you already use.' },
+    ]}
+    topic="products"
+    options={p.options}
+    placeholder={`What you want ${p.name} to do, how many users or locations, the systems you use today…`}
+  />
+</Base>
