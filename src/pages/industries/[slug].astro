@@ -48,6 +48,11 @@ const ld = {
 const wide = p.products.map((x, i) => i === 0 || (p.products.length > 2 && x.modules.length > 0));
 const halves = p.products.map((_, i) => i).filter((i) => !wide[i] && p.products.length > 2);
 if (halves.length % 2 === 1) wide[halves[halves.length - 1]] = true;
+// Two products whose feature lists differ a lot in length would leave a big gap under the shorter card, so they stack
+// as full-width rows instead of sitting side by side.
+const size = (x: (typeof p.products)[number]) => x.modules.reduce((n, g) => n + g.items.length, 0) + (x.facts?.length ?? 0);
+const stack = p.products.length === 2 && Math.abs(size(p.products[0]) - size(p.products[1])) > 5;
+if (stack) wide.fill(true);
 ---
 <Base title={p.seoTitle} description={p.description} cta={{ label: p.primary, href: contact }}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
@@ -90,7 +95,7 @@ if (halves.length % 2 === 1) wide[halves[halves.length - 1]] = true;
         <span class="eyebrow">Products</span>
         <h2 class="h2" id="prod-title">{p.products.length > 1 ? `Codea products for ${p.short.toLowerCase()}` : `Codea software for ${p.short.toLowerCase()}`}</h2>
       </div>
-      <ul class="in-products">
+      <ul class:list={['in-products', { 'in-products-stack': stack }]}>
         {p.products.map((x, i) => (
           <li class:list={['in-product', 'reveal', { 'in-product-lead': i === 0, 'in-product-wide': wide[i], 'in-product-plain': !x.modules.length }]}>
             <div class="in-product-copy">
