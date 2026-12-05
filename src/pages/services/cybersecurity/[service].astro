@@ -7,6 +7,7 @@ import SubNav from '../../../components/SubNav.astro';
 import Faq from '../../../components/Faq.astro';
 import ServiceHero from '../../../components/ServiceHero.astro';
 import ServiceCards from '../../../components/cyber/ServiceCards.astro';
+import SharedResponsibility from '../../../components/cyber/SharedResponsibility.astro';
 import Stages from '../../../components/cyber/Stages.astro';
 import EngagementModels from '../../../components/EngagementModels.astro';
 import SecurityContact from '../../../components/cyber/SecurityContact.astro';
@@ -35,6 +36,7 @@ const serviceLd = {
 };
 
 const links = [
+  ...(s.responsibility ? [{ href: '#responsibility', label: 'Who secures what' }] : []),
   { href: '#scope', label: 'Scope' },
   { href: '#approach', label: 'How it works' },
   { href: '#deliverables', label: 'Deliverables' },
@@ -76,6 +78,19 @@ const scopeCols = s.scope.items.length % 3 === 0 || s.scope.items.length === 5 ?
       </div>
     </div>
   </section>
+
+  {s.responsibility && (
+    <section class="section" id="responsibility" aria-labelledby="sr-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Shared responsibility</span>
+          <h2 class="h2" id="sr-title">Who secures what in the cloud</h2>
+          <p class="lead">Your cloud provider secures the platform. What you build and store on it is yours to protect, and where the line falls depends on the service you use.</p>
+        </div>
+        <SharedResponsibility d={s.responsibility} id="sr" />
+      </div>
+    </section>
+  )}
 
   <section class="section" id="scope" aria-labelledby="scope-title">
     <div class="container">

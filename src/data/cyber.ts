@@ -14,6 +14,14 @@ import type { Screen } from './fr8';
 export type Item = { icon: string; title: string; text: string; points?: string[] };
 export type Step = { title: string; text: string };
 export type Stage = { text: string; outcomes: string[] };
+/** Who secures each cloud layer under each service model (components/cyber/SharedResponsibility.astro).
+ *  `owner` has one entry per model, in the same order as `models`. */
+export type Owner = 'you' | 'shared' | 'provider';
+export type Responsibility = {
+  models: { id: string; short: string; name: string; text: string }[];
+  layers: { label: string; icon: string; owner: Owner[] }[];
+  help: string;
+};
 
 export type CyberService = {
   slug: string;
@@ -36,6 +44,8 @@ export type CyberService = {
   stages: { startups: Stage; enterprises: Stage };
   /** optional benefits band (icon, title, text), shown before the engagement models */
   benefits?: Item[];
+  /** optional shared responsibility diagram (cloud security), shown after the intro */
+  responsibility?: Responsibility;
   models: Step[];
   faq: { q: string; a: string }[];
 };
@@ -599,6 +609,24 @@ export const services: CyberService[] = [
     stages: {
       startups: { text: 'Cost-efficient controls and quick wins for cloud-first applications.', outcomes: ['Secure from the start', 'Spend focused where it matters', 'A foundation that scales with you'] },
       enterprises: { text: 'Multi-cloud governance and risk management for complex architectures.', outcomes: ['Better visibility across accounts', 'Stronger control of risk', 'Consistent security at scale'] },
+    },
+    // the shared responsibility model the old page mentions, as published by the major cloud providers
+    responsibility: {
+      models: [
+        { id: 'iaas', short: 'IaaS', name: 'Infrastructure as a service', text: 'Virtual machines and networks, such as Amazon EC2, Azure Virtual Machines or Google Compute Engine. The provider runs the hardware; everything from the operating system up is yours to secure.' },
+        { id: 'paas', short: 'PaaS', name: 'Platform as a service', text: 'Managed platforms such as app services and managed databases. The provider runs the operating system, and you share responsibility for applications and network controls.' },
+        { id: 'saas', short: 'SaaS', name: 'Software as a service', text: 'Ready-made applications such as Microsoft 365. The provider runs the application, but your data, accounts and devices are still yours to protect.' },
+      ],
+      layers: [
+        { label: 'Data', icon: 'database', owner: ['you', 'you', 'you'] },
+        { label: 'Devices', icon: 'laptop', owner: ['you', 'you', 'you'] },
+        { label: 'Accounts and identities', icon: 'key-round', owner: ['you', 'you', 'you'] },
+        { label: 'Applications', icon: 'app-window', owner: ['you', 'shared', 'provider'] },
+        { label: 'Network controls', icon: 'brick-wall', owner: ['you', 'shared', 'provider'] },
+        { label: 'Operating systems', icon: 'server', owner: ['you', 'provider', 'provider'] },
+        { label: 'Physical hosts, network and data centers', icon: 'building-2', owner: ['provider', 'provider', 'provider'] },
+      ],
+      help: 'Whichever model you use, we help you secure your side: identities and access, network controls, configuration and backups.',
     },
     models: [
       { title: 'One-time assessment', text: 'A posture review with prioritized fixes.' },

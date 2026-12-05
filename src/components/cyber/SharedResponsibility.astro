@@ -1,0 +1,53 @@
+---
+/**
+ * Shared responsibility model (used on /services/cybersecurity/cloud-security/): a stack of layers from your data
+ * down to the provider's data centers. The service models (IaaS, PaaS, SaaS) are tabs (tabs() in site.ts); choosing
+ * one recolors every layer to show who secures it, with a short ripple down the stack. The stack is decorative
+ * (aria-hidden): each panel lists the same split as text. Cycles while in view, stops when the visitor picks one.
+ */
+import Icon from '../Icon.astro';
+import type { Responsibility } from '../../data/cyber';
+
+interface Props { d: Responsibility; id: string }
+const { d, id } = Astro.props;
+const who = { you: 'You', shared: 'Shared', provider: 'Provider' } as const;
+const owners = ['you', 'shared', 'provider'] as const;
+---
+<div class="cy-sr" data-tabs data-autoplay="5000">
+  <div class="cy-sr-side">
+    <div class="cy-sr-tabs" role="tablist" aria-label="Cloud service models">
+      {d.models.map((m, k) => (
+        <button type="button" class="cy-sr-tab" data-k={k} data-tab={`${id}-${m.id}`} id={`${id}-t-${m.id}`} aria-controls={`${id}-p-${m.id}`} aria-selected={k === 0 ? 'true' : 'false'}>
+          <b>{m.short}</b><span>{m.name}</span>
+        </button>
+      ))}
+    </div>
+    {d.models.map((m, k) => (
+      <div class="cy-sr-panel" data-panel={`${id}-${m.id}`} id={`${id}-p-${m.id}`} aria-labelledby={`${id}-t-${m.id}`} role="tabpanel" hidden={k !== 0}>
+        <p>{m.text}</p>
+        <dl class="cy-sr-split">
+          {owners.map((o) => {
+            const layers = d.layers.filter((l) => l.owner[k] === o);
+            return layers.length > 0 && (
+              <div data-owner={o}>
+                <dt>{o === 'you' ? 'You secure' : o === 'shared' ? 'Shared with the provider' : 'The provider secures'}</dt>
+                <dd>{layers.map((l) => l.label).join(', ')}</dd>
+              </div>
+            );
+          })}
+        </dl>
+      </div>
+    ))}
+    <p class="cy-sr-help"><Icon name="shield-check" />{d.help}</p>
+  </div>
+
+  <ol class="cy-sr-stack" aria-hidden="true">
+    {d.layers.map((l, i) => (
+      <li class:list={['cy-sr-layer', ...l.owner.map((o, k) => `m${k}-${o}`)]} style={`--i:${i}`}>
+        <span class="cy-sr-ico"><Icon name={l.icon} /></span>
+        <span class="cy-sr-label">{l.label}</span>
+        <span class="cy-sr-who">{owners.map((o) => <span data-who={o}>{who[o]}</span>)}</span>
+      </li>
+    ))}
+  </ol>
+</div>
