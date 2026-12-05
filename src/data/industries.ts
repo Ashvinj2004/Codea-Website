@@ -56,10 +56,11 @@ export type PhoneScreen = {
 export type Journey = {
   id: string;
   app: string;
+  device?: 'phone' | 'browser'; // phone (default) shows each step's `screen`; browser shows its `window` in an app window
   eyebrow: string;
   title: string;
   lead: string;
-  steps: { id: string; icon: string; label: string; title: string; text: string; screen: PhoneScreen }[];
+  steps: { id: string; icon: string; label: string; title: string; text: string; screen?: PhoneScreen; window?: Screen }[];
 };
 
 const svc = {
@@ -527,6 +528,62 @@ export const industryPages: IndustryPage[] = [
         facts: ['Process, financial, compliance, safety, product and system audits', 'Internal and external audits', 'Cloud-based'],
       },
     ],
+    // Smart Audit's audit cycle, from the old Smart Safe case study page (case-study-smart-safe.php)
+    journey: {
+      id: 'audit-cycle',
+      app: 'Smart Audit',
+      device: 'browser',
+      eyebrow: 'Smart Audit',
+      title: 'Every step of an audit, on one platform',
+      lead: 'Smart Audit takes the hassle out of traditional audit management. Planning, checklists, fieldwork, findings, corrective actions and reports are digital, on one secure, modular platform that supports a risk-based approach.',
+      steps: [
+        { id: 'plan', icon: 'calendar-range', label: 'Plan & schedule',
+          title: 'Plan and schedule the year’s audits',
+          text: 'Keep track of your auditors and their qualifications, plan the year’s audits and allocate them. Checklists go out automatically as each audit falls due.',
+          window: { url: 'Smart Audit · audit plan', title: 'Audit plan', meta: '2026', head: ['Audit', 'Auditor', 'Due', 'Status'], rows: [
+            ['Branch operations Q4', 'R. Nair', '12 Dec', 'info:Checklist sent'], ['IT access review', 'S. Kumar', '18 Dec', 'gray:Scheduled'],
+            ['Vendor payments', 'A. Thomas', '09 Jan', 'gray:Scheduled'], ['Loan documentation', 'R. Nair', '28 Nov', 'ok:Completed'] ] } },
+        { id: 'define', icon: 'list-checks', label: 'Define & build',
+          title: 'Checklists that fit each audit',
+          text: 'No two audits are alike. Build checklists that suit the audit and the organisation: process, financial, manufacturing, product, safety, system and compliance audits, internal or external.',
+          window: { url: 'Smart Audit · checklist builder', title: 'Branch operations checklist', meta: '24 items', head: ['Item', 'Section', 'Weight', 'Type'], rows: [
+            ['Cash vault dual control', 'Cash', 'High', 'info:Yes / No'], ['KYC files complete', 'Accounts', 'High', 'info:Sample 20'],
+            ['Daily balancing signed', 'Operations', 'Medium', 'info:Yes / No'], ['Fire safety drill logged', 'Safety', 'Low', 'info:Evidence'] ] } },
+        { id: 'conduct', icon: 'clipboard-pen', label: 'Conduct & document',
+          title: 'One shared space for the audit team',
+          text: 'Enter results directly, or import results gathered offline. Auditors record observations, findings and corrective actions in one place, so nothing is duplicated.',
+          window: { url: 'Smart Audit · fieldwork', title: 'Branch operations Q4', meta: '18 of 24 done', kpis: [
+            { label: 'Completed', value: '18', note: 'of 24 items' }, { label: 'Observations', value: '6', note: '2 auditors' }, { label: 'Findings', value: '3', note: 'to raise', down: true } ],
+            head: ['Item', 'Result', 'Auditor', 'Status'], rows: [
+            ['Cash vault dual control', 'Compliant', 'R. Nair', 'ok:Done'], ['KYC files complete', '3 of 20 missing', 'S. Kumar', 'warn:Finding'], ['Daily balancing signed', 'Compliant', 'R. Nair', 'ok:Done'] ] } },
+        { id: 'resolve', icon: 'user-check', label: 'Resolve findings',
+          title: 'Findings assigned and tracked to closure',
+          text: 'Findings are assigned to the right people automatically, with email notifications. Everyone knows what they own, and every action item is tracked until it is complete.',
+          window: { url: 'Smart Audit · findings', title: 'Open findings', meta: 'Branch operations Q4', head: ['Finding', 'Owner', 'Due', 'Status'], rows: [
+            ['F-112 · KYC files incomplete', 'Branch manager', '20 Dec', 'info:Responding'], ['F-113 · Key register not signed', 'Operations', '15 Dec', 'warn:Due soon'],
+            ['F-109 · Backup test overdue', 'IT', '30 Nov', 'ok:Resolved'] ] } },
+        { id: 'review', icon: 'search-check', label: 'Review & follow-up',
+          title: 'Review responses and spot trends',
+          text: 'Auditors are notified to review each response. Charts and reports show compliance status over time, so recurring issues stand out.',
+          window: { url: 'Smart Audit · review', title: 'Compliance trend', meta: 'Last 4 quarters', kpis: [
+            { label: 'Compliance', value: '94%', note: '+3 pts' }, { label: 'Repeat findings', value: '2', note: 'down from 5' }, { label: 'To review', value: '4', note: 'responses' } ],
+            head: ['Area', 'Q1', 'Q4', 'Trend'], rows: [
+            ['Cash handling', '89%', '97%', 'ok:Improving'], ['KYC', '92%', '85%', 'warn:Worse'], ['IT controls', '90%', '95%', 'ok:Improving'] ] } },
+        { id: 'capa', icon: 'shield-alert', label: 'Corrective actions',
+          title: 'Corrective and preventive action, built in',
+          text: 'When a finding needs it, a corrective and preventive action (CAPA) process starts automatically, with clear oversight of activities, performance and trends.',
+          window: { url: 'Smart Audit · CAPA', title: 'Corrective & preventive actions', meta: 'Open', head: ['CAPA', 'Root cause', 'Action', 'Status'], rows: [
+            ['CAPA-41', 'No KYC checklist', 'Add checklist to onboarding', 'info:In progress'], ['CAPA-42', 'Training gap', 'Refresher for branch staff', 'gray:Planned'],
+            ['CAPA-38', 'Manual backups', 'Automate nightly backup', 'ok:Verified'] ] } },
+        { id: 'report', icon: 'chart-pie', label: 'Final reports',
+          title: 'Reports and a dashboard to share',
+          text: 'Generate audit reports, and see progress and results on a customisable dashboard. The visual format makes results easy to share with managers and stakeholders, and brings audit trends to life.',
+          window: { url: 'Smart Audit · dashboard', title: 'Audit dashboard', meta: '2026', kpis: [
+            { label: 'Audits completed', value: '31', note: 'of 36' }, { label: 'Findings closed', value: '88%', note: '+6 pts' }, { label: 'CAPA closed', value: '58', note: 'this year' } ],
+            head: ['Audit type', 'Audits', 'Findings', 'Status'], rows: [
+            ['Process', '12', '9', 'ok:On track'], ['Compliance', '8', '11', 'warn:Watch'], ['Financial', '11', '4', 'ok:On track'] ] } },
+      ],
+    },
     services: [
       { icon: 'clipboard-check', title: 'RBI, PCI DSS and SOC 2', text: 'Compliance readiness, controls and audit support for financial institutions.', href: '/services/cybersecurity/compliance/' },
       { icon: 'bug', title: 'Penetration testing', text: 'Test banking apps, APIs and payment flows the way attackers would.', href: '/services/cybersecurity/vapt/' },

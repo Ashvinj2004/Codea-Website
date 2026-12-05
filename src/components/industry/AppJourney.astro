@@ -3,13 +3,16 @@
  * Interactive app walkthrough on an industry page (used for Codea Treat's Smart Consult patient app on /industries/healthcare/).
  * A row of steps works as tabs (tabs() in site.ts): it plays through on its own while in view and stops when the visitor
  * clicks or uses the arrow keys; no autoplay with reduced motion. Each panel pairs the step's text with a phone screen
- * drawn from data. The screens are illustrations with sample data.
+ * (device 'phone') or an app window (device 'browser', e.g. Smart Audit on /industries/financial-services/), drawn from
+ * data. The screens are illustrations with sample data.
  */
 import Icon from '../Icon.astro';
+import AppScreen from '../AppScreen.astro';
 import type { Journey } from '../../data/industries';
 
 interface Props { j: Journey }
 const { j } = Astro.props;
+const browser = j.device === 'browser';
 ---
 <section class="section bg-surface in-app" id={j.id} aria-labelledby={`${j.id}-title`}>
   <div class="container">
@@ -20,17 +23,19 @@ const { j } = Astro.props;
     </div>
 
     <div class="in-app-tabs" data-tabs data-autoplay="5000" style={`--n:${j.steps.length}`}>
-      <div class="in-app-rail" role="tablist" aria-label={`${j.app} features`}>
-        {j.steps.map((s, i) => (
-          <button type="button" class="in-app-step" data-tab={s.id} id={`${j.id}-t-${s.id}`} aria-controls={`${j.id}-p-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'}>
-            <span class="in-app-ico"><Icon name={s.icon} /></span>
-            <span class="in-app-label">{s.label}</span>
-          </button>
-        ))}
+      <div class="in-app-scroll">
+        <div class="in-app-rail" role="tablist" aria-label={`${j.app} features`}>
+          {j.steps.map((s, i) => (
+            <button type="button" class="in-app-step" data-tab={s.id} id={`${j.id}-t-${s.id}`} aria-controls={`${j.id}-p-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'}>
+              <span class="in-app-ico"><Icon name={s.icon} /></span>
+              <span class="in-app-label">{s.label}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
       {j.steps.map((s, i) => (
-        <div class="in-app-panel" data-panel={s.id} id={`${j.id}-p-${s.id}`} aria-labelledby={`${j.id}-t-${s.id}`} role="tabpanel" hidden={i !== 0}>
+        <div class:list={['in-app-panel', { 'in-app-panel-browser': browser }]} data-panel={s.id} id={`${j.id}-p-${s.id}`} aria-labelledby={`${j.id}-t-${s.id}`} role="tabpanel" hidden={i !== 0}>
           <div class="in-app-copy">
             <span class="in-app-n">Step {i + 1} of {j.steps.length}</span>
             <h3 class="h3">{s.title}</h3>
@@ -41,6 +46,10 @@ const { j } = Astro.props;
               </button>
             ); })()}
           </div>
+          {browser && s.window && (
+            <div class="in-app-window"><AppScreen screen={s.window} label={`Illustration of the ${j.app} screen: ${s.window.title}`} /></div>
+          )}
+          {!browser && s.screen && (
           <div class="in-phone" role="img" aria-label={`Illustration of the ${j.app} app: ${s.screen.title}`}>
             <div class="in-phone-screen" aria-hidden="true">
               <div class="in-phone-status"><span>9:41</span><i></i></div>
@@ -76,6 +85,7 @@ const { j } = Astro.props;
               </div>
             </div>
           </div>
+          )}
         </div>
       ))}
     </div>

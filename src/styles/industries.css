@@ -98,6 +98,18 @@
   .in-app-next { margin-top: 24px; }
   .in-app-next .icon { width: 18px; height: 18px; }
 
+  /* app window (device "browser"): wider screen column, and the screen's KPIs and rows slide in */
+  .in-app-panel-browser { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 56px); padding: clamp(24px, 3vw, 40px); min-height: 460px; }
+  .in-app-window .app { box-shadow: var(--shadow-lg), 0 0 0 1px rgb(15 30 51 / .06); }
+  .in-app-panel:not([hidden]) .in-app-window :is(.kpi, tbody tr) { animation: in-app-up .45s var(--ease) both; }
+  .in-app-panel:not([hidden]) .in-app-window .kpi:nth-child(2) { animation-delay: .08s; }
+  .in-app-panel:not([hidden]) .in-app-window .kpi:nth-child(3) { animation-delay: .16s; }
+  .in-app-panel:not([hidden]) .in-app-window tbody tr:nth-child(1) { animation-delay: .2s; }
+  .in-app-panel:not([hidden]) .in-app-window tbody tr:nth-child(2) { animation-delay: .3s; }
+  .in-app-panel:not([hidden]) .in-app-window tbody tr:nth-child(3) { animation-delay: .4s; }
+  .in-app-panel:not([hidden]) .in-app-window tbody tr:nth-child(4) { animation-delay: .5s; }
+  .in-app-rail:has(> :nth-child(7)[aria-selected="true"]) { --p: 6; }
+
   /* phone mock-up */
   .in-phone { justify-self: center; width: 100%; max-width: 270px; aspect-ratio: 9 / 17; padding: 10px; border-radius: 42px; background: var(--navy-deep); box-shadow: var(--shadow-lg), inset 0 0 0 2px rgb(255 255 255 / .08); }
   .in-phone-screen { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 33px; background: var(--surface); }
@@ -154,6 +166,7 @@
   .in-hub-card .link-arrow { margin-top: auto; padding-top: 8px; }
 
   @media (max-width: 1080px) {
+    .in-app-panel-browser { grid-template-columns: minmax(0, 1fr); }
     .in-hero-grid { grid-template-columns: minmax(0, 1fr); }
     .in-screen { max-width: 640px; }
     .in-product-lead, .in-product-wide { grid-template-columns: minmax(0, 1fr); }
@@ -161,7 +174,9 @@
   }
   @media (max-width: 760px) {
     .in-products, .in-hub { grid-template-columns: minmax(0, 1fr); }
-    .in-app-panel { grid-template-columns: minmax(0, 1fr); }
+    .in-app-panel, .in-app-panel-browser { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .in-app-scroll { overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+    .in-app-rail { min-width: calc(var(--n) * 76px); }
     .in-phone { max-width: 260px; }
     .in-app-rail::before, .in-app-rail::after { top: 23px; }
     .in-app-step { padding: 0 2px; gap: 8px; }
