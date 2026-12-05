@@ -11,6 +11,7 @@ import SyncDiagram from './SyncDiagram.astro';
 import PathDiagram from './PathDiagram.astro';
 import PipelineDiagram from './PipelineDiagram.astro';
 import TiersDiagram from './TiersDiagram.astro';
+import AppShowcase from './AppShowcase.astro';
 import type { Block } from '../../data/services';
 interface Props { b: Block }
 const { b } = Astro.props;
@@ -48,7 +49,9 @@ const titleId = `${b.id}-title`;
 
     {b.kind === 'cards' && b.diagram && <SyncDiagram d={b.diagram} id={b.id} />}
 
-    {b.kind === 'cards' && !b.paths && (
+    {b.kind === 'cards' && b.showcase && <AppShowcase items={b.items} id={b.id} />}
+
+    {b.kind === 'cards' && !b.paths && !b.showcase && (
       <ul class:list={['sv-cards', { 'sv-cards-photo': b.items.some((c) => c.photo) }]} style={`--n:${b.items.filter((c) => !c.feature).length}`}>
         {b.items.map((c) => (
           <li class:list={['reveal', { 'sv-card-feature': c.feature, 'has-photo': c.photo }]}>

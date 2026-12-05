@@ -22,7 +22,7 @@ export type Step = { title: string; text: string };
 /** Extra sections a service page can carry, in order, between "How we work" and the case studies. */
 export type Block =
   | { kind: 'groups'; id: string; nav: string; eyebrow: string; title: string; lead?: string; groups: { title: string; items: string[] }[]; surface?: boolean; pipeline?: Pipeline; sensors?: { title: string; items: { icon: string; label: string }[] } }
-  | { kind: 'cards'; id: string; nav: string; eyebrow: string; title: string; lead?: string; items: { name: string; tag?: string; text: string; photo?: string; alt?: string; feature?: boolean; points?: string[] }[]; surface?: boolean; diagram?: SyncDiagram; paths?: MigrationPaths }
+  | { kind: 'cards'; id: string; nav: string; eyebrow: string; title: string; lead?: string; items: { name: string; tag?: string; text: string; photo?: string; alt?: string; feature?: boolean; points?: string[]; link?: { label: string; href: string } }[]; surface?: boolean; diagram?: SyncDiagram; paths?: MigrationPaths; showcase?: boolean }
   | { kind: 'tiers'; id: string; nav: string; eyebrow: string; title: string; lead?: string; surface?: boolean; tiers: Tier[] }
   | { kind: 'compare'; id: string; nav: string; eyebrow: string; title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; surface?: boolean };
 
@@ -557,10 +557,18 @@ export const services: SoftwareService[] = [
       {
         kind: 'cards', id: 'apps', nav: 'Apps we built', eyebrow: 'Apps we built', surface: true,
         title: 'A few apps we have built',
+        // an interactive showcase with the old mobile page's app screenshots (components/services/AppShowcase.astro)
+        showcase: true,
         items: [
-          { name: 'Yoppo', tag: 'Retail', text: 'Lets small shops and supermarkets offer home delivery. Customers order ahead and collect their packed items from the store.' },
-          { name: 'Maskn', tag: 'Real estate', text: 'Property listings from homeowners and agents, with contact details so buyers and renters can enquire directly. Customer engagement rose by 15%.' },
-          { name: 'Jawhara', tag: 'Jewellery', text: 'Online jewellery shopping with full product details, promotions and discounts, and tracking for high-value deliveries. The app increased sales by 20%.' },
+          { name: 'Yoppo', tag: 'Retail', photo: 'services/app-yoppo.png', alt: 'The Yoppo app home screen, with grocery delivery offers and nearby shops',
+            text: 'Lets small shops and supermarkets offer home delivery. Customers order ahead and collect their packed items from the store.' },
+          { name: 'Maskn', tag: 'Real estate', photo: 'services/app-maskn.png', alt: 'The Maskn app splash screen with its logo',
+            text: 'Property listings from homeowners and agents, with contact details so buyers and renters can enquire directly. Customer engagement rose by 15%.' },
+          { name: 'Jawhara', tag: 'Jewellery', photo: 'services/app-jawhara.png', alt: 'The Jawhara app with jewellery offers and discounts',
+            text: 'Online jewellery shopping with full product details, promotions and discounts, and tracking for high-value deliveries. The app increased sales by 20%.' },
+          { name: 'Turud', tag: 'Logistics', photo: 'services/app-turud.png', alt: 'The Turud app with courier, automobile and shipping services',
+            text: 'An on-demand delivery app for WGA Logistics in Doha that compares carriers’ prices, delivery times and ratings.',
+            link: { label: 'Read the WGA Logistics case study', href: '/case-studies/wga-logistics/' } },
         ],
       },
       {

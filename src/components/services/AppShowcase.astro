@@ -1,0 +1,32 @@
+---
+/**
+ * App showcase (used on /services/mobile-app-development/): the apps are listed as tabs (tabs() in site.ts) and the
+ * phone beside them shows the chosen app's real screenshot, changing with a soft crossfade. It cycles while in view
+ * and stops when the visitor picks an app. Screenshots are from the old site.
+ */
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { img } from '../../data/site';
+
+interface Item { name: string; tag?: string; text: string; photo?: string; alt?: string; link?: { label: string; href: string } }
+interface Props { items: Item[]; id: string }
+const { items, id } = Astro.props;
+---
+<div class="sv-show" data-tabs data-autoplay="5000">
+  <div class="sv-show-list" role="tablist" aria-label="Apps we built" aria-orientation="vertical">
+    {items.map((a, i) => (
+      <button type="button" class="sv-show-tab" data-tab={`${id}-${i}`} id={`${id}-t-${i}`} aria-controls={`${id}-p-${i}`} aria-selected={i === 0 ? 'true' : 'false'}>
+        <span class="sv-show-name"><b>{a.name}</b>{a.tag && <span class="tag">{a.tag}</span>}</span>
+        <span class="sv-show-text">{a.text}</span>
+      </button>
+    ))}
+  </div>
+  <div class="sv-show-stage">
+    {items.map((a, i) => (
+      <div class="sv-show-panel" data-panel={`${id}-${i}`} id={`${id}-p-${i}`} aria-labelledby={`${id}-t-${i}`} role="tabpanel" hidden={i !== 0}>
+        {a.photo && <Image class="sv-show-phone" src={img(a.photo)} alt={a.alt ?? `${a.name} app`} width={400} widths={[300, 400]} sizes="(max-width: 760px) 70vw, 340px" />}
+        {a.link && <a class="link-arrow" href={a.link.href}>{a.link.label}<Icon name="arrow-right" /></a>}
+      </div>
+    ))}
+  </div>
+</div>
