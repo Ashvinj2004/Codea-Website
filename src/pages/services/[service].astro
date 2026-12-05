@@ -161,7 +161,7 @@ const offerCols = s.offer.items.length % 3 === 0 ? 'g-3' : 'g-4';
           <h2 class="h3" id="cases-title">Case studies</h2>
           <a class="link-arrow" href="/case-studies/">All case studies<Icon name="arrow-right" /></a>
         </div>
-        <ul class="grid g-3">{related.map((c) => <CaseCard c={c} />)}</ul>
+        {related.length === 1 ? <ul class="res-stack"><CaseCard c={related[0]} wide /></ul> : <ul class:list={['grid', related.length % 3 === 0 ? 'g-3' : 'g-2']}>{related.map((c) => <CaseCard c={c} />)}</ul>}
       </div>
     </section>
   )}
