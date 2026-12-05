@@ -43,9 +43,11 @@ const links = [
   ...(s.stack ? [{ href: `#${s.stack.id}`, label: s.stack.nav }] : []),
   { href: '#faq', label: 'FAQ' },
 ];
+// the header has room for a short button only; long calls to action stay in the hero
+const headerCta = s.cta.length > 32 ? 'Request an assessment' : s.cta;
 const scopeCols = s.scope.items.length % 3 === 0 || s.scope.items.length === 5 ? 'g-3' : 'g-4';
 ---
-<Base title={s.seoTitle} description={s.description} cta={{ label: s.cta, href: '#contact' }}>
+<Base title={s.seoTitle} description={s.description} cta={{ label: headerCta, href: '#contact' }}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
 
   <ServiceHero

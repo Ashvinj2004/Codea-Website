@@ -192,6 +192,8 @@
   .site-header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / .94); backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid var(--border); view-transition-name: site-header; }
   .site-header[data-scrolled] { box-shadow: var(--shadow-sm); }
   .hdr-inner { display: flex; align-items: center; gap: 24px; height: var(--header-h); }
+  /* the logo never shrinks, however long the header button on a page is */
+  .brand { flex: none; }
   .brand img { height: 34px; width: auto; }
   .nav { display: flex; gap: 2px; flex: 1; }
   .nav-btn { display: inline-flex; align-items: center; gap: 5px; height: 40px; padding: 0 11px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; white-space: nowrap; transition: background-color .15s; }
