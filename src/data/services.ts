@@ -23,6 +23,7 @@ export type Step = { title: string; text: string };
 export type Block =
   | { kind: 'groups'; id: string; nav: string; eyebrow: string; title: string; lead?: string; groups: { title: string; items: string[] }[]; surface?: boolean; pipeline?: Pipeline; sensors?: { title: string; items: { icon: string; label: string }[] }; arc?: ArcModel }
   | { kind: 'cards'; id: string; nav: string; eyebrow: string; title: string; lead?: string; items: { name: string; tag?: string; text: string; photo?: string; alt?: string; feature?: boolean; points?: string[]; link?: { label: string; href: string } }[]; surface?: boolean; diagram?: SyncDiagram; paths?: MigrationPaths; showcase?: boolean }
+  | { kind: 'features'; id: string; nav: string; eyebrow: string; title: string; lead?: string; surface?: boolean; rows: FeatureRow[] }
   | { kind: 'tiers'; id: string; nav: string; eyebrow: string; title: string; lead?: string; surface?: boolean; tiers: Tier[] }
   | { kind: 'compare'; id: string; nav: string; eyebrow: string; title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; surface?: boolean };
 
@@ -60,6 +61,9 @@ export type Pipeline = {
  * Picking a segment lights it up and lists its services; `values` is a row of benefits shown with it.
  */
 export type ArcModel = { label: string; segments: { id: string; icon: string; label: string; items: string[] }[]; values?: string[] };
+
+/** A photo-and-text row (components/services/FeatureRows.astro); rows alternate sides. `photo` is under src/assets/images/. */
+export type FeatureRow = { photo: string; alt: string; contain?: boolean; eyebrow: string; title: string; text: string[]; lists: { title: string; items: string[] }[] };
 
 /** One level of a tiered model (components/services/TiersDiagram.astro), e.g. Solve, Optimize, Grow. */
 export type Tier = { id: string; icon: string; label: string; title: string; text: string; groups: { title?: string; items: string[] }[] };
@@ -749,6 +753,24 @@ export const services: SoftwareService[] = [
       { title: 'Optimize', text: 'Dashboards on usage and cost, and changes to cut waste.' },
     ],
     blocks: [
+      // the old cloud consulting page's "Cloud migration" and "Hybrid cloud & product development" sections, with its photos
+      {
+        kind: 'features', id: 'migration', nav: 'Migration', eyebrow: 'Cloud migration and hybrid cloud',
+        title: 'From the first move to a cloud that runs itself',
+        rows: [
+          { photo: 'services/cloud-migration.jpg', alt: 'A glowing cloud on a computer chip', eyebrow: 'Cloud migration',
+            title: 'A move to the cloud with zero business impact',
+            text: ['Public, private or hybrid? Our work often starts by finding out which suits you, and the order in which applications and environments should move. Using proven tools and templates designed for specific workloads, we deliver complex migrations in a coordinated way, cost-effectively and with minimum downtime.'],
+            lists: [
+              { title: 'Migration services', items: ['Cloud-to-cloud moves', 'Migration of workloads', 'Validation and performance testing', 'Operations run books', 'A migration factory, from assessment to application testing'] },
+              { title: 'SAP on AWS', items: ['SAP heterogeneous migration', 'On-premise, private or public cloud to AWS', 'SAP release, version and EHP upgrades', 'Support package stack updates'] },
+            ] },
+          { photo: 'services/cloud-hybrid.png', contain: true, alt: 'An illustration of layered cloud platforms', eyebrow: 'Hybrid cloud and product development',
+            title: 'Hybrid cloud, run in step with your IT team',
+            text: ['Workload monitoring, process automation, logs, backup and disaster recovery keep the environment healthy and catch failures before they reach the business. Our hybrid deployments cover security, compliance and policy, and our AWS-certified team manages your infrastructure alongside your internal IT team.'],
+            lists: [{ title: 'Hybrid cloud services', items: ['Workload monitoring', 'Process automation', 'Logs, backup and disaster recovery', 'Security, compliance and policy', 'A tailored cloud adoption roadmap', 'Products built for native or hybrid cloud'] }] },
+        ],
+      },
       {
         kind: 'groups', id: 'managed-it', nav: 'Managed support', eyebrow: 'Managed cloud and IT', surface: true,
         title: 'Day-to-day support for your infrastructure',
