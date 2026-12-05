@@ -411,6 +411,13 @@ export const services: CyberService[] = [
       startups: { text: 'Lightweight, cloud-integrated deployments that are quick to set up and cost-efficient.', outcomes: ['Fast deployment', 'Costs that scale with your data', 'Security that grows with you'] },
       enterprises: { text: 'Large-scale log ingestion and integration across complex, distributed infrastructure.', outcomes: ['One view across every system', 'Streamlined security operations', 'Audit-ready data at scale'] },
     },
+    // "Operational benefits" on the old SIEM page
+    benefits: [
+      { icon: 'scan-eye', title: 'Centralized visibility', text: 'One view of security across your whole IT infrastructure.' },
+      { icon: 'zap', title: 'Faster threat detection', text: 'Advanced analytics spot attacks sooner.' },
+      { icon: 'bell-off', title: 'Fewer false positives', text: 'Alert tuning cuts the noise, so your team sees real threats.' },
+      { icon: 'clipboard-check', title: 'Compliance readiness', text: 'Audit-ready data and reports, whenever you need them.' },
+    ],
     models: [
       { title: 'Implementation project', text: 'We design and deploy, then hand over to your team.' },
       { title: 'Health check and tuning', text: 'We improve a SIEM you already have.' },
