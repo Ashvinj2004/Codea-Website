@@ -1,0 +1,52 @@
+---
+/**
+ * Animated two-system sync diagram (used in the e-commerce section of /services/custom-software-development/).
+ * Each data flow is a lane between the two systems with dots moving in its direction. The lanes work as tabs
+ * (tabs() in site.ts): they cycle on their own while in view and stop when the visitor picks one; the panel under the
+ * map says what that flow does. Optional planning steps follow. No movement with reduced motion.
+ */
+import Icon from '../Icon.astro';
+import type { SyncDiagram } from '../../data/services';
+
+interface Props { d: SyncDiagram; id: string }
+const { d, id } = Astro.props;
+---
+<div class="sv-sync" data-tabs data-autoplay="3500">
+  <div class="sv-sync-map">
+    <div class="sv-sync-node">
+      <span class="ico ico-navy"><Icon name={d.left.icon} /></span>
+      <b>{d.left.title}</b>
+      <span>{d.left.sub}</span>
+    </div>
+
+    <div class="sv-sync-lanes" role="tablist" aria-label={`Data kept in sync between ${d.left.title.toLowerCase()} and ${d.right.title.toLowerCase()}`} aria-orientation="vertical">
+      {d.flows.map((f, i) => (
+        <button type="button" class:list={['sv-lane', `to-${f.to}`]} data-tab={f.id} id={`${id}-t-${f.id}`} aria-controls={`${id}-p-${f.id}`} aria-selected={i === 0 ? 'true' : 'false'}>
+          <span class="sv-lane-track" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sv-lane-pill"><Icon name={f.icon} />{f.label}<span class="sv-lane-dir">{f.to === 'right' ? `to ${d.right.title.replace(/^Your /, '')}` : `to ${d.left.title.replace(/^Your /, '')}`}</span></span>
+        </button>
+      ))}
+    </div>
+
+    <div class="sv-sync-node">
+      <span class="ico ico-navy"><Icon name={d.right.icon} /></span>
+      <b>{d.right.title}</b>
+      <span>{d.right.sub}</span>
+    </div>
+  </div>
+
+  {d.flows.map((f, i) => (
+    <p class="sv-sync-panel" data-panel={f.id} id={`${id}-p-${f.id}`} aria-labelledby={`${id}-t-${f.id}`} role="tabpanel" hidden={i !== 0}>
+      <Icon name={f.to === 'right' ? 'arrow-right' : 'arrow-left'} /><span><b>{f.label}:</b> {f.text}</span>
+    </p>
+  ))}
+</div>
+
+{d.steps && (
+  <div class="sv-sync-steps">
+    <h3 class="h4">{d.stepsTitle}</h3>
+    <ol>
+      {d.steps.map((s, i) => <li class="reveal"><span class="sv-sync-n">{i + 1}</span><b>{s.title}</b><span>{s.text}</span></li>)}
+    </ol>
+  </div>
+)}

@@ -1,6 +1,7 @@
 ---
-/** One optional section of a service page: grouped lists, cards or a comparison table (see Block in services.ts). */
+/** One optional section of a service page: grouped lists, cards (optionally with a sync diagram) or a comparison table (see Block in services.ts). */
 import Icon from '../Icon.astro';
+import SyncDiagram from './SyncDiagram.astro';
 import type { Block } from '../../data/services';
 interface Props { b: Block }
 const { b } = Astro.props;
@@ -24,6 +25,8 @@ const titleId = `${b.id}-title`;
         ))}
       </ul>
     )}
+
+    {b.kind === 'cards' && b.diagram && <SyncDiagram d={b.diagram} id={b.id} />}
 
     {b.kind === 'cards' && (
       <ul class="sv-cards" style={`--n:${b.items.length}`}>

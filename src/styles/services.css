@@ -80,7 +80,63 @@
   .sv-also small { color: var(--muted); font-size: 13px; }
   .sv-also .icon { width: 18px; height: 18px; color: var(--accent); flex: none; }
 
+  /* ---------- sync diagram (components/services/SyncDiagram.astro) ---------- */
+  .sv-sync { margin-bottom: clamp(28px, 4vw, 40px); padding: clamp(20px, 3vw, 36px); border: 1px solid var(--border); border-radius: var(--radius-xl); background: linear-gradient(180deg, var(--surface), #fff 70%); }
+  .sv-sync-map { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr) minmax(0, 210px); align-items: center; }
+  .sv-sync-node { position: relative; z-index: 1; display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 210px; padding: 26px 16px; text-align: center; border: 2px solid var(--navy); border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow); }
+  .sv-sync-node b { font-size: 17px; }
+  .sv-sync-node > span:last-child { font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .sv-sync-lanes { display: grid; gap: 10px; }
+  .sv-lane { position: relative; display: grid; place-items: center; min-height: 50px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .sv-lane-track { position: absolute; left: 0; right: 0; top: 50%; height: 8px; translate: 0 -50%; overflow: hidden; }
+  .sv-lane-track::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 2px; background: var(--border-strong); transition: background-color .3s; }
+  .sv-lane-track i { position: absolute; top: 0; left: -8px; width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); animation: sv-flow 2.4s linear infinite; }
+  .sv-lane-track i:nth-child(2) { animation-delay: .8s; }
+  .sv-lane-track i:nth-child(3) { animation-delay: 1.6s; }
+  .sv-lane.to-left .sv-lane-track i { animation-name: sv-flow-back; }
+  .sv-lane-pill { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--border-strong); background: #fff; font-size: 14.5px; font-weight: 700; color: var(--text); transition: background-color .25s, border-color .25s, color .25s, box-shadow .25s; }
+  .sv-lane-pill .icon { width: 17px; height: 17px; color: var(--cyan-ink); }
+  .sv-lane-dir { font-size: 12px; font-weight: 600; color: var(--faint); }
+  .sv-lane:hover .sv-lane-pill { border-color: var(--navy); }
+  .sv-lane:focus-visible { outline: none; }
+  .sv-lane:focus-visible .sv-lane-pill { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .sv-lane[aria-selected="true"] .sv-lane-pill { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 6px 18px -6px rgb(15 42 74 / .5); }
+  .sv-lane[aria-selected="true"] .sv-lane-pill .icon { color: var(--on-navy-accent); }
+  .sv-lane[aria-selected="true"] .sv-lane-dir { color: var(--on-navy-muted); }
+  .sv-lane[aria-selected="true"] .sv-lane-track::before { background: var(--cyan); }
+  .sv-lane[aria-selected="true"] .sv-lane-track i { background: var(--cyan-ink); }
+  .sv-sync-panel { display: flex; gap: 10px; align-items: flex-start; margin-top: 22px; padding: 14px 18px; border-radius: var(--radius); border: 1px solid var(--border); background: #fff; font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+  .sv-sync-panel[hidden] { display: none; }
+  .sv-sync-panel:not([hidden]) { animation: sv-fade .4s var(--ease) both; }
+  .sv-sync-panel b { color: var(--text); }
+  .sv-sync-panel > .icon { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--cyan-ink); }
+  .sv-sync-steps { margin-bottom: clamp(28px, 4vw, 40px); }
+  .sv-sync-steps ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .sv-sync-steps li { display: grid; gap: 6px; align-content: start; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff; }
+  .sv-sync-steps li b { font-size: 15px; }
+  .sv-sync-steps li > span:last-child { font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .sv-sync-n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--navy); font-size: 13px; font-weight: 800; }
+  @keyframes sv-flow { from { left: -8px; } to { left: 100%; } }
+  @keyframes sv-flow-back { from { left: 100%; } to { left: -8px; } }
+  @keyframes sv-fade { from { opacity: 0; translate: 0 4px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .sv-lane-track i { animation: none; display: none; }
+    .sv-sync-panel:not([hidden]) { animation: none; }
+  }
+
+  /* more client work (short stories without a case study) */
+  .sv-sub { margin-bottom: 24px; }
+  .sv-clients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .sv-client { display: flex; flex-direction: column; gap: 10px; }
+  .sv-client b { font-size: 19px; }
+  .sv-client > p { font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .sv-client blockquote { margin: 6px 0 0; padding: 14px 16px; border-left: 3px solid var(--cyan); border-radius: 0 var(--radius) var(--radius) 0; background: var(--surface); }
+  .sv-client blockquote p { font-size: 15px; font-style: italic; }
+  .sv-client blockquote footer { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .sv-client blockquote a { color: var(--accent); font-weight: 600; }
+
   @media (max-width: 1080px) {
+    .sv-sync-steps ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .sv-groups, .sv-cards, .sv-cards[style="--n:6"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sv-groups > li:last-child:nth-child(odd), .sv-cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .sv-related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -94,6 +150,10 @@
     .sv-also { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
+    .sv-sync-map { grid-template-columns: 1fr 1fr; gap: 14px 12px; align-items: stretch; }
+    .sv-sync-lanes { grid-row: 2; grid-column: 1 / -1; }
+    .sv-sync-node { min-height: 0; padding: 16px 10px; }
+    .sv-sync-steps ol, .sv-clients { grid-template-columns: minmax(0, 1fr); }
     .sv-groups, .sv-cards, .sv-cards[style="--n:6"], .sv-related, .sv-benefits, .sv-benefits .check-list, .sv-group-cards, .sv-products ul, .sv-also { grid-template-columns: minmax(0, 1fr); }
     .sv-related .conn-card { flex-direction: row; }
     .wf[style="--n:4"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

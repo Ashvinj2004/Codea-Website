@@ -22,8 +22,20 @@ export type Step = { title: string; text: string };
 /** Extra sections a service page can carry, in order, between "How we work" and the case studies. */
 export type Block =
   | { kind: 'groups'; id: string; nav: string; eyebrow: string; title: string; lead?: string; groups: { title: string; items: string[] }[]; surface?: boolean }
-  | { kind: 'cards'; id: string; nav: string; eyebrow: string; title: string; lead?: string; items: { name: string; tag?: string; text: string }[]; surface?: boolean }
+  | { kind: 'cards'; id: string; nav: string; eyebrow: string; title: string; lead?: string; items: { name: string; tag?: string; text: string }[]; surface?: boolean; diagram?: SyncDiagram }
   | { kind: 'compare'; id: string; nav: string; eyebrow: string; title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; surface?: boolean };
+
+/**
+ * An animated two-system sync diagram (components/services/SyncDiagram.astro): data flows between two systems along
+ * lanes the visitor can pick, with optional planning steps underneath.
+ */
+export type SyncDiagram = {
+  left: { icon: string; title: string; sub: string };
+  right: { icon: string; title: string; sub: string };
+  flows: { id: string; icon: string; label: string; to: 'left' | 'right'; text: string }[];
+  stepsTitle?: string;
+  steps?: Step[];
+};
 
 export type Group = 'build' | 'modernize' | 'support';
 
@@ -49,6 +61,8 @@ export type SoftwareService = {
   benefits?: { title: string; items: string[] };
   /** Case study slugs from cases.ts. */
   cases: string[];
+  /** Short client stories without a full case study (from the old service pages). */
+  clients?: { name: string; text: string; quote?: { text: string; by: string; source?: { label: string; href: string } } }[];
   /** Related service slugs ('cybersecurity' links to the security hub). */
   related: string[];
   faq: { q: string; a: string }[];
@@ -128,6 +142,26 @@ export const services: SoftwareService[] = [
           { name: 'Complex selling', text: 'Multiple payment channels, shipping modes, regional tax and promotional discounts.' },
           { name: 'Personalization', text: 'Recommendations based on browsing, search and purchase history.' },
         ],
+        // from the old e-commerce page's two integration diagrams (Magento and ERP data flow, and planning steps)
+        diagram: {
+          left: { icon: 'shopping-cart', title: 'Your online store', sub: 'Magento, Shopify, BigCommerce, SAP Hybris or custom' },
+          right: { icon: 'database', title: 'Your ERP', sub: 'Including Codea’s own retail ERP' },
+          flows: [
+            { id: 'orders', icon: 'shopping-bag', label: 'Orders', to: 'right', text: 'Orders placed online arrive in the ERP ready to fulfil and invoice, with no retyping.' },
+            { id: 'customers', icon: 'users', label: 'Customers', to: 'right', text: 'A new customer is created once, and both systems share the same details.' },
+            { id: 'inventory', icon: 'boxes', label: 'Inventory', to: 'left', text: 'Stock levels from your warehouses update the store, so you don’t sell what you don’t have.' },
+            { id: 'products', icon: 'tag', label: 'Product data', to: 'left', text: 'Products, prices and descriptions are kept in one place and published to the store.' },
+            { id: 'shipments', icon: 'truck', label: 'Shipments', to: 'left', text: 'Dispatch and tracking details flow back to the store, so customers can see where their order is.' },
+          ],
+          stepsTitle: 'How we plan an integration',
+          steps: [
+            { title: 'Understand the store', text: 'How orders are taken and managed on your e-commerce site.' },
+            { title: 'Understand your ERP', text: 'What your ERP already manages, and how.' },
+            { title: 'Decide what moves', text: 'Which data passes back and forth, and in which direction.' },
+            { title: 'Budget and timeframe', text: 'What the integration should cost, and when it must be live.' },
+            { title: 'Choose the integration', text: 'Custom, standard or tailored: whichever fits best.' },
+          ],
+        },
       },
       {
         kind: 'groups', id: 'technology', nav: 'Technology', eyebrow: 'Technology', surface: true,
@@ -146,6 +180,12 @@ export const services: SoftwareService[] = [
       items: ['Fits your process instead of forcing workarounds', 'One system in place of disconnected apps and spreadsheets', 'You own the roadmap and decide what comes next', 'Scales and connects to other software as you grow'],
     },
     cases: ['hygreen', 'wga-logistics', 'industrial-maintenance'],
+    // from the old software-development page's "Client Success" block; the Chainbooks quote is a verified GoodFirms review
+    clients: [
+      { name: 'Chainbooks', text: 'A social network where authors of every level write short books together, one chapter at a time. Codea has built and updated its websites for years.',
+        quote: { text: '…we have been tremendously pleased with both their professional quality and responsiveness. Couldn’t ask for a better partner!', by: 'Gregory Humphrey, President and Founder', source: { label: 'Verified review on GoodFirms', href: 'https://www.goodfirms.co/company/codea-technologies' } } },
+      { name: 'Ezdan', text: 'One of the Middle East’s leading property developers. Codea built the Ezdan mobile app, which handles property maintenance requests for its customers.' },
+    ],
     related: ['enterprise-application-development', 'mobile-app-development', 'application-modernization', 'software-testing'],
     faq: [
       { q: 'How much does custom software cost?', a: 'It depends on scope: the number of users, screens, integrations and how much data has to move. We agree the requirements with you first, then quote. You can start small and add to it.' },

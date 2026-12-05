@@ -129,6 +129,28 @@ const offerCols = s.offer.items.length % 3 === 0 ? 'g-3' : 'g-4';
 
   {s.slug !== 'staff-augmentation' && <EngagementModels models={models} title="Ways to work with us" />}
 
+  {s.clients && (
+    <section class="section-tight" id="clients" aria-labelledby="clients-title">
+      <div class="container">
+        <h2 class="h3 sv-sub" id="clients-title">More client work</h2>
+        <ul class="sv-clients">
+          {s.clients.map((c) => (
+            <li class="card sv-client reveal">
+              <b>{c.name}</b>
+              <p>{c.text}</p>
+              {c.quote && (
+                <blockquote>
+                  <p>“{c.quote.text}”</p>
+                  <footer>{c.quote.by}{c.quote.source && <> · <a href={c.quote.source.href} target="_blank" rel="noopener">{c.quote.source.label}<span class="sr-only"> (opens in a new tab)</span></a></>}</footer>
+                </blockquote>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
   {related.length > 0 && (
     <section class="section-tight" id="cases" aria-labelledby="cases-title">
       <div class="container">
