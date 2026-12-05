@@ -85,10 +85,11 @@ export const leaders: { name: string; role: string; text: string; quote?: string
 
 /* ---------------------------------------------------------------- CSR and diversity */
 export const csr = {
+  // photos from the old CSR page
   community: [
-    { icon: 'presentation', title: 'Tech seminars in universities', text: 'Our engineers deliver technology seminars for university students.' },
-    { icon: 'users', title: 'Meetups and conferences', text: 'We host technology meetups and sponsor conferences.' },
-    { icon: 'graduation-cap', title: 'Workshops for girls in school', text: 'Workshops with high school students, with a focus on women’s empowerment.' },
+    { photo: P('csr-seminar.jpg'), alt: 'A packed university hall during a technology seminar', title: 'Tech seminars in universities', text: 'Our engineers deliver technology seminars for university students.' },
+    { photo: P('csr-meetup.jpg'), alt: 'Attendees at round tables during a technology conference', title: 'Meetups and conferences', text: 'We host technology meetups and sponsor conferences.' },
+    { photo: P('csr-workshop.jpg'), alt: 'A young woman with her arms outstretched against a sunset', title: 'Workshops for girls in school', text: 'Workshops with high school students, with a focus on women’s empowerment.' },
   ],
   environment: [
     'Waste sorting containers in every Codea location',

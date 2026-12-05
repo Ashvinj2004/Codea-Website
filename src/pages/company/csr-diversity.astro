@@ -36,7 +36,7 @@ import '../../styles/company.css';
       </div>
       <ul class="co-list">
         {csr.community.map((c) => (
-          <li class="reveal"><span class="ico ico-navy"><Icon name={c.icon} /></span><div><b>{c.title}</b><p>{c.text}</p></div></li>
+          <li class="co-list-photo reveal"><Image src={c.photo} alt={c.alt} width={200} densities={[1]} sizes="96px" /><div><b>{c.title}</b><p>{c.text}</p></div></li>
         ))}
       </ul>
     </div>
