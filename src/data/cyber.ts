@@ -629,6 +629,13 @@ export const hub = {
     { icon: 'shopping-cart', title: 'E-commerce and retail', text: 'Securing customer data and payment flows.' },
     { icon: 'rocket', title: 'Startups', text: 'Security foundations that scale as you grow.' },
   ],
+  // "Why businesses choose Codea" on the old hub
+  why: [
+    { icon: 'target', title: 'Business-aligned', text: 'Security shaped around your specific risks and goals.' },
+    { icon: 'trending-up', title: 'Scalable', text: 'Services that adapt as your business grows and changes.' },
+    { icon: 'zap', title: 'Rapid deployment', text: 'Up and running with minimal disruption to day-to-day work.' },
+    { icon: 'shield-check', title: 'Comprehensive', text: 'End-to-end protection for applications, infrastructure and data.' },
+  ],
   models: [
     { title: 'One-time assessment', text: 'Find your vulnerabilities and get clear recommendations.' },
     { title: 'Project-based', text: 'A focused engagement for a specific need, such as a pen test or audit.' },

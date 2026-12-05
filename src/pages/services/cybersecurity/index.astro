@@ -110,6 +110,13 @@ const serviceLd = {
     </div>
   </section>
 
+  <section class="section-tight" aria-labelledby="why-title">
+    <div class="container cy-why">
+      <h2 class="h3" id="why-title">Why businesses choose Codea</h2>
+      <ul>{hub.why.map((w) => <li class="reveal"><Icon name={w.icon} /><b>{w.title}</b><span>{w.text}</span></li>)}</ul>
+    </div>
+  </section>
+
   <EngagementModels models={hub.models} title="Engagement models" />
 
   <Faq items={hub.faq} title="Questions about our cybersecurity services" name="cyber-faq" ask={{ label: 'Ask a security specialist', href: '#contact' }} />
