@@ -28,7 +28,7 @@ export type Product = {
   options: string[];        // "What do you need?" checkboxes in the enquiry form
   related: { icon: string; title: string; text: string; href: string }[];
   todo?: string;            // shown as a TO CONFIRM note when the product's details are still missing
-  overview?: { title: string; text: string[] }; // replaces the capability tabs when a product has no feature groups yet
+  overview?: { title: string; text: string[]; photo?: string }; // replaces the capability tabs when a product has no feature groups yet; `photo` turns it into a navy band with the photo faintly behind
 };
 
 const u = (product: string, path: string) => `${product}.codeatech.com/${path}`;
@@ -142,7 +142,7 @@ export const products: Record<string, Product> = {
     overview: { title: 'Why ports move off paper', text: [
       'A port runs on information: vessel calls, berths, cargo, charges and approvals. When that information lives on paper and in separate systems, it arrives late and gets typed again and again.',
       'Codea PMIS puts port operations in one digital system, so the people who run the port work from the same, current information.',
-    ] },
+    ], photo: 'hero/port.jpg' },
     faq: [
       { q: 'Who is Codea PMIS for?', a: 'Ports that still rely on manual systems and paper-based processes and want to run port operations digitally.' },
       { q: 'Does PMIS work with Codea FR8?', a: 'Codea FR8 is Codea’s logistics ERP for forwarders, warehouses, transport companies and container freight stations. Ask us how PMIS and FR8 fit your operation.' },

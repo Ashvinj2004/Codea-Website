@@ -14,6 +14,8 @@
   .pr-ask b { font-size: 18px; }
   .pr-ask p { margin-top: 8px; color: var(--muted); line-height: 1.6; }
   .pr-ask .link-arrow { margin-top: 14px; }
+  /* overview as a navy band with a faint photo (products' overview.photo, e.g. PMIS) */
+  .pr-overview-photo .pr-ask { color: var(--text); box-shadow: var(--shadow-lg); }
 
   @media (max-width: 1080px) { .pr-overview { grid-template-columns: minmax(0, 1fr); } }
 }

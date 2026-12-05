@@ -4,6 +4,7 @@
  * Same building blocks as the FR8 module pages: navy hero with a screen illustration, highlights, capability tabs,
  * the workflow band, FAQ and an enquiry form (topic "products").
  */
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import Todo from '../Todo.astro';
@@ -86,7 +87,8 @@ const hlCols = p.highlights.length % 3 === 0 ? 'g-3' : 'g-4';
   {hasGroups ? (
     <Capabilities m={{ name: p.name, groups: p.groups }} brand={p.name} />
   ) : (
-    <section class="section" id="overview-text" aria-labelledby="ov-title">
+    <section class:list={['section', { 'fr8-navy pr-overview-photo': p.overview?.photo }]} id="overview-text" aria-labelledby="ov-title">
+      {p.overview?.photo && <Image class="wf-bg" src={img(p.overview.photo)} alt="" width={1920} widths={[1024, 1920]} sizes="100vw" />}
       <div class="container pr-overview">
         <div class="section-head">
           <span class="eyebrow">Overview</span>
