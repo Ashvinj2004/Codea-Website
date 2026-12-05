@@ -131,30 +131,33 @@ const ld = {
   </section>
 
   <section class="section bg-surface" id="offices" aria-labelledby="off-title">
-    <div class="container">
+    <div class="container ct-offices">
       <div class="section-head">
         <span class="eyebrow">Our offices</span>
         <h2 class="h2" id="off-title">Three offices, three time zones</h2>
         <p class="lead">Headquartered in New York, with delivery led from our hub in Kochi. In Qatar, we work through a local partner.</p>
       </div>
-      <ul class="grid g-3">
+      <!-- full photo cards, as on the old contact page; details sit over a dark gradient -->
+      <ul class="ct-office-list">
         {offices.map((o) => (
-          <li class="office ct-office" data-tz={o.tz}>
-            <Image class="ct-office-photo" src={img(o.photo)} alt={o.photoAlt} width={240} widths={[160, 240]} sizes="120px" />
+          <li class="ct-office" data-tz={o.tz}>
+            <Image class="ct-office-photo" src={img(o.photo)} alt={o.photoAlt} width={271} densities={[1]} sizes="290px" />
             <div class="ct-office-body">
-            <div class="office-top">
-              <div><h3 class="office-city">{o.city}</h3><div class="office-country">{o.country}</div></div>
-              <span class="office-state" data-state aria-live="off"></span>
-            </div>
-            <div class="office-time" data-time aria-label={`Local time in ${o.city}`}>--:--</div>
-            {o.role && <span class="tag tag-cyan">{o.role}</span>}
-            <address class="office-addr"><b>{o.entity}</b><br />{o.addr}</address>
-            <div class="ct-office-links">
-              <a href={tel(o.phone)}><Icon name="phone" />{o.phone}</a>
-              <a href={maps(o)} target="_blank" rel="noopener">
-                <Icon name="map-pin" />Get directions<span class="sr-only"> to the {o.city} office (opens Google Maps in a new tab)</span>
-              </a>
-            </div>
+              <div>
+                <h3 class="ct-office-city">{o.city}</h3>
+                <span class="ct-office-country">{o.country}</span>
+              </div>
+              <div class="ct-office-time"><span data-time>--:--</span><span class="sr-only"> local time</span><small aria-hidden="true">local time</small></div>
+              <div class="ct-office-foot">
+                {o.role && <span class="ct-office-role">{o.role}</span>}
+                <address><b>{o.entity}</b><br />{o.addr}</address>
+                <div class="ct-office-links">
+                  <a href={tel(o.phone)}><Icon name="phone" />{o.phone}</a>
+                  <a href={maps(o)} target="_blank" rel="noopener">
+                    <Icon name="map-pin" />Get directions<span class="sr-only"> to the {o.city} office (opens Google Maps in a new tab)</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </li>
         ))}

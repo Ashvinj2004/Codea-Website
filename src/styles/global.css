@@ -353,9 +353,6 @@
   .office-city { font-weight: 700; font-size: 18px; }
   .office-country { font-size: 13px; color: var(--faint); }
   .office-time { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .office-state { font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; color: var(--faint); white-space: nowrap; }
-  .office-state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-  .office-state[data-open] { color: var(--ok); }
   .office-addr { font-size: 14px; color: var(--muted); line-height: 1.55; font-style: normal; }
   .office-addr b { color: var(--text); }
   .office a { font-size: 14px; color: var(--accent); font-weight: 600; margin-top: auto; }

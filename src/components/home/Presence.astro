@@ -27,7 +27,6 @@ import { offices, stats } from '../../data/site';
         <li class="office reveal" data-tz={o.tz}>
           <div class="office-top">
             <div><div class="office-city">{o.city}</div><div class="office-country">{o.country}</div></div>
-            <span class="office-state" data-state aria-live="off"></span>
           </div>
           <div class="office-time" data-time aria-label={`Local time in ${o.city}`}>--:--</div>
           {o.role && <span class="tag tag-cyan">{o.role}</span>}

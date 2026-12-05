@@ -130,7 +130,7 @@ function tabs() {
   });
 }
 
-/* ---------- live office clocks ---------- */
+/* ---------- live office clocks (local time only; we deliberately don't show open/closed) ---------- */
 function clocks() {
   const els = $$('[data-tz]');
   if (!els.length) return;
@@ -138,13 +138,7 @@ function clocks() {
     const tz = el.dataset.tz!;
     const now = new Date();
     const time = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' }).format(now);
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(now);
-    const wd = parts.find((p) => p.type === 'weekday')!.value;
-    const hr = Number(parts.find((p) => p.type === 'hour')!.value);
-    const open = !['Sat', 'Sun'].includes(wd) && hr >= 9 && hr < 18;
     const t = $('[data-time]', el); if (t) t.textContent = time;
-    const s = $('[data-state]', el);
-    if (s) { s.textContent = open ? 'Open now' : 'Closed now'; s.toggleAttribute('data-open', open); }
   });
   tick();
   setInterval(tick, 30_000);
