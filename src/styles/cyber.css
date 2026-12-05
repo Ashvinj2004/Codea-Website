@@ -106,4 +106,7 @@
     .cy-models li { border-right: 0; border-bottom: 1px solid var(--border); }
     .cy-models li:last-child { border-bottom: 0; }
   }
+  /* hub standards: the security lead's certifications, under the framework chips */
+  .cy-cred { display: flex; gap: 10px; align-items: flex-start; margin-top: 20px; max-width: 620px; font-size: 14.5px; font-weight: 600; color: var(--text); }
+  .cy-cred .icon { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--cyan-ink); }
 }
