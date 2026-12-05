@@ -4,7 +4,6 @@
  * Same building blocks as the FR8 module pages: navy hero with a screen illustration, highlights, capability tabs,
  * the workflow band, FAQ and an enquiry form (topic "products").
  */
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import Todo from '../Todo.astro';
@@ -15,8 +14,9 @@ import Faq from '../Faq.astro';
 import EnquiryForm from '../EnquiryForm.astro';
 import Capabilities from '../module/Capabilities.astro';
 import Steps from '../module/Steps.astro';
+import BandPhoto from '../BandPhoto.astro';
 import type { Product } from '../../data/products';
-import { company, img } from '../../data/site';
+import { company } from '../../data/site';
 import '../../styles/home.css';
 import '../../styles/fr8.css';
 import '../../styles/products.css';
@@ -88,7 +88,7 @@ const hlCols = p.highlights.length % 3 === 0 ? 'g-3' : 'g-4';
     <Capabilities m={{ name: p.name, groups: p.groups }} brand={p.name} />
   ) : (
     <section class:list={['section', { 'fr8-navy pr-overview-photo': p.overview?.photo }]} id="overview-text" aria-labelledby="ov-title">
-      {p.overview?.photo && <Image class="wf-bg" src={img(p.overview.photo)} alt="" width={1920} widths={[1024, 1920]} sizes="100vw" />}
+      {p.overview?.photo && <BandPhoto src={p.overview.photo} />}
       <div class="container pr-overview">
         <div class="section-head">
           <span class="eyebrow">Overview</span>
@@ -108,7 +108,7 @@ const hlCols = p.highlights.length % 3 === 0 ? 'g-3' : 'g-4';
     </section>
   )}
 
-  {p.steps && <Steps m={{ steps: p.steps }} title={p.stepsTitle} lead="Each step picks up where the last one finished, so nothing is typed twice." bg={p.stepsPhoto ? img(p.stepsPhoto) : undefined} />}
+  {p.steps && <Steps m={{ steps: p.steps }} title={p.stepsTitle} lead="Each step picks up where the last one finished, so nothing is typed twice." bg={p.stepsPhoto} />}
 
   <section class="section-tight" aria-labelledby="rel-title">
     <div class="container">

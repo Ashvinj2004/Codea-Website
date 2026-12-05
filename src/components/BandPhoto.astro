@@ -1,0 +1,15 @@
+---
+/**
+ * A photo faintly behind a navy band (.fr8-navy section): low opacity and masked so it fades in from the left, so the
+ * band's text stays readable. Place it as the first child of the section. Styles: .wf-bg in fr8.css.
+ * `src` is a path under src/assets/images/. Decorative, so it has no alt text. `light` darkens a bright photo first, so
+ * it reads as shapes rather than haze.
+ */
+import { Image } from 'astro:assets';
+import { img } from '../data/site';
+
+interface Props { src: string; light?: boolean }
+const { src, light = false } = Astro.props;
+const meta = img(src);
+---
+<Image class:list={['wf-bg', { 'wf-bg-light': light }]} src={meta} alt="" width={Math.min(meta.width, 1920)} widths={[...new Set([Math.min(meta.width, 1024), Math.min(meta.width, 1920)])]} sizes="100vw" />

@@ -1,6 +1,7 @@
 ---
 /** Cybersecurity service pages: /services/cybersecurity/vapt/, /assessment/, /soc/, /siem/, /compliance/, /cloud-security/ */
 import Base from '../../../layouts/Base.astro';
+import BandPhoto from '../../../components/BandPhoto.astro';
 import Icon from '../../../components/Icon.astro';
 import AppScreen from '../../../components/AppScreen.astro';
 import SubNav from '../../../components/SubNav.astro';
@@ -141,6 +142,7 @@ const scopeCols = s.scope.items.length % 3 === 0 || s.scope.items.length === 5 ?
   </section>
 
   <section class="section fr8-navy" id="approach" aria-labelledby="ap-title">
+    <BandPhoto src="photos/services-servers.jpg" />
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">How it works</span>

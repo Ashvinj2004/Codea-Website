@@ -14,6 +14,14 @@ import { company } from '../../data/site';
 import '../../styles/home.css';
 import '../../styles/fr8.css';
 
+// a photo faintly behind each module's how-it-works band (old-site photos)
+const stepsPhoto: Record<string, string> = {
+  'freight-forwarding-software': 'photos/logistics-port.jpg',
+  'warehouse-management-system': 'photos/fr8-warehouse.jpg',
+  'transportation-management-system': 'photos/fr8-tracking.jpg',
+  'container-freight-station-software': 'case-studies/banners/nova-cfs.jpg',
+};
+
 export function getStaticPaths() {
   return fr8Modules.map((m) => ({ params: { module: m.slug }, props: { m } }));
 }
@@ -45,7 +53,7 @@ const productLd = {
   ]} />
   <Highlights m={m} />
   <Capabilities m={m} />
-  <Steps m={m} />
+  <Steps m={m} bg={stepsPhoto[m.slug]} />
   <Connected m={m} />
   <Faq items={m.faq} title={`Questions about ${m.name.toLowerCase()} in Codea FR8`} name={`${m.slug}-faq`} />
   <Demo checked={m.interests} title={`See Codea FR8 ${m.name.toLowerCase()} in action`} />

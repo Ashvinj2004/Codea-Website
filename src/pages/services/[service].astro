@@ -12,6 +12,7 @@ import ServiceBlock from '../../components/services/ServiceBlock.astro';
 import ClientsBand from '../../components/services/ClientsBand.astro';
 import RelatedServices from '../../components/services/RelatedServices.astro';
 import ServiceContact from '../../components/services/ServiceContact.astro';
+import BandPhoto from '../../components/BandPhoto.astro';
 import { services, groups, models, type SoftwareService } from '../../data/services';
 import { caseBySlug } from '../../data/cases';
 import { company } from '../../data/site';
@@ -29,6 +30,9 @@ const { s } = Astro.props;
 const url = new URL(`/services/${s.slug}/`, Astro.site).href;
 const group = groups.find((g) => g.id === s.group)!;
 const related = s.cases.map(caseBySlug);
+// photo faintly behind the "How we work" band: by service group, with a better match for AI (old-site photos)
+const bandPhoto = s.slug === 'ai-development' ? 'hero/autonomous.jpg'
+  : ({ build: 'photos/engineering-team.jpg', modernize: 'photos/services-servers.jpg', support: 'photos/services-support.jpg' } as const)[s.group];
 const blocks = s.blocks ?? [];
 
 const serviceLd = {
@@ -108,6 +112,7 @@ const offerCols = s.offer.items.length % 3 === 0 ? 'g-3' : 'g-4';
   {s.proof && <ClientsBand proof={s.proof} />}
 
   <section class="section fr8-navy" id="process" aria-labelledby="process-title">
+    <BandPhoto src={bandPhoto} light={s.group !== 'modernize' && s.slug !== 'ai-development'} />
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">How we work</span>
