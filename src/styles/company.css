@@ -147,7 +147,11 @@
   /* 404 */
   .nf .eyebrow { margin-top: clamp(40px, 6vw, 80px); }
   .nf .btn .icon { width: 18px; height: 18px; }
-  .nf-link { align-items: center; }
+  /* 404 page: popular page links (icon beside title and line) */
+  .nf-link { display: flex; gap: 14px; align-items: center; height: 100%; }
+  .nf-link .ico { flex: none; }
+  .nf-link b { display: block; font-size: 16.5px; color: var(--text); }
+  .nf-link p { margin-top: 2px; color: var(--muted); font-size: 14.5px; }
 
   @media (max-width: 1080px) {
     .co-split { grid-template-columns: minmax(0, 1fr); }

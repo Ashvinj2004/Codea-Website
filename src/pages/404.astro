@@ -30,7 +30,7 @@ const links = [
       <h2 class="h3 co-sub" id="nf-links">Popular pages</h2>
       <ul class="grid g-3">
         {links.map((l) => (
-          <li><a class="card co-place nf-link" href={l.href}><span class="ico ico-navy"><Icon name={l.icon} /></span><div><b>{l.title}</b><p>{l.text}</p></div></a></li>
+          <li><a class="card nf-link" href={l.href}><span class="ico ico-navy"><Icon name={l.icon} /></span><div><b>{l.title}</b><p>{l.text}</p></div></a></li>
         ))}
       </ul>
     </div>
