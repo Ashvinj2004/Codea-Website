@@ -2,12 +2,13 @@
 /**
  * One optional section of a service page (see Block in services.ts): grouped lists (optionally with an architecture
  * pipeline and a sensor grid), cards (optionally with a sync diagram, or migration paths in place of the cards) or a
- * comparison table.
+ * comparison table, or a tiered model (staircase).
  */
 import Icon from '../Icon.astro';
 import SyncDiagram from './SyncDiagram.astro';
 import PathDiagram from './PathDiagram.astro';
 import PipelineDiagram from './PipelineDiagram.astro';
+import TiersDiagram from './TiersDiagram.astro';
 import type { Block } from '../../data/services';
 interface Props { b: Block }
 const { b } = Astro.props;
@@ -56,6 +57,8 @@ const titleId = `${b.id}-title`;
         ))}
       </ul>
     )}
+
+    {b.kind === 'tiers' && <TiersDiagram tiers={b.tiers} id={b.id} label={b.title} />}
 
     {b.kind === 'compare' && (
       <div class="sv-compare-wrap">

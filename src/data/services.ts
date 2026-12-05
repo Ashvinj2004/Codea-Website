@@ -23,6 +23,7 @@ export type Step = { title: string; text: string };
 export type Block =
   | { kind: 'groups'; id: string; nav: string; eyebrow: string; title: string; lead?: string; groups: { title: string; items: string[] }[]; surface?: boolean; pipeline?: Pipeline; sensors?: { title: string; items: { icon: string; label: string }[] } }
   | { kind: 'cards'; id: string; nav: string; eyebrow: string; title: string; lead?: string; items: { name: string; tag?: string; text: string }[]; surface?: boolean; diagram?: SyncDiagram; paths?: MigrationPaths }
+  | { kind: 'tiers'; id: string; nav: string; eyebrow: string; title: string; lead?: string; surface?: boolean; tiers: Tier[] }
   | { kind: 'compare'; id: string; nav: string; eyebrow: string; title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; surface?: boolean };
 
 /**
@@ -53,6 +54,9 @@ export type Pipeline = {
   stages: { id: string; icon: string; label: string; text: string }[];
   base: { title: string; items: string[] };
 };
+
+/** One level of a tiered model (components/services/TiersDiagram.astro), e.g. Solve, Optimize, Grow. */
+export type Tier = { id: string; icon: string; label: string; title: string; text: string; groups: { title?: string; items: string[] }[] };
 
 export type Group = 'build' | 'modernize' | 'support';
 
@@ -953,6 +957,28 @@ export const services: SoftwareService[] = [
       { title: 'Monitor', text: 'Watch availability and performance around the clock.' },
       { title: 'Fix and improve', text: 'Resolve incidents, apply patches and deliver enhancements.' },
       { title: 'Advise', text: 'Plan ahead for upgrades and new releases.' },
+    ],
+    // the old maintenance page's Solve / Optimize / Grow support model, as an interactive staircase
+    blocks: [
+      {
+        kind: 'tiers', id: 'support-model', nav: 'Support model', eyebrow: 'Support model', surface: true,
+        title: 'Solve, optimize, grow',
+        lead: 'Support that goes beyond fixing what breaks: we resolve issues fast, keep your systems healthy before problems start, and help you plan what comes next.',
+        tiers: [
+          { id: 'solve', icon: 'life-buoy', label: 'Solve', title: 'Fast-response helpdesk support',
+            text: 'When something goes wrong, help is a call, chat or ticket away.',
+            groups: [{ items: ['24/7 helpdesk support', 'Remote and chat support', 'On-site support', '24/7 client support portal', 'How-to questions answered', 'Emergency response'] }] },
+          { id: 'optimize', icon: 'gauge', label: 'Optimize', title: 'Proactive IT management',
+            text: 'We watch your systems around the clock and fix problems before your users notice them.',
+            groups: [
+              { title: 'Monitoring and maintenance', items: ['24/7 monitoring and alerting', 'Security and patch updates', 'Problem resolution around the clock', 'Desktop and server optimization', 'Antivirus and antispam protection', 'Network health reporting'] },
+              { title: 'Best-practice assessment', items: ['Scheduled on-site visits', 'Technology checklist', 'Security policy and procedure review', 'Network documentation', 'Inventory and asset management', 'Monthly performance reporting'] },
+            ] },
+          { id: 'grow', icon: 'trending-up', label: 'Grow', title: 'Strategic guidance',
+            text: 'A technology partner at the table when you plan, not only when something breaks.',
+            groups: [{ items: ['A dedicated virtual CIO (vCIO)', 'Quarterly IT meetings and consulting', 'Technology review and recommendations', 'Budget planning', 'Organizational efficiency initiatives', 'Regulatory compliance consulting', 'Business risk identification'] }] },
+        ],
+      },
     ],
     benefits: {
       title: 'What you gain',

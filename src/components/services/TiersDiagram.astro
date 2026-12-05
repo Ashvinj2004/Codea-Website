@@ -1,0 +1,41 @@
+---
+/**
+ * Tiered model as a rising staircase (used for Solve / Optimize / Grow on /services/application-maintenance/).
+ * Each step is a tab (tabs() in site.ts): the steps cycle while in view and stop when the visitor picks one; the
+ * panel lists what that level includes. The steps grow in as the section scrolls into view (.reveal).
+ */
+import Icon from '../Icon.astro';
+import type { Tier } from '../../data/services';
+
+interface Props { tiers: Tier[]; id: string; label: string }
+const { tiers, id, label } = Astro.props;
+---
+<div class="sv-tiers" data-tabs data-autoplay="6000" style={`--n:${tiers.length}`}>
+  <div class="sv-tiers-steps reveal" role="tablist" aria-label={label}>
+    {tiers.map((t, i) => (
+      <button type="button" class="sv-tier" data-tab={t.id} id={`${id}-t-${t.id}`} aria-controls={`${id}-p-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} style={`--lv:${i + 1}`}>
+        <span class="sv-tier-bar">
+          <span class="sv-tier-ico"><Icon name={t.icon} /></span>
+          <span class="sv-tier-n">{String(i + 1).padStart(2, '0')}</span>
+          <b>{t.label}</b>
+        </span>
+      </button>
+    ))}
+  </div>
+
+  {tiers.map((t, i) => (
+    <div class="sv-tier-panel" data-panel={t.id} id={`${id}-p-${t.id}`} aria-labelledby={`${id}-t-${t.id}`} role="tabpanel" hidden={i !== 0}>
+      <span class="sv-tier-kicker">{String(i + 1).padStart(2, '0')} · {t.label}</span>
+      <h3 class="h3">{t.title}</h3>
+      <p>{t.text}</p>
+      <div class:list={['sv-tier-groups', { 'is-two': t.groups.length > 1 }]}>
+        {t.groups.map((g) => (
+          <div>
+            {g.title && <h4 class="sv-tier-gt">{g.title}</h4>}
+            <ul class="check-list">{g.items.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
