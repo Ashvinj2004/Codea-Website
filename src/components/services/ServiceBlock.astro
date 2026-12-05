@@ -4,7 +4,9 @@
  * pipeline and a sensor grid), cards (optionally with a sync diagram, or migration paths in place of the cards) or a
  * comparison table, or a tiered model (staircase).
  */
+import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
+import { img } from '../../data/site';
 import SyncDiagram from './SyncDiagram.astro';
 import PathDiagram from './PathDiagram.astro';
 import PipelineDiagram from './PipelineDiagram.astro';
@@ -47,12 +49,16 @@ const titleId = `${b.id}-title`;
     {b.kind === 'cards' && b.diagram && <SyncDiagram d={b.diagram} id={b.id} />}
 
     {b.kind === 'cards' && !b.paths && (
-      <ul class="sv-cards" style={`--n:${b.items.length}`}>
+      <ul class:list={['sv-cards', { 'sv-cards-photo': b.items.some((c) => c.photo) }]} style={`--n:${b.items.filter((c) => !c.feature).length}`}>
         {b.items.map((c) => (
-          <li class="reveal">
-            {c.tag && <span class="tag">{c.tag}</span>}
-            <h3 class="h4">{c.name}</h3>
-            <p>{c.text}</p>
+          <li class:list={['reveal', { 'sv-card-feature': c.feature, 'has-photo': c.photo }]}>
+            {c.photo && <div class="sv-card-photo"><Image src={img(c.photo)} alt={c.alt ?? ''} width={720} widths={[400, 720]} sizes={c.feature ? '(max-width: 760px) 100vw, 560px' : '(max-width: 760px) 100vw, 300px'} /></div>}
+            <div class="sv-card-text">
+              {c.tag && <span class="tag">{c.tag}</span>}
+              <h3 class="h4">{c.name}</h3>
+              <p>{c.text}</p>
+              {c.points && <ul class="check-list">{c.points.map((x) => <li><Icon name="check" />{x}</li>)}</ul>}
+            </div>
           </li>
         ))}
       </ul>

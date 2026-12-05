@@ -96,6 +96,8 @@ Agreed 2026-12-04: use the old site's claims, keep the drafted steps for now, an
 - [ ] OK to name the apps Yoppo, Maskn and Jawhara on the mobile page? (You'll confirm later.)
 - [ ] The screens on these pages are illustrations. Fine, or do you have real (anonymised) ones?
 - [ ] A DevOps, testing or staff augmentation case study or client quote (those pages have none)
+- [ ] AI page: Codea Data Science Studio (from the old transport data analysis page) is now listed as an AI product.
+      Is it still offered? The NVOCC ease-of-delivery use case is shown without the client's name, as on the old site.
 - [ ] Application maintenance shows the old site's Solve / Optimize / Grow support model. The old graphic promised
       "unlimited" helpdesk, remote, chat and on-site support; the page leaves "unlimited" out. Is it part of the offer?
 

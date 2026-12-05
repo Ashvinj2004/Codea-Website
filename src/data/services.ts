@@ -22,7 +22,7 @@ export type Step = { title: string; text: string };
 /** Extra sections a service page can carry, in order, between "How we work" and the case studies. */
 export type Block =
   | { kind: 'groups'; id: string; nav: string; eyebrow: string; title: string; lead?: string; groups: { title: string; items: string[] }[]; surface?: boolean; pipeline?: Pipeline; sensors?: { title: string; items: { icon: string; label: string }[] } }
-  | { kind: 'cards'; id: string; nav: string; eyebrow: string; title: string; lead?: string; items: { name: string; tag?: string; text: string }[]; surface?: boolean; diagram?: SyncDiagram; paths?: MigrationPaths }
+  | { kind: 'cards'; id: string; nav: string; eyebrow: string; title: string; lead?: string; items: { name: string; tag?: string; text: string; photo?: string; alt?: string; feature?: boolean; points?: string[] }[]; surface?: boolean; diagram?: SyncDiagram; paths?: MigrationPaths }
   | { kind: 'tiers'; id: string; nav: string; eyebrow: string; title: string; lead?: string; surface?: boolean; tiers: Tier[] }
   | { kind: 'compare'; id: string; nav: string; eyebrow: string; title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; surface?: boolean };
 
@@ -419,15 +419,44 @@ export const services: SoftwareService[] = [
           { title: 'Deployment', items: ['Model serving and pipelines', 'Managed deployment', 'Monitoring and evaluation'] },
         ],
       },
+      // the old Natural Language Processing page: its custom solutions and its six-step project diagram
+      {
+        kind: 'groups', id: 'nlp', nav: 'NLP', eyebrow: 'Natural language processing',
+        title: 'NLP, from first idea to production',
+        lead: 'Algorithms that parse, analyze and understand human language are a large part of our AI work, from emotion analytics on text and voice to extracting meaning and context from documents.',
+        pipeline: {
+          label: 'How an NLP project runs',
+          stages: [
+            { id: 'initiation', icon: 'lightbulb', label: 'Initiation', text: 'Text analytics consulting: search and name matching needs, whiteboarding sessions and proofs of concept.' },
+            { id: 'requirements', icon: 'clipboard-list', label: 'Requirements', text: 'Solution architecture: use case and data analysis, a review of your app workflow, performance strategies and integration paths.' },
+            { id: 'design', icon: 'pencil-ruler', label: 'Design', text: 'Product adaptability: data collection and annotation, and the classifiers and extractors your domain needs.' },
+            { id: 'build', icon: 'code', label: 'Implementation', text: 'Model training, custom classifiers, custom extractors and a custom knowledge base.' },
+            { id: 'test', icon: 'gauge', label: 'Test', text: 'Accuracy and performance tuning, with error analysis and regression analysis.' },
+            { id: 'deploy', icon: 'rocket', label: 'Deploy', text: 'Setup and maintenance: installation, configuration, security, scalability and migration.' },
+          ],
+          base: { title: 'Consulting at every stage', items: ['Solution architecting', 'System evaluation and tuning', 'Installation and integration'] },
+        },
+        groups: [
+          { title: 'Entity recognition', items: ['Entity-level sentiment models', 'Custom extraction models', 'Custom pattern matching', 'Whitelists and blacklists'] },
+          { title: 'Classification', items: ['Sentiment analysis', 'Language and dialect identification', 'Text categorization', 'Taxonomies and ontologies'] },
+          { title: 'Search', items: ['Custom dictionaries', 'Custom term expansion', 'Tag sets and localization', 'Semantic search'] },
+          { title: 'Knowledge', items: ['Custom relationship extraction', 'Knowledge base creation', 'Alias generation', 'Deep learning models'] },
+        ],
+      },
       {
         kind: 'cards', id: 'products', nav: 'AI products', eyebrow: 'Our AI products',
         title: 'AI solutions we have already built',
         lead: 'Starting from a working product is often faster than starting from scratch.',
+        // photos are the old AI page's product images (Sporti's was a commercial game screenshot, so it uses the old
+        // data science page's sports analytics graphic); Codea Data Science Studio is from the old transport data page
         items: [
-          { name: 'Document parser', tag: 'NLP', text: 'Extracts content from documents using natural language processing.' },
-          { name: 'Facial recognition', tag: 'Computer vision', text: 'A facial recognition system for identity and access.' },
-          { name: 'Sales automation', tag: 'Machine learning', text: 'Finds prospective leads and customers automatically.' },
-          { name: 'Sporti', tag: 'Automation', text: 'AI-based game automation.' },
+          { name: 'Codea Data Science Studio', tag: 'Predictive analytics', feature: true, photo: 'services/ai-dss.jpg', alt: 'Diagram of vehicles sending data through cell towers to a map of road hazards',
+            text: 'Our predictive analytics product. It connects to a wide range of data, cleans and prepares it with built-in ETL, and models it into predictive datasets with visualizations, tailored to your business scenario.',
+            points: ['Connects to many data sources', 'ETL, data cleansing and handling', 'Predictive models you can customize', 'Visualizations and reports'] },
+          { name: 'Document parser', tag: 'NLP', photo: 'services/ai-parser.jpg', alt: 'A spreadsheet of extracted data on a laptop', text: 'A document parser and content extractor with natural language processing built in.' },
+          { name: 'Facial recognition', tag: 'Computer vision', photo: 'services/ai-facial.jpg', alt: 'A face mapped with recognition points', text: 'A facial recognition bot for identity and access.' },
+          { name: 'Sales automation', tag: 'Machine learning', photo: 'services/ai-sales.jpg', alt: 'A sales dashboard on two monitors', text: 'Automated sales and marketing that finds prospective leads and customers.' },
+          { name: 'Sporti', tag: 'Automation', photo: 'services/ai-sporti.jpg', alt: 'A sports field with player-tracking analytics', text: 'An AI-based solution for game automation.' },
         ],
       },
       {
@@ -455,6 +484,10 @@ export const services: SoftwareService[] = [
       items: ['Take repetitive, manual work off your team', 'Automate integrations without expensive system changes', 'Make decisions from data, not guesswork', 'Scale output without adding headcount'],
     },
     cases: ['language-learning-ai'],
+    // the featured use case on the old transport data analysis and NLP pages (the client is not named there)
+    clients: [
+      { name: 'A US freight forwarder and NVOCC', text: 'A forwarder licensed by the Federal Maritime Commission as an NVOCC and ocean transportation intermediary, also offering international air freight, wanted more on-time deliveries at peak times. Working with Codea, it geo-aggregated historical delivery and parcel retrieval data into an app that gives every address an ease-of-delivery score, so risky deliveries are flagged early. Deliveries cost less, and the company could develop new commercial offers.' },
+    ],
     related: ['custom-software-development', 'enterprise-application-development', 'cloud-consulting', 'mobile-app-development'],
     faq: [
       { q: 'We have no data science team. Can we still use AI?', a: 'Yes. We can deliver a working model behind an API that your engineers call like any other service, and run it for you.' },
