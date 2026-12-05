@@ -408,6 +408,7 @@ export const products: Record<string, Product> = {
         screen: { url: u('quiq', 'pharma/reports'), title: 'Profitability', meta: 'November', head: ['Location', 'Sales', 'Margin', 'Status'], rows: [
           ['City pharmacy', '₹38.4 L', '21%', 'ok:Above target'], ['Clinic pharmacy', '₹16.9 L', '19%', 'ok:On target'], ['Highway branch', '₹8.2 L', '14%', 'warn:Below target'] ] } },
     ],
+    stepsPhoto: 'photos/healthcare.jpg', stepsPhotoLight: true, // old-site healthcare photo (the old Pharma page has only icons)
     stepsTitle: 'From consultation to sale',
     steps: [
       { title: 'Consult', text: 'The doctor writes the case sheet and prescription.' },
