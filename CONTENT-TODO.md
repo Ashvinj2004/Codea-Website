@@ -17,21 +17,24 @@ anything unconfirmed is either left out or marked in the code with `TODO_CONFIRM
 - [x] Images from the old site may be copied: all 551 are in `old-site-archive/` (maintainer's machine, not in the repo)
 - [x] All industry products are still sold: Quarto ERP, Codea Oxive, Quiq Retail, the hospitality suite, Codea Treat,
       Quiq Pharma, Smart Audit, COFIS (confirmed 2026-12-04)
+- [x] Offices shown: US, UK and India only. The Australian office and number are removed. Codea operates in 6 countries;
+      in Qatar it works through a local partner (2026-12-05)
+- [x] Core banking is no longer offered: dropped from COFIS (2026-12-05)
+- [x] Adobe Marketing Suite is no longer offered: no page; its old URL redirects to `/services/` (2026-12-05)
+- [x] VAPT retesting: keep it as a general promise with no terms or details (2026-12-05)
 
 ## Waiting on Codea
 ### Contact and brand
 - [ ] Two new US phone numbers (currently showing +1 213 322 0400). The FR8 brochure lists +1 865 245 9095 and
       +1 774 634 0547: are these the new ones?
-- [ ] The brochure also lists sales@codeatech.com, UK +44 7701 056375, India +91 8921 185740 and an Australian office at
-      L2 208 Hall Street, Spotswood VIC 3015 (Melbourne). The site shows Adelaide. Which details are current?
+- [ ] The brochure also lists sales@codeatech.com, UK +44 7701 056375 and India +91 8921 185740. Which are current?
 - [ ] Keep `info@codeatech.com`, or switch to an `@codeatechnologies.com` address?
 - [ ] Original vector logo (SVG, AI or EPS); the site uses the old 175×48 PNG for now
 - [ ] Social media links (LinkedIn, YouTube, etc.)
 - [ ] Year of the GITEX video
-- [ ] Which 6 countries (4 offices are known: US, UK, Australia, India)
 - [ ] A larger Quiq logo (the old site only has a 62×30 image)
 - [ ] Cleaner logo files for Johnson Enterprises (old one has a grey box behind it) and O/E/N India (text is tiny)
-- [ ] Contact page: are all four office addresses and phone numbers current? (They are copied from the old contact page.)
+- [ ] Contact page: are all three office addresses and phone numbers current? (They are copied from the old contact page.)
 - [ ] Contact form: which inbox should each topic go to (FR8 demo, cybersecurity, software and IT services,
       business software, partnerships, something else)? One address for all is fine too.
 
@@ -67,8 +70,6 @@ The hub and six service pages use what the old site's security pages say. Please
 - [ ] Frameworks: the pages name ISO 27001, NIST, OWASP, CVSS and MITRE ATT&CK (hub), ISO 27001, NIST and RBI (assessment),
       and ISO 27001/27701, SOC 2, PCI DSS, HIPAA and RBI/NBFC (compliance). All from the old site; still accurate? GDPR?
 - [ ] SIEM platforms: Splunk, IBM QRadar, Elastic and Microsoft Sentinel (from the old site). Still right?
-- [ ] Retesting: the pages say retesting fixes is part of every VAPT engagement (old site: "re-testing support").
-      Is it free, and is there a time limit?
 - [ ] Tools used (e.g. Burp Suite, Nessus, Wazuh), if you'd like them named
 - [ ] A cybersecurity case study or testimonial (even anonymised: "a US fintech")
 - [ ] The screens on these pages are illustrations, not client data. OK, or do you have real (anonymised) report samples?
@@ -77,8 +78,8 @@ The hub and six service pages use what the old site's security pages say. Please
 - [ ] Automotive: the old site has no automotive content at all. What did Codea build for Hyundai, Mitsubishi, Suzuki,
       CASE, BAIC, Maxus and Ziebart (dealer systems, service apps, websites, staff augmentation…)? The page isn't built
       until we know; the menu and homepage link to `/industries/automotive/` meanwhile.
-- [ ] COFIS (financial services): the old site only has one line ("core banking, insurance, eWallet and audit management").
-      Any detail on modules, clients or deployments? Is it still sold?
+- [ ] COFIS (financial services): the old site only has one line. Core banking is dropped (2026-12-05); the page now
+      lists insurance, eWallet and audit management. Any detail on modules, clients or deployments?
 - [ ] Real screenshots of Quarto ERP, Quiq Retail, Codea Treat and the hospitality suite (the pages show illustrations)
 - [ ] Clients you are happy to name per industry (e.g. which logos are manufacturing, retail or healthcare clients)
 
@@ -90,8 +91,7 @@ Agreed 2026-12-04: use the old site's claims, keep the drafted steps for now, an
 - [ ] Technology lists were updated by us (React, Next.js, .NET, Spring Boot, Flutter, Kubernetes, Terraform, GitHub
       Actions, Playwright, LLMs and RAG, Databricks, UiPath…). Worth a quick look by the tech team: anything Codea
       doesn't use should come off.
-- [ ] Old services with no page of their own: Adobe Marketing Suite and digital transformation consulting. Still
-      offered? If not, they redirect to `/services/`. (You'll confirm later.)
+- [ ] Digital transformation consulting has no page of its own. Still offered? If not, it redirects to `/services/`.
 - [ ] OK to name the apps Yoppo, Maskn and Jawhara on the mobile page? (You'll confirm later.)
 - [ ] The screens on these pages are illustrations. Fine, or do you have real (anonymised) ones?
 - [ ] A DevOps, testing or staff augmentation case study or client quote (those pages have none)

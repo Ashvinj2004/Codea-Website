@@ -4,7 +4,8 @@
  * cybersecurity-assessment, soc-services, siem-services, compliance-cybersecurity,
  * cloud-security-services) and the VAPT scope Codea confirmed on 2026-12-03.
  * TODO_CONFIRM: frameworks, SIEM platforms and compliance standards are as listed on the old site;
- * SOC in-house vs partner, team certifications and whether retesting is free are still open.
+ * SOC in-house vs partner and team certifications are still open. Retesting stays as a general promise
+ * with no terms (Codea, 2026-12-05).
  * The screens are illustrations, not real client data.
  */
 import type { Screen } from './fr8';

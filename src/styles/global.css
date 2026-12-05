@@ -386,7 +386,7 @@
   .ft-badges img { height: 40px; width: auto; border-radius: 6px; background: #fff; padding: 5px 10px; }
   .ft-col h2 { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 14px; letter-spacing: 0; }
   .ft-col li { padding-block: 4px; }
-  .ft-offices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--navy-line); font-size: 13.5px; line-height: 1.6; }
+  .ft-offices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--navy-line); font-size: 13.5px; line-height: 1.6; }
   .ft-offices b { color: #fff; display: block; margin-bottom: 4px; font-size: 14px; }
   .ft-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--navy-line); font-size: 13px; }
   .ft-bottom ul { display: flex; flex-wrap: wrap; gap: 22px; }
@@ -412,7 +412,7 @@
     .app-2col { grid-template-columns: 1fr; }
     .float-card { display: none; }
     .ft-top { grid-template-columns: 1fr 1fr; }
-    .ft-offices { grid-template-columns: 1fr 1fr; }
+    .ft-offices { grid-template-columns: 1fr; }
   }
 }
 

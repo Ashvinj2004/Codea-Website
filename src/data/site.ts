@@ -138,7 +138,7 @@ export const menus: Menu[] = [
       { group: 'Work with us', items: [
         { label: 'Partners', desc: 'Strategic, business and development', href: '/company/partners/' },
         { label: 'Careers', desc: 'Open roles', href: '/careers/' },
-        { label: 'Contact', desc: 'USA · UK · Australia · India', href: '/contact/' },
+        { label: 'Contact', desc: 'USA · UK · India', href: '/contact/' },
       ]},
     ],
     feature: { tag: 'Careers', title: 'Build enterprise software with us', text: 'See open roles across our offices.', cta: 'View openings', href: '/careers/' },
@@ -148,7 +148,6 @@ export const menus: Menu[] = [
 export const offices = [
   { city: 'New York', country: 'United States', tz: 'America/New_York', entity: 'Codea Technologies Inc.', role: 'Head office', addr: '719 Carmans Road, Massapequa Park, NY 11762', phone: '+1 213 322 0400' },
   { city: 'London', country: 'United Kingdom', tz: 'Europe/London', entity: 'Codea Solutions Ltd.', role: '', addr: '64 Park Hill Road, Wallington, London SM6 0RZ', phone: '+44 784 344 6587' },
-  { city: 'Adelaide', country: 'Australia', tz: 'Australia/Adelaide', entity: 'Codea Technologies', role: '', addr: 'Level 24, 91 King William Street, Adelaide SA 5000', phone: '+61 4935 92999' },
   { city: 'Kochi', country: 'India', tz: 'Asia/Kolkata', entity: 'Codea Technologies Pvt. Ltd.', role: 'Delivery hub', addr: '2nd Floor, Athulya, Infopark, Kochi, Kerala', phone: '+91 8921 468923' },
 ];
 

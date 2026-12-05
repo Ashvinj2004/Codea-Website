@@ -415,12 +415,12 @@ export const industryPages: IndustryPage[] = [
     name: 'Financial services',
     short: 'Financial services',
     icon: 'landmark',
-    card: 'Core banking, insurance, eWallet and audit.',
+    card: 'Insurance, eWallet and audit management.',
     photo: 'photos/finance-coins.jpg',
     seoTitle: 'Financial services software: COFIS and Smart Audit',
-    description: 'Codea software for banks, insurers, NBFCs and fintechs: the COFIS suite for core banking, insurance and eWallets, Smart Audit for audit management, and cybersecurity compliance for RBI, PCI DSS and SOC 2.',
+    description: 'Codea software for banks, insurers, NBFCs and fintechs: the COFIS suite for insurance and eWallets, Smart Audit for audit management, and cybersecurity compliance for RBI, PCI DSS and SOC 2.',
     title: 'Software for banks, insurers and fintechs',
-    lead: 'COFIS, Codea’s fintech suite, covers core banking, insurance, eWallets and audit management. Our security team helps financial institutions stay secure and compliant.',
+    lead: 'COFIS, Codea’s fintech suite, covers insurance, eWallets and audit management. Our security team helps financial institutions stay secure and compliant.',
     topic: 'products',
     primary: 'Talk to us about COFIS',
     screen: {
@@ -449,8 +449,8 @@ export const industryPages: IndustryPage[] = [
       {
         name: 'COFIS',
         tagline: 'Codea fintech software suite',
-        text: 'A suite for financial institutions covering core banking, insurance, eWallets and audit management.',
-        modules: [{ title: '', items: ['Core banking', 'Insurance', 'eWallet', 'Audit management'] }],
+        text: 'A suite for financial institutions covering insurance, eWallets and audit management.',
+        modules: [{ title: '', items: ['Insurance', 'eWallet', 'Audit management'] }],
       },
       {
         name: 'Smart Audit',
