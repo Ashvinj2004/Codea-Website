@@ -176,7 +176,7 @@
   .cy-ind .ico { margin-bottom: 4px; }
   /* why businesses choose Codea (hub) and key benefits (service pages) */
   .cy-why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-xl); background: linear-gradient(120deg, var(--surface), #fff 70%); border: 1px solid var(--border); }
-  .cy-why ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .cy-why ul { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 20px; }
   .cy-why li { display: grid; align-content: start; gap: 6px; font-size: 14px; line-height: 1.55; color: var(--muted); }
   .cy-why li .icon { width: 22px; height: 22px; color: var(--accent); }
   .cy-why b { font-size: 15.5px; color: var(--text); }

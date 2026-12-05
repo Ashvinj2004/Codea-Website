@@ -519,6 +519,12 @@ export const services: CyberService[] = [
       startups: { text: 'Fast-tracked SOC 2 and ISO 27001 readiness that keeps pace with your business.', outcomes: ['Faster certification', 'Stronger investor and customer confidence', 'A foundation that scales'] },
       enterprises: { text: 'Full programs covering governance, risk management and continuous monitoring.', outcomes: ['Better visibility of risk', 'Fewer compliance gaps', 'Compliance sustained at scale'] },
     },
+    // "Benefits of our services" on the old compliance page
+    benefits: [
+      { icon: 'scale', title: 'Reduced regulatory risk', text: 'Fewer penalties and legal complications.' },
+      { icon: 'calendar-check', title: 'Faster audit readiness', text: 'Structured preparation that gets you ready sooner.' },
+      { icon: 'lock', title: 'Improved data security', text: 'Controls and best practice that genuinely protect your data, not just paperwork.' },
+    ],
     models: [
       { title: 'Readiness program', text: 'Gap analysis and guidance to prepare.' },
       { title: 'Full implementation', text: 'From assessment through to certification.' },

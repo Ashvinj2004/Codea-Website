@@ -183,7 +183,7 @@ const scopeCols = s.scope.items.length % 3 === 0 || s.scope.items.length === 5 ?
     <section class="section-tight" aria-labelledby="ben-title">
       <div class="container cy-why">
         <h2 class="h3" id="ben-title">Key benefits</h2>
-        <ul>{s.benefits.map((w) => <li class="reveal"><Icon name={w.icon} /><b>{w.title}</b><span>{w.text}</span></li>)}</ul>
+        <ul style={`--n:${s.benefits.length}`}>{s.benefits.map((w) => <li class="reveal"><Icon name={w.icon} /><b>{w.title}</b><span>{w.text}</span></li>)}</ul>
       </div>
     </section>
   )}
