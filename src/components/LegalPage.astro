@@ -1,0 +1,42 @@
+---
+/**
+ * Layout for the legal pages (privacy, terms, cookies): page header, "last updated" line, a draft notice until
+ * Codea's review, and the text (default slot) in .prose with an "On this page" list built from `sections`.
+ */
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Todo from './Todo.astro';
+import '../styles/insights.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  lead: string;
+  updated: string; // e.g. "5 December 2026"
+  sections: { id: string; label: string }[];
+}
+const { title, description, path, lead, updated, sections } = Astro.props;
+---
+<Base title={`${title} | Codea Technologies`} description={description}>
+  <PageHero crumbs={[{ label: 'Home', href: '/' }, { label: title, href: path }]} eyebrow="Legal" title={title} lead={lead} />
+  <div class="section-tight">
+    <div class="container bl-layout">
+      <div class="prose bl-body">
+        <p class="lg-updated">Last updated: {updated} <Todo note="draft written from how the site works; to be reviewed by Codea before launch" /></p>
+        <slot />
+      </div>
+      <aside class="bl-aside" aria-label="On this page">
+        <nav class="bl-toc nw-more" aria-labelledby="lg-toc">
+          <h2 id="lg-toc">On this page</h2>
+          <ol>{sections.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}</ol>
+        </nav>
+        <div class="bl-cta">
+          <b>Questions?</b>
+          <p>Write to us at info@codeatech.com, or use the contact form.</p>
+          <a class="btn btn-coral" href="/contact/?topic=other">Contact us</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

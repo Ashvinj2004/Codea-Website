@@ -10,6 +10,7 @@
   .bl-feature-body p { color: var(--muted); font-size: 16px; line-height: 1.6; }
   .bl-new { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--coral-ink, #B8363C); }
   .bl-head { align-items: center; flex-wrap: wrap; }
+  .bl-head .cs-filter { max-width: 100%; }
   .bl-grid li[hidden] { display: none; }
   .bl-excerpt { font-size: 14.5px; line-height: 1.55; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .post .post-body { flex: 1; }
@@ -48,6 +49,9 @@
   .nw-quote { margin-top: 1.4em; padding: 22px 24px; border-radius: var(--radius-lg); background: var(--surface); border-left: 3px solid var(--cyan); }
   .nw-quote p { font-size: 17px; font-style: italic; }
   .nw-quote footer { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+
+  /* legal pages */
+  .lg-updated { font-size: 14px; color: var(--faint); }
 
   @media (max-width: 1080px) {
     .bl-layout { grid-template-columns: minmax(0, 1fr); }

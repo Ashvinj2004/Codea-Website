@@ -87,6 +87,11 @@
   .co-place b { font-size: 16.5px; }
   .co-place p { margin-top: 2px; color: var(--muted); font-size: 14.5px; }
 
+  /* 404 */
+  .nf .eyebrow { margin-top: clamp(40px, 6vw, 80px); }
+  .nf .btn .icon { width: 18px; height: 18px; }
+  .nf-link { align-items: center; }
+
   @media (max-width: 1080px) {
     .co-split { grid-template-columns: minmax(0, 1fr); }
     .co-programs { grid-template-columns: minmax(0, 1fr); }

@@ -1,0 +1,69 @@
+---
+/** Privacy policy: /privacy-policy/. Describes what this website actually collects (form fields only, no cookies or analytics). */
+import LegalPage from '../components/LegalPage.astro';
+import { company, offices } from '../data/site';
+
+const sections = [
+  { id: 'who', label: 'Who we are' },
+  { id: 'collect', label: 'What we collect' },
+  { id: 'use', label: 'How we use it' },
+  { id: 'share', label: 'Who we share it with' },
+  { id: 'keep', label: 'How long we keep it' },
+  { id: 'rights', label: 'Your rights' },
+  { id: 'security', label: 'Security' },
+  { id: 'changes', label: 'Changes' },
+  { id: 'contact', label: 'Contact us' },
+];
+---
+<LegalPage
+  title="Privacy policy"
+  path="/privacy-policy/"
+  description="How Codea Technologies collects and uses the personal information you send us through this website, and your rights over it."
+  lead="We only collect what you choose to send us through our forms, and we use it to reply to you."
+  updated="5 December 2026"
+  sections={sections}
+>
+  <h2 id="who">Who we are</h2>
+  <p>This website is run by {company.name}. Our group companies are:</p>
+  <ul>{offices.map((o) => <li><strong>{o.entity}</strong>, {o.addr}, {o.country}</li>)}</ul>
+  <p>In this policy, “Codea”, “we” and “us” mean these companies. The company you deal with is responsible for your information.</p>
+
+  <h2 id="collect">What we collect</h2>
+  <p>We collect information only when you send it to us through a form on this website: the contact form, the demo and consultation forms, and the enquiry forms on our service and product pages. Depending on the form, this is:</p>
+  <ul>
+    <li>your name and business email address</li>
+    <li>your company, phone number and country, if you give them</li>
+    <li>the topic and products or services you are interested in</li>
+    <li>anything you write in your message</li>
+  </ul>
+  <p>Like any web server, ours records technical information such as your IP address, browser and the pages requested, to keep the site running and secure.</p>
+  <p>This website does not use cookies, analytics or advertising trackers. See our <a href="/cookie-policy/">cookie policy</a>.</p>
+
+  <h2 id="use">How we use it</h2>
+  <ul>
+    <li>to reply to your message and arrange any call or demo you ask for</li>
+    <li>to prepare a proposal or quote you request</li>
+    <li>to keep a record of our conversations with you</li>
+    <li>to keep this website secure</li>
+  </ul>
+  <p>We do this because you asked us to, or because it is in our legitimate interest to respond to business enquiries. We do not sell your information, and we do not add you to marketing lists unless you ask us to.</p>
+
+  <h2 id="share">Who we share it with</h2>
+  <p>Your enquiry may be passed between our group companies in the United States, the United Kingdom and India, so the right team can reply. We also use service providers, such as our hosting and email providers, who process information only on our instructions. We share information with authorities only when the law requires it.</p>
+  <p>When information moves between countries, we protect it as this policy describes, using appropriate safeguards where the law requires them.</p>
+
+  <h2 id="keep">How long we keep it</h2>
+  <p>We keep enquiries for as long as we need them to deal with your request and keep reasonable business records, and then delete them.</p>
+
+  <h2 id="rights">Your rights</h2>
+  <p>Depending on where you live, you may have the right to ask us for a copy of your information, to correct or delete it, to object to or restrict how we use it, and to receive it in a portable format. To make a request, contact us using the details below. You can also complain to your local data protection authority, such as the Information Commissioner’s Office in the UK.</p>
+
+  <h2 id="security">Security</h2>
+  <p>We protect your information with technical and organisational measures appropriate to the risk, including encrypted connections to this website.</p>
+
+  <h2 id="changes">Changes</h2>
+  <p>We may update this policy. The date at the top shows when it last changed.</p>
+
+  <h2 id="contact">Contact us</h2>
+  <p>For any question about your information, email <a href={`mailto:${company.email}`}>{company.email}</a> or write to {company.legalUS}, {offices[0].addr}, United States.</p>
+</LegalPage>

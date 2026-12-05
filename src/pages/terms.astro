@@ -1,0 +1,49 @@
+---
+/** Terms of use: /terms/. Covers use of the website only; client work is governed by each contract. */
+import LegalPage from '../components/LegalPage.astro';
+import Todo from '../components/Todo.astro';
+import { company } from '../data/site';
+
+const sections = [
+  { id: 'about', label: 'About these terms' },
+  { id: 'use', label: 'Using this website' },
+  { id: 'content', label: 'Our content' },
+  { id: 'accuracy', label: 'Information on this site' },
+  { id: 'links', label: 'Links to other sites' },
+  { id: 'liability', label: 'Liability' },
+  { id: 'law', label: 'Governing law' },
+  { id: 'contact', label: 'Contact us' },
+];
+---
+<LegalPage
+  title="Terms of use"
+  path="/terms/"
+  description="The terms that apply when you use the Codea Technologies website."
+  lead="The terms that apply when you use this website. Work we do for clients is covered by the contract for that work."
+  updated="5 December 2026"
+  sections={sections}
+>
+  <h2 id="about">About these terms</h2>
+  <p>This website is run by {company.legalUS} and its group companies (“Codea”, “we”). By using it, you accept these terms. If you do not agree, please do not use the site.</p>
+
+  <h2 id="use">Using this website</h2>
+  <p>You may browse, read and share pages from this website for your own information and to evaluate our products and services. You must not misuse it, for example by trying to gain unauthorised access, interfering with how it works, or sending us unlawful or harmful content through our forms.</p>
+
+  <h2 id="content">Our content</h2>
+  <p>The text, design, illustrations, logos and other content on this website belong to Codea or the people who licensed them to us. Codea, Codea FR8, Codea Quiq and our other product names are our trade names. Client names and logos belong to their owners and appear with their permission. You may not copy or reuse our content for commercial purposes without our written permission.</p>
+
+  <h2 id="accuracy">Information on this site</h2>
+  <p>We work to keep this website accurate and up to date, but it is general information, not an offer or professional advice. Product screens shown on the site are illustrations with sample data. Features, availability and terms for any product or service are confirmed in a proposal or contract.</p>
+
+  <h2 id="links">Links to other sites</h2>
+  <p>We link to other websites for your convenience. We are not responsible for their content or how they handle your information.</p>
+
+  <h2 id="liability">Liability</h2>
+  <p>To the extent the law allows, we are not liable for any loss arising from your use of this website or reliance on its content. Nothing in these terms limits liability that cannot be limited by law.</p>
+
+  <h2 id="law">Governing law</h2>
+  <p>These terms are governed by the laws of the State of New York, United States, unless the law where you live requires otherwise. <Todo note="governing law and jurisdiction" /></p>
+
+  <h2 id="contact">Contact us</h2>
+  <p>Questions about these terms? Email <a href={`mailto:${company.email}`}>{company.email}</a>. See also our <a href="/privacy-policy/">privacy policy</a> and <a href="/cookie-policy/">cookie policy</a>.</p>
+</LegalPage>

@@ -31,7 +31,7 @@ const orgLd = {
   telephone: company.phone,
   address: { '@type': 'PostalAddress', streetAddress: '719 Carmans Road', addressLocality: 'Massapequa Park', addressRegion: 'NY', postalCode: '11762', addressCountry: 'US' },
   location: offices.map((o) => ({ '@type': 'Place', name: `${o.entity}, ${o.city}`, address: o.addr })),
-  areaServed: ['US', 'GB', 'AU', 'IN'],
+  areaServed: ['US', 'GB', 'IN', 'QA'],
 };
 ---
 <!doctype html>

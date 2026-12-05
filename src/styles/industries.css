@@ -16,6 +16,12 @@
   .in-screen figcaption { margin-top: 10px; font-size: 12.5px; color: var(--faint); text-align: right; }
 
   .in-sub { margin-bottom: 24px; }
+  /* automotive: hero photo and client logo row */
+  .in-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); }
+  .in-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .in-logos li { display: grid; place-items: center; min-height: 96px; padding: 16px; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--border); }
+  .in-logos img { max-width: 100%; height: auto; max-height: 56px; object-fit: contain; }
+  .in-note { margin-top: 16px; }
   .in-needs li { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--border); }
   .in-needs .ico { margin-bottom: 4px; }
   .in-needs b { font-size: 16px; }

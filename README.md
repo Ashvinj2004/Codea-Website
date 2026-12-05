@@ -38,10 +38,15 @@ can host it.
 | `/industries/` and 6 pages (`logistics/`, `manufacturing/`, `retail/`, `hospitality/`, `healthcare/`, `financial-services/`) | `src/pages/industries/` from `src/data/industries.ts` |
 | `/case-studies/` (with filters) and 9 case studies | `src/pages/case-studies/` from `src/data/cases.ts` |
 | `/contact/` | `src/pages/contact.astro`. Links can preselect a topic: `/contact/?topic=fr8` (`security`, `software`, `products`, `partnership`, `other`) |
+| `/solutions/fleet-management-software/`, `port-management-system/`, `supply-chain-management-software/`, `hrms-software/`, `office-automation-software/`, `pharmacy-management-software/` | One small file each in `src/pages/solutions/`, rendering `components/product/ProductPage.astro` from `src/data/products.ts` |
+| `/industries/automotive/` | `src/pages/industries/automotive.astro` |
+| `/insights/blog/` and 18 posts | `src/pages/insights/blog/` from the Markdown files in `src/content/blog/` (schema in `src/content.config.ts`) |
+| `/insights/news/` and 3 releases | `src/pages/insights/news/` from `src/data/news.ts` |
+| `/company/about/`, `leadership/`, `csr-diversity/`, `partners/`, `/careers/` | `src/pages/company/` and `src/pages/careers.astro` from `src/data/company.ts` |
+| `/privacy-policy/`, `/terms/`, `/cookie-policy/`, `404` | `src/pages/` with `components/LegalPage.astro` |
 
-**Still to build:** insights (blog and news), company pages (about, leadership, partners, CSR and diversity),
-careers, legal pages (privacy, cookies, terms), product pages for iFleet, PMIS and the Quiq apps, and the
-automotive industry page. Menus already link to their planned URLs.
+Every page in the menus is built. Pages still marked **TO CONFIRM** (leadership, careers openings, PMIS features,
+automotive projects, legal drafts) are listed in `CONTENT-TODO.md`.
 
 **Before launch:** a handler for the forms (they post to `/api/contact`, `/api/demo` and `/api/consultation` and
 currently only show the thank-you message), 301 redirects from every old URL (map in `CONTENT-TODO.md`),
@@ -55,7 +60,8 @@ src/
   layouts/Base.astro  The HTML shell: <head>, SEO tags, header, footer, skip link, Organization JSON-LD
   data/             All page content as typed TypeScript (edit copy here, not in components)
   components/       Shared building blocks (header, footer, hero, FAQ, section menu, enquiry form…)
-    home/ fr8/ module/ cyber/ services/ cases/   Sections used by one area of the site
+    home/ fr8/ module/ cyber/ services/ cases/ product/   Sections used by one area of the site
+  content/blog/     Blog posts as Markdown, one file per post
   styles/           global.css (design system) plus one stylesheet per area
   scripts/site.ts   The only client-side script: progressive enhancements
   assets/images/    Images used by pages; Astro converts them to WebP at build time

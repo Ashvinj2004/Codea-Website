@@ -32,6 +32,11 @@ case study or industry, add an entry to the data file.** No new page file is nee
 | Industries | `industries.ts` | `pages/industries/index.astro`, `[slug].astro` | (inline) | `industries.css` |
 | Case studies | `cases.ts` | `pages/case-studies/index.astro`, `[slug].astro` | `cases/*` | `cases.css` |
 | Contact | `site.ts` | `pages/contact.astro` | (inline) | `contact.css` |
+| Other products (iFleet, PMIS, Quiq…) | `products.ts` | `pages/solutions/<slug>.astro` | `product/ProductPage`, `module/*` | `products.css`, `fr8.css` |
+| Blog | `content/blog/*.md`, `blog.ts` | `pages/insights/blog/` | `PageHero` | `insights.css` |
+| News | `news.ts` | `pages/insights/news/` | `PageHero` | `insights.css` |
+| Company and careers | `company.ts` | `pages/company/*`, `pages/careers.astro` | `PageHero` | `company.css` |
+| Legal | (in the page) | `pages/privacy-policy.astro`, `terms.astro`, `cookie-policy.astro` | `LegalPage` | `insights.css` |
 
 ### Shared components (`src/components/`)
 
@@ -46,6 +51,8 @@ case study or industry, add an entry to the data file.** No new page file is nee
 | `AppScreen` | Draws a product screen from data (`Screen` type in `data/fr8.ts`). Always caption it "Illustrative example". |
 | `Icon` | Inline [Lucide](https://lucide.dev/icons/) icon by name, rendered at build time. An unknown name fails the build. |
 | `Todo` | A visible "TO CONFIRM" marker for unconfirmed content. None may remain at launch. |
+| `PageHero` | Light page header (breadcrumbs, eyebrow, h1, lead, buttons; slot for a photo on the right). |
+| `LegalPage` | Layout for the legal pages: header, last-updated line and an "On this page" list. |
 
 ## Common tasks
 
@@ -71,6 +78,16 @@ Layers are positioned in percent of the 1920 × 950 photo and animated in `src/s
 the top of `Hero.astro` describes each scene. To cut a new layer out of a photo, use `tools/cutout.py` (instructions
 inside). The slideshow and the testimonials both use `carousels()` in `site.ts` (`data-carousel`, `data-slide`,
 `data-carousel-*` attributes).
+
+**Write a blog post.** Add `src/content/blog/<slug>.md` with `title`, `description` (up to 170 characters),
+`date`, `tag` (one of the tags in `src/content.config.ts`) and `cover` (a relative path to an image in
+`src/assets/images/blog/`). Start the text at `##` headings; the "On this page" list is built from them. The post
+appears on the blog, in the homepage's latest articles and in related posts automatically.
+
+**Add a news release.** Add an entry at the top of `news` in `src/data/news.ts`, with its image in
+`src/assets/images/news/`.
+
+**Add a job opening.** Add it to `careers.openings` in `src/data/company.ts`.
 
 **Add an icon.** Use any Lucide name in kebab case: `<Icon name="shield-check" />`.
 

@@ -1,0 +1,81 @@
+---
+/**
+ * Automotive: /industries/automotive/. The old site has no automotive page, only client logos, so this page shows
+ * those clients and how Codea's services and products apply. TODO_CONFIRM: what Codea built for each automotive client.
+ */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Todo from '../../components/Todo.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CaseCta from '../../components/cases/CaseCta.astro';
+import { clients, img } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/cases.css';
+import '../../styles/industries.css';
+
+const names = ['Hyundai', 'Mitsubishi', 'Suzuki', 'CASE Construction', 'BAIC', 'Maxus', 'Ziebart'];
+const autoClients = names.map((n) => clients.find((c) => c.name === n)!).filter(Boolean);
+const contact = '/contact/?topic=software';
+
+const help = [
+  { icon: 'code', title: 'Custom software and integrations', text: 'Systems built around how your brand, dealers and service centres work, connected to the software you already run.', href: '/services/custom-software-development/' },
+  { icon: 'smartphone', title: 'Mobile apps', text: 'Apps for customers, sales teams and service staff, on iOS and Android.', href: '/services/mobile-app-development/' },
+  { icon: 'scan-eye', title: 'AI and computer vision', text: 'Machine learning and computer vision built into the products and processes you already have.', href: '/services/ai-development/' },
+  { icon: 'truck', title: 'Fleet management', text: 'Codea iFleet tracks vehicles, maintenance, parts and fuel for 10 or 10,000 assets.', href: '/solutions/fleet-management-software/' },
+  { icon: 'users', title: 'Dedicated engineering teams', text: 'Engineers who join your team and work your way, from one project to a long-term partnership.', href: '/services/staff-augmentation/' },
+  { icon: 'shield-check', title: 'Cybersecurity', text: 'Penetration testing and security assessments for connected apps, dealer portals and data.', href: '/services/cybersecurity/' },
+];
+---
+<Base title="Automotive software and engineering services" description="Codea builds custom software, mobile apps, AI and fleet management for automotive brands, dealers and service networks. Clients include Hyundai, Mitsubishi, Suzuki, CASE Construction, BAIC, Maxus and Ziebart.">
+  <section class="in-hero" aria-labelledby="in-title">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/' }, { label: 'Automotive', href: '/industries/automotive/' }]} />
+      <div class="in-hero-grid">
+        <div>
+          <span class="eyebrow">Industries · Automotive</span>
+          <h1 class="display" id="in-title">Software for automotive brands, dealers and service networks</h1>
+          <p class="lead">Hyundai, Mitsubishi, Suzuki, CASE Construction, BAIC, Maxus and Ziebart are among the automotive names Codea works with. Our engineering, AI and security teams build and protect the software behind their brands, dealers and service networks.</p>
+          <div class="btn-row">
+            <a class="btn btn-coral btn-lg" href={contact}>Talk to our team</a>
+            <a class="btn btn-secondary btn-lg" href="#help">How we help</a>
+          </div>
+        </div>
+        <figure class="in-screen in-photo">
+          <Image src={img('photos/automotive-dashboard.jpg')} alt="A modern car dashboard with a digital instrument display" width={720} widths={[480, 720]} sizes="(max-width: 1080px) 100vw, 560px" loading="eager" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight bg-surface" aria-labelledby="cl-title">
+    <div class="container">
+      <h2 class="h3 in-sub" id="cl-title">Automotive clients</h2>
+      <ul class="in-logos">
+        {autoClients.map((c) => <li><Image src={c.src} alt={c.name} height={56} /></li>)}
+      </ul>
+      <p class="in-note"><Todo note="what Codea built for these clients (dealer systems, service apps, websites, staff augmentation…)" /></p>
+    </div>
+  </section>
+
+  <section class="section" id="help" aria-labelledby="help-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How we help</span>
+        <h2 class="h2" id="help-title">Engineering, products and security for automotive businesses</h2>
+      </div>
+      <ul class="grid g-3">
+        {help.map((h) => (
+          <li class="reveal"><a class="card in-svc" href={h.href}><span class="ico ico-navy"><Icon name={h.icon} /></span><b>{h.title}</b><p>{h.text}</p><span class="link-arrow">Learn more<Icon name="arrow-right" /></span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CaseCta
+    title="Let's talk about your automotive business"
+    text="Tell us what you want to build or improve. We reply within one business day."
+    primary={{ label: 'Talk to our team', href: contact }}
+    secondary={{ label: 'All industries', href: '/industries/' }}
+  />
+</Base>

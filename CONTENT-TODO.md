@@ -76,9 +76,9 @@ The hub and six service pages use what the old site's security pages say. Please
 - [ ] The screens on these pages are illustrations, not client data. OK, or do you have real (anonymised) report samples?
 
 ### Industries
-- [ ] Automotive: the old site has no automotive content at all. What did Codea build for Hyundai, Mitsubishi, Suzuki,
-      CASE, BAIC, Maxus and Ziebart (dealer systems, service apps, websites, staff augmentation…)? The page isn't built
-      until we know; the menu and homepage link to `/industries/automotive/` meanwhile.
+- [ ] Automotive: the old site has no automotive content at all. The page (built 2026-12-05) shows the client logos and
+      how our services apply. What did Codea build for Hyundai, Mitsubishi, Suzuki, CASE, BAIC, Maxus and Ziebart
+      (dealer systems, service apps, websites, staff augmentation…)?
 - [ ] COFIS (financial services): the old site only has one line. Core banking is dropped (2026-12-05); the page now
       lists insurance, eWallet and audit management. Any detail on modules, clients or deployments?
 - [ ] Real screenshots of Quarto ERP, Quiq Retail, Codea Treat and the hospitality suite (the pages show illustrations)
@@ -110,9 +110,28 @@ Agreed 2026-12-04: use the old site's claims, keep the drafted steps for now, an
 - [x] Hero slideshow uses the old site's five homepage banners and captions (port, F1 car, retail kiosk, autonomous
       car, footballer) plus a cybersecurity slide. "AI support for a popular football agency" is the old site's claim.
 
-### Company
-- [ ] Leadership names, titles, photos and short bios
-- [ ] Current job openings
+### Company (pages built 2026-12-05 from the old site)
+- [ ] Leadership: the page shows the five names and titles from the May 2019 announcement (Jacob George, Bino Jose,
+      Jaison Jose, Deepthi Jose, Baby John), with initials instead of photos. Current names, titles, photos and short bios?
+- [ ] Careers: current openings, and an email address for applications (the page uses info@codeatech.com for now)
+- [ ] About: uses the old site's "600+ projects delivered" and the Spark Innovation Ecosystem (SIE Lab, Ignite
+      Accelerator, Co-creation Hub). Still accurate? The old site also said "Agile experts + ISO27001": is Codea
+      ISO 27001 certified? (Not used until confirmed.)
+- [ ] CSR: the Kerala community programmes, Codea Ambiental and "700 trees planted in 2017" are from the old site.
+      Anything newer to add?
+- [ ] Partners: the four programmes are from the old site. Still offered as described?
+
+### Products (pages built 2026-12-05)
+- [ ] Codea PMIS: the old PMIS page is gone, so the page has only the homepage's one-line description. Modules and features?
+- [ ] iFleet, Quiq SCM, HRMS, Office and Pharma pages use the old product pages' feature lists. Anything to add or remove?
+
+### Insights
+- [x] The 18 old blog posts and 3 news releases are moved over (old phone numbers removed from the posts)
+- [ ] Newer news (events, exhibitions, client wins) to add?
+
+### Legal (drafts, 2026-12-05)
+- [ ] Privacy policy, terms of use and cookie policy are drafts written from how the site works (forms only, no
+      cookies or analytics). They need Codea's review, and the terms need the governing law confirmed (draft: New York).
 
 ### Technical
 - [ ] Hosting stack on Codea's server (Apache, Nginx or IIS? PHP or Node available?). Needed for the
@@ -137,4 +156,15 @@ Agreed 2026-12-04: use the old site's claims, keep the drafted steps for now, an
       `devops` → `/services/devops/`, `software-testing-services` → `/services/software-testing/`,
       `software-application-maintenance` → `/services/application-maintenance/`, `staff-augmentation` → `/services/staff-augmentation/`,
       `more-services`, `adobe-marketing-suite`, `digital-transformation(.php)` → `/services/` (redirects don't carry `#`
-      sections in every server; check once the hosting stack is known)
+      sections in every server; check once the hosting stack is known).
+      Products: `fleet-management-softwares` → `/solutions/fleet-management-software/`, `codea-pmis` → `/solutions/port-management-system/`,
+      `quiq-scm` → `/solutions/supply-chain-management-software/`, `quiq-hrms` → `/solutions/hrms-software/`,
+      `quiq-office` → `/solutions/office-automation-software/`, `quiq-pharma` → `/solutions/pharmacy-management-software/`,
+      `more-solutions` → `/industries/`.
+      Company: `perspective`, `innovation` → `/company/about/`, `csr-initiatives`, `diversity` → `/company/csr-diversity/`,
+      `partners(.php)` and the four `*-partners-form.php` / `certified-consultants-form.php` → `/company/partners/`,
+      `careers.php`, `job-details.php` → `/careers/`.
+      Insights: `blog.php` → `/insights/blog/`; each `blog-<name>.php` → `/insights/blog/<slug>/` (each post's `oldUrl`
+      in `src/content/blog/` gives the pair); `codea-news.php` → `/insights/news/`, `event-details-01` →
+      `/insights/news/ncfs-digital-transformation/`, `event-details-02` → `/insights/news/triune-hospitality-middle-east/`,
+      `event-details-03` → `/insights/news/leadership-appointments-2019/`. `contact-us(.php)`, `contact.php`, `get-in-touch-form` → `/contact/`.

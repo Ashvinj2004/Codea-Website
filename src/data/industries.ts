@@ -2,7 +2,8 @@
  * Industry pages: /industries/ and /industries/<slug>/.
  * Facts come from the old site: quarto-erp, codea-oxive, quiq-scm, retail-erp-software-solutions, quiq-pharma,
  * hospitality-management-pos-softwares, codea-treat, fleet-management-softwares, case-study-smart-safe (Smart Audit),
- * the COFIS menu blurb and the FR8 pages. Automotive is not built yet: the old site has no content for it.
+ * the COFIS menu blurb and the FR8 pages. Automotive has its own page (pages/industries/automotive.astro): the old
+ * site has no content for it beyond client logos.
  * The screens are illustrations, not client data.
  */
 import type { Screen } from './fr8';

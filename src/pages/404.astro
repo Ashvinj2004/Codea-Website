@@ -1,0 +1,38 @@
+---
+/** Page not found. The server must send this page with a 404 status for unknown URLs (see README, hosting). */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/company.css';
+
+const links = [
+  { icon: 'ship', title: 'Codea FR8', text: 'The logistics ERP', href: '/solutions/logistics-erp/' },
+  { icon: 'code', title: 'Software services', text: 'Build, modernise and support', href: '/services/' },
+  { icon: 'shield-check', title: 'Cybersecurity', text: 'Testing, SOC and compliance', href: '/services/cybersecurity/' },
+  { icon: 'layout-grid', title: 'Industries', text: 'Software for your industry', href: '/industries/' },
+  { icon: 'book-open', title: 'Blog', text: 'Articles and guides', href: '/insights/blog/' },
+  { icon: 'mail', title: 'Contact', text: 'Talk to our team', href: '/contact/' },
+];
+---
+<Base title="Page not found | Codea Technologies" description="The page you were looking for could not be found.">
+  <section class="page-hero nf" aria-labelledby="nf-title">
+    <div class="container">
+      <span class="eyebrow">Error 404</span>
+      <h1 class="display" id="nf-title">We couldn't find that page</h1>
+      <p class="lead">We have rebuilt our website, so some old addresses have moved. Search the site, or start from one of the pages below.</p>
+      <div class="btn-row">
+        <button class="btn btn-coral btn-lg" type="button" data-search-open><Icon name="search" />Search the site</button>
+        <a class="btn btn-secondary btn-lg" href="/">Go to the homepage</a>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight" aria-labelledby="nf-links">
+    <div class="container">
+      <h2 class="h3 co-sub" id="nf-links">Popular pages</h2>
+      <ul class="grid g-3">
+        {links.map((l) => (
+          <li><a class="card co-place nf-link" href={l.href}><span class="ico ico-navy"><Icon name={l.icon} /></span><div><b>{l.title}</b><p>{l.text}</p></div></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
