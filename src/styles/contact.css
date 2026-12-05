@@ -45,6 +45,14 @@
 
   /* offices */
   #offices .office-city { margin: 0; }
+  /* office cards with a landmark photo down the left (photos from the old contact page) */
+  .ct-office { flex-direction: row; gap: 0; padding: 0; overflow: hidden; transition: border-color .25s, box-shadow .25s, translate .25s var(--ease); }
+  .ct-office:hover { border-color: var(--navy); box-shadow: var(--shadow); translate: 0 -3px; }
+  .ct-office-photo { flex: none; width: 112px; height: auto; min-height: 100%; object-fit: cover; transition: scale .6s var(--ease); }
+  .ct-office:hover .ct-office-photo { scale: 1.05; }
+  .ct-office-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 22px; }
+  @media (max-width: 1080px) { #offices .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .ct-office-photo { width: 84px; } .ct-office-body { padding: 18px; } }
   .ct-office-links { display: grid; gap: 6px; margin-top: auto; padding-top: 4px; }
   .ct-office-links a { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
   .ct-office-links .icon { width: 16px; height: 16px; }

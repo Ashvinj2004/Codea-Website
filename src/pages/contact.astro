@@ -1,9 +1,10 @@
 ---
 /** Contact page: /contact/. Links can preselect a topic with ?topic=fr8|security|software|products|partnership|other. */
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { company, offices } from '../data/site';
+import { company, offices, img } from '../data/site';
 import '../styles/contact.css';
 
 const topics = [
@@ -138,7 +139,9 @@ const ld = {
       </div>
       <ul class="grid g-3">
         {offices.map((o) => (
-          <li class="office" data-tz={o.tz}>
+          <li class="office ct-office" data-tz={o.tz}>
+            <Image class="ct-office-photo" src={img(o.photo)} alt={o.photoAlt} width={240} widths={[160, 240]} sizes="120px" />
+            <div class="ct-office-body">
             <div class="office-top">
               <div><h3 class="office-city">{o.city}</h3><div class="office-country">{o.country}</div></div>
               <span class="office-state" data-state aria-live="off"></span>
@@ -151,6 +154,7 @@ const ld = {
               <a href={maps(o)} target="_blank" rel="noopener">
                 <Icon name="map-pin" />Get directions<span class="sr-only"> to the {o.city} office (opens Google Maps in a new tab)</span>
               </a>
+            </div>
             </div>
           </li>
         ))}

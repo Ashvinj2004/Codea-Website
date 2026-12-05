@@ -145,10 +145,11 @@ export const menus: Menu[] = [
   },
 ];
 
+/** Offices. `photo` (a landmark, from the old contact page) shows on the contact page's office cards. */
 export const offices = [
-  { city: 'New York', country: 'United States', tz: 'America/New_York', entity: 'Codea Technologies Inc.', role: 'Head office', addr: '719 Carmans Road, Massapequa Park, NY 11762', phone: '+1 213 322 0400' },
-  { city: 'London', country: 'United Kingdom', tz: 'Europe/London', entity: 'Codea Solutions Ltd.', role: '', addr: '64 Park Hill Road, Wallington, London SM6 0RZ', phone: '+44 784 344 6587' },
-  { city: 'Kochi', country: 'India', tz: 'Asia/Kolkata', entity: 'Codea Technologies Pvt. Ltd.', role: 'Delivery hub', addr: '2nd Floor, Athulya, Infopark, Kochi, Kerala', phone: '+91 8921 468923' },
+  { city: 'New York', country: 'United States', tz: 'America/New_York', entity: 'Codea Technologies Inc.', role: 'Head office', addr: '719 Carmans Road, Massapequa Park, NY 11762', phone: '+1 213 322 0400', photo: 'photos/office-new-york.jpg', photoAlt: 'The Statue of Liberty with the Manhattan skyline' },
+  { city: 'London', country: 'United Kingdom', tz: 'Europe/London', entity: 'Codea Solutions Ltd.', role: '', addr: '64 Park Hill Road, Wallington, London SM6 0RZ', phone: '+44 784 344 6587', photo: 'photos/office-london.jpg', photoAlt: 'Big Ben in London' },
+  { city: 'Kochi', country: 'India', tz: 'Asia/Kolkata', entity: 'Codea Technologies Pvt. Ltd.', role: 'Delivery hub', addr: '2nd Floor, Athulya, Infopark, Kochi, Kerala', phone: '+91 8921 468923', photo: 'photos/office-india.jpg', photoAlt: 'India Gate at dusk' },
 ];
 
 const C = (f: string) => img('clients/' + f);
