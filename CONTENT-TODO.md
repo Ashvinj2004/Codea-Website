@@ -42,7 +42,11 @@ anything unconfirmed is either left out or marked in the code with `TODO_CONFIRM
 - [ ] Nova CFS logo file (the old site only has a port photo)
 - [ ] A logistics client testimonial
 - [ ] Real figures for case studies (time saved, volumes, error reduction). The 9 case studies use only what the old
-      pages said, so their "Results" sections have no numbers yet. Even one figure per case study would help.
+      pages said. Two old-site figures are used (2026-12-05): travel platform "integration success 100% vs 55% and 60%
+      in other markets", and industrial maintenance "up to 65% less unplanned downtime" (the client's claim for its
+      product). Still accurate? The other seven have no numbers yet; even one figure per case study would help.
+- [ ] Contract catering: the old page's facts block (facility management, New York, 15 people, March 2019 – present)
+      and technologies looked copied from the industrial maintenance study, so they are not shown. Real facts?
 - [ ] OK to keep naming Nova CFS, KSPPL, WGA Logistics, HyGreen and Triune? (The old site named them; the other four stay anonymous.)
 - [ ] Two old case studies were left out: "AI-driven recruitment software" (its link opened the language-app story, so
       there is no text for it) and the e-wallet page (no readable text). Send details if you want them back.
