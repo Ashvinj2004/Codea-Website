@@ -26,7 +26,9 @@ export type Block =
   | { kind: 'features'; id: string; nav: string; eyebrow: string; title: string; lead?: string; surface?: boolean; rows: FeatureRow[] }
   | { kind: 'venn'; id: string; nav: string; eyebrow: string; title: string; lead?: string; surface?: boolean; venn: Venn }
   | { kind: 'tiers'; id: string; nav: string; eyebrow: string; title: string; lead?: string; surface?: boolean; tiers: Tier[] }
-  | { kind: 'compare'; id: string; nav: string; eyebrow: string; title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; surface?: boolean };
+  | { kind: 'compare'; id: string; nav: string; eyebrow: string; title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; surface?: boolean;
+      /** optional photo card per column, shown above the table; hovering one highlights its column */
+      models?: { photo: string; alt: string; text: string }[] };
 
 /**
  * An animated two-system sync diagram (components/services/SyncDiagram.astro): data flows between two systems along
@@ -1152,6 +1154,12 @@ export const services: SoftwareService[] = [
         title: 'Staff augmentation compared with other models',
         lead: 'Each model suits a different situation. Here is how they differ.',
         cols: ['Staff augmentation', 'Managed services', 'Your own R&D center'],
+        // photos and descriptions from the old page's model tabs
+        models: [
+          { photo: 'services/staff-team.jpg', alt: 'A smiling team of colleagues gathered together', text: 'You choose the engineers, fill short-term gaps and manage them your way. We take care of employment and administration, so you can focus on the core work.' },
+          { photo: 'services/staff-managed.jpg', alt: 'Two developers reviewing code across several monitors', text: 'A provider takes over whole IT functions and makes the day-to-day decisions, within the framework your business sets.' },
+          { photo: 'services/staff-rd.jpg', alt: 'A developer working on a laptop with code on screen', text: 'You open your own center abroad: you study the country’s legal system and culture, carry the risk yourself and need at least ten professionals to start.' },
+        ],
         rows: [
           { label: 'Who manages the work', cells: ['You, with your methods', 'The provider, within your framework', 'You'] },
           { label: 'Who handles hiring and admin', cells: ['Codea', 'The provider', 'You, including local law and culture'] },

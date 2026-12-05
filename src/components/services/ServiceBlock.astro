@@ -2,7 +2,7 @@
 /**
  * One optional section of a service page (see Block in services.ts): grouped lists (optionally with an architecture
  * pipeline and a sensor grid), cards (optionally with a sync diagram, or migration paths in place of the cards) or a
- * comparison table, a tiered model (staircase), alternating photo-and-text rows, or a three-circle diagram.
+ * comparison table (optionally with a photo card per column), a tiered model (staircase), alternating photo-and-text rows, or a three-circle diagram.
  */
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
@@ -78,17 +78,31 @@ const titleId = `${b.id}-title`;
 
     {b.kind === 'tiers' && <TiersDiagram tiers={b.tiers} id={b.id} label={b.title} />}
 
+    {b.kind === 'compare' && b.models && (
+      <ul class="sv-models">
+        {b.models.map((m, i) => (
+          <li class="sv-model reveal" data-k={i}>
+            <div class="sv-model-photo"><Image src={img(m.photo)} alt={m.alt} width={560} widths={[400, 560]} sizes="(max-width: 760px) 100vw, 380px" /></div>
+            <div class="sv-model-text">
+              <h3 class="h4">{b.cols[i]}</h3>
+              <p>{m.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+
     {b.kind === 'compare' && (
       <div class="sv-compare-wrap">
         <table class="sv-compare">
           <thead>
-            <tr><td></td>{b.cols.map((c, i) => <th scope="col" class:list={{ 'is-us': i === 0 }}>{c}</th>)}</tr>
+            <tr><td></td>{b.cols.map((c, i) => <th scope="col" data-k={i} class:list={{ 'is-us': i === 0 }}>{c}</th>)}</tr>
           </thead>
           <tbody>
             {b.rows.map((r) => (
               <tr>
                 <th scope="row">{r.label}</th>
-                {r.cells.map((c, i) => <td class:list={{ 'is-us': i === 0 }} data-label={b.cols[i]}>{c}</td>)}
+                {r.cells.map((c, i) => <td data-k={i} class:list={{ 'is-us': i === 0 }} data-label={b.cols[i]}>{c}</td>)}
               </tr>
             ))}
           </tbody>
