@@ -61,6 +61,13 @@ export type SoftwareService = {
   benefits?: { title: string; items: string[] };
   /** Case study slugs from cases.ts. */
   cases: string[];
+  /**
+   * Full-screen scroll story that replaces the "What we do" cards (components/services/ScrollStory.astro).
+   * `photo` is a path under src/assets/images/.
+   */
+  story?: { chapters: { title: string; text: string; points?: string[]; photo: string; alt: string; link?: { label: string; href: string } }[] };
+  /** A proof band with a counter and the client logo strip (components/services/ClientsBand.astro). */
+  proof?: { value: number; suffix: string; label: string; text: string };
   /** Short client stories without a full case study (from the old service pages). */
   clients?: { name: string; text: string; quote?: { text: string; by: string; source?: { label: string; href: string } } }[];
   /** Related service slugs ('cybersecurity' links to the security hub). */
@@ -180,6 +187,26 @@ export const services: SoftwareService[] = [
       items: ['Fits your process instead of forcing workarounds', 'One system in place of disconnected apps and spreadsheets', 'You own the roadmap and decide what comes next', 'Scales and connects to other software as you grow'],
     },
     cases: ['hygreen', 'wga-logistics', 'industrial-maintenance'],
+    // the old software-development page's "Our enterprise software solutions", as a full-screen scroll story
+    story: {
+      chapters: [
+        { title: 'Custom enterprise software', photo: 'photos/engineering-team.jpg', alt: 'Two engineers reviewing code on a large monitor',
+          text: `Since ${FOUNDED_YEAR} we have turned clients’ business ideas into web applications that meet their requirements and support their strategy, for practically any industry.`,
+          points: ['Enterprise applications', 'Business intelligence and dashboards', 'Data visualization tools', 'Custom logistics software'] },
+        { title: 'One system instead of many', photo: 'photos/story-integration.jpg', alt: 'A laptop and a tablet showing connected business dashboards',
+          text: 'Want one central system to do what you now handle with several systems linked by APIs or devices, or an entirely new system? We help you decide, starting with a requirements definition of what each system does today.',
+          points: ['Requirements definition', 'APIs and system integration', 'Connected devices (IoT)'],
+          link: { label: 'Enterprise integration', href: '/services/enterprise-application-development/' } },
+        { title: 'Migration without the disruption', photo: 'photos/story-cloud.jpg', alt: 'A network of connected devices around a cloud',
+          text: 'We migrate your applications to a standards-based environment while keeping disruption to the business to a minimum.',
+          link: { label: 'Application modernization', href: '/services/application-modernization/' } },
+        { title: 'Re-platforming', photo: 'photos/story-dashboard.jpg', alt: 'A modern analytics dashboard on a laptop',
+          text: 'We move your applications to newer, less expensive and more efficient technology platforms, so they cost less to run and are easier to change.',
+          link: { label: 'Cloud consulting', href: '/services/cloud-consulting/' } },
+      ],
+    },
+    // the old software-development page's "500 Loyal Clients" counter
+    proof: { value: 500, suffix: '+', label: 'Loyal clients', text: 'Over a decade of software solutions for global brands and growing businesses.' },
     // from the old software-development page's "Client Success" block; the Chainbooks quote is a verified GoodFirms review
     clients: [
       { name: 'Chainbooks', text: 'A social network where authors of every level write short books together, one chapter at a time. Codea has built and updated its websites for years.',

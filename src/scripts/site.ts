@@ -228,6 +228,43 @@ function caseFilter() {
   $('[data-case-reset]', root)?.addEventListener('click', () => { state.industry = ''; state.services = ''; apply(); });
 }
 
+/* ---------- full-screen scroll story (services/ScrollStory.astro): which chapter is on screen ---------- */
+function scrollStory() {
+  $$('[data-story]').forEach((root) => {
+    const track = $('.sv-story-track', root);
+    if (!track) return;
+    const n = Number(getComputedStyle(root).getPropertyValue('--n')) || 1;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = track.getBoundingClientRect();
+      const scrollable = r.height - innerHeight; // how far the stage stays pinned
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, scrollable)));
+      const i = Math.min(n - 1, Math.floor(p * n));
+      if (root.dataset.active !== String(i)) {
+        root.dataset.active = String(i);
+        $$<HTMLElement>('[data-i]', root).forEach((el) => el.classList.toggle('is-on', el.dataset.i === String(i)));
+        $$<HTMLElement>('[data-story-go]', root).forEach((b) => b.dataset.storyGo === String(i) ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+      }
+      root.style.setProperty('--progress', p.toFixed(4));
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', update);
+    update();
+    // the side index scrolls to the middle of that chapter's stretch
+    const go = (i: number, smooth = true) => {
+      const top = track.getBoundingClientRect().top + scrollY;
+      const scrollable = track.offsetHeight - innerHeight;
+      window.scrollTo({ top: top + scrollable * ((i + 0.5) / n), behavior: smooth && !reduceMotion() ? 'smooth' : 'auto' });
+    };
+    $$<HTMLButtonElement>('[data-story-go]', root).forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.storyGo))));
+    // keyboard users tabbing to a link in a chapter that isn't showing: bring that chapter on screen
+    $$<HTMLElement>('.sv-story-copy', root).forEach((c) => c.addEventListener('focusin', () => {
+      if (!c.classList.contains('is-on')) go(Number(c.dataset.i), false);
+    }));
+  });
+}
+
 /* ---------- blog index: filter articles by topic ---------- */
 function postFilter() {
   const root = $('[data-post-filter]');
@@ -423,4 +460,5 @@ topicFromUrl();
 caseFilter();
 postFilter();
 tocSpy();
+scrollStory();
 forms();

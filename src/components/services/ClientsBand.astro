@@ -1,0 +1,26 @@
+---
+/** Proof band on a service page: a counter (e.g. 500+ loyal clients) beside the scrolling client logo strip. */
+import { Image } from 'astro:assets';
+import { clients } from '../../data/site';
+import type { SoftwareService } from '../../data/services';
+
+interface Props { proof: NonNullable<SoftwareService['proof']> }
+const { proof } = Astro.props;
+const names = clients.map((c) => c.name).join(', ');
+---
+<section class="section-tight sv-proof" aria-label={`${proof.value}${proof.suffix} ${proof.label.toLowerCase()}`}>
+  <div class="container sv-proof-inner">
+    <div class="sv-proof-stat">
+      <div class="stat-num" data-count={proof.value} data-suffix={proof.suffix}>{proof.value}{proof.suffix}</div>
+      <b>{proof.label}</b>
+      <p>{proof.text}</p>
+    </div>
+    <div class="logo-marquee sv-proof-logos">
+      <ul class="logo-track">
+        {clients.map((c) => <li><Image src={c.src} alt={c.name} height={88} /></li>)}
+        {clients.map((c) => <li aria-hidden="true"><Image src={c.src} alt="" height={88} /></li>)}
+      </ul>
+    </div>
+    <p class="sr-only">Clients include {names}.</p>
+  </div>
+</section>

@@ -9,6 +9,8 @@ import ServiceHero from '../../components/ServiceHero.astro';
 import EngagementModels from '../../components/EngagementModels.astro';
 import CaseCard from '../../components/cases/CaseCard.astro';
 import ServiceBlock from '../../components/services/ServiceBlock.astro';
+import ScrollStory from '../../components/services/ScrollStory.astro';
+import ClientsBand from '../../components/services/ClientsBand.astro';
 import RelatedServices from '../../components/services/RelatedServices.astro';
 import ServiceContact from '../../components/services/ServiceContact.astro';
 import { services, groups, models, type SoftwareService } from '../../data/services';
@@ -85,24 +87,30 @@ const offerCols = s.offer.items.length % 3 === 0 ? 'g-3' : 'g-4';
     </div>
   </section>
 
-  <section class="section" id="offer" aria-labelledby="offer-title">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">What we do</span>
-        <h2 class="h2" id="offer-title">{s.offer.title === 'What we do' ? `${s.name}, end to end` : s.offer.title}</h2>
-        <p class="lead">{s.offer.lead}</p>
+  {s.story ? (
+    <ScrollStory story={s.story} title={s.offer.title === 'What we do' ? `${s.name}, end to end` : s.offer.title} lead={s.offer.lead} />
+  ) : (
+    <section class="section" id="offer" aria-labelledby="offer-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What we do</span>
+          <h2 class="h2" id="offer-title">{s.offer.title === 'What we do' ? `${s.name}, end to end` : s.offer.title}</h2>
+          <p class="lead">{s.offer.lead}</p>
+        </div>
+        <ul class:list={['grid', offerCols, 'cy-scope']}>
+          {s.offer.items.map((it) => (
+            <li class="card reveal">
+              <span class="ico ico-navy"><Icon name={it.icon} /></span>
+              <h3 class="h4">{it.title}</h3>
+              <p>{it.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul class:list={['grid', offerCols, 'cy-scope']}>
-        {s.offer.items.map((it) => (
-          <li class="card reveal">
-            <span class="ico ico-navy"><Icon name={it.icon} /></span>
-            <h3 class="h4">{it.title}</h3>
-            <p>{it.text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+    </section>
+  )}
+
+  {s.proof && <ClientsBand proof={s.proof} />}
 
   <section class="section fr8-navy" id="process" aria-labelledby="process-title">
     <div class="container">
