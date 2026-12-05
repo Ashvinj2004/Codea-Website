@@ -3,6 +3,8 @@
   .co-sub { margin-bottom: 24px; }
   .co-hero-photo { margin: 0; }
   .co-hero-photo img { width: 100%; height: auto; aspect-ratio: 1; max-height: 440px; object-fit: cover; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); }
+  /* keep faces in frame when the photo is cropped to a wide strip on smaller screens */
+  .co-hero-photo .co-photo-faces { object-position: 50% 28%; }
 
   /* icon cards that link somewhere (what we do, more about Codea, careers) */
   .co-pillar { display: flex; flex-direction: column; gap: 10px; height: 100%; }

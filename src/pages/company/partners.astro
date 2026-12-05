@@ -1,12 +1,12 @@
 ---
-/** Partners: /company/partners/. The four partner programmes from the old site's Partners page. */
+/** Partners: /company/partners/. The four partner programmes and photos from the old site's Partners page. */
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import PageHero from '../../components/PageHero.astro';
 import CaseCta from '../../components/cases/CaseCta.astro';
 import { partnerPrograms, partnerBenefits } from '../../data/company';
-import { FOUNDED_YEAR } from '../../data/site';
+import { FOUNDED_YEAR, img } from '../../data/site';
 import '../../styles/home.css';
 import '../../styles/cases.css';
 import '../../styles/company.css';
@@ -21,7 +21,11 @@ const contact = '/contact/?topic=partnership';
     lead={`Since ${FOUNDED_YEAR}, we have worked with partners to build profitable businesses across the globe. Our partners sell, implement and extend Codea software, and help shape what we build next.`}
     primary={{ label: 'Become a partner', href: contact }}
     secondary={{ label: 'See the programmes', href: '#programmes' }}
-  />
+  >
+    <figure class="co-hero-photo">
+      <Image class="co-photo-faces" src={img('company/partner-handshake.jpg')} alt="Two business partners shaking hands and smiling" width={545} widths={[400, 545]} sizes="(max-width: 1080px) 100vw, 480px" loading="eager" />
+    </figure>
+  </PageHero>
 
   <section class="section-tight bg-surface" aria-labelledby="ben-title">
     <div class="container">
