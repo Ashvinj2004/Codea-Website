@@ -3,10 +3,32 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { menus, company } from '../data/site';
+import { services as cyberServices } from '../data/cyber';
+import { cases } from '../data/cases';
+import { news, newsUrl } from '../data/news';
+import { allPosts, postUrl } from '../data/blog';
 
 interface Props { cta?: { label: string; href: string } }
 const { cta = { label: 'Book a consultation', href: '/contact/' } } = Astro.props;
 const tel = company.phone.replace(/\s/g, '');
+
+// Site search index: every menu item, plus the pages menus don't list (security services, case studies,
+// blog posts, news, company pages). Deduplicated by URL; `g` groups the results.
+type Hit = { t: string; d: string; g: string; href: string };
+const posts = await allPosts();
+const searchIndex: Hit[] = [
+  ...menus.flatMap((m) => m.groups.flatMap((g) => g.items.map((i) => ({ t: i.label, d: i.desc ?? '', g: m.label, href: i.href })))),
+  ...cyberServices.map((x) => ({ t: x.name, d: x.summary, g: 'Cybersecurity', href: `/services/cybersecurity/${x.slug}/` })),
+  ...cases.map((c) => ({ t: c.title, d: `${c.client}. ${c.text}`, g: 'Case studies', href: `/case-studies/${c.slug}/` })),
+  ...posts.map((p) => ({ t: p.data.title, d: p.data.description, g: 'Blog', href: postUrl(p) })),
+  ...news.map((n) => ({ t: n.title, d: n.summary, g: 'News', href: newsUrl(n) })),
+  { t: 'About Codea', d: 'Our story, culture and the Spark Innovation Ecosystem', g: 'Company', href: '/company/about/' },
+  { t: 'Leadership', d: 'The team behind Codea', g: 'Company', href: '/company/leadership/' },
+  { t: 'CSR & diversity', d: 'Community programmes, Codea Ambiental and inclusion', g: 'Company', href: '/company/csr-diversity/' },
+  { t: 'Partners', d: 'Strategic, business and development partner programmes', g: 'Company', href: '/company/partners/' },
+  { t: 'Careers', d: 'Work with us', g: 'Company', href: '/careers/' },
+  { t: 'Contact', d: 'Offices in New York, London and Kochi', g: 'Company', href: '/contact/' },
+].filter((h, i, all) => all.findIndex((x) => x.href === h.href) === i);
 ---
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -103,12 +125,10 @@ const tel = company.phone.replace(/\s/g, '');
 <dialog class="search" aria-label="Search the site" data-search>
   <div class="search-input">
     <Icon name="search" />
-    <input type="search" placeholder="Search solutions, industries and services" aria-label="Search" data-search-input autocomplete="off" />
+    <input type="search" placeholder="Search services, products, case studies and articles" aria-label="Search" data-search-input autocomplete="off" />
     <button class="icon-btn" type="button" aria-label="Close search" data-search-close><Icon name="x" /></button>
   </div>
   <div class="search-list" role="listbox" data-search-list></div>
 </dialog>
 
-<script type="application/json" id="search-index" set:html={JSON.stringify(
-  menus.flatMap((m) => m.groups.flatMap((g) => g.items.map((i) => ({ t: i.label, d: i.desc ?? '', g: m.label, href: i.href }))))
-)} />
+<script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex)} />

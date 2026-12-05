@@ -10,6 +10,7 @@ site, to be self-hosted on Codea's own server.
 - [Contributing guide](CONTRIBUTING.md): how the code is organized, how to add or edit a page, conventions
 - [Accessibility guide](ACCESSIBILITY.md): what the site does for accessibility and the checklist for new work
 - [Content checklist](CONTENT-TODO.md): facts, assets and decisions still needed from Codea, plus the redirect map
+- [Testing](TESTING.md): accessibility, keyboard, speed and browser checks, results and how to re-run them
 
 ## Quick start
 

@@ -195,7 +195,7 @@
   /* mock-up UI bits used in the tour */
   .ui-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .ui-form div { background: #fff; border: 1px solid #E2E7EE; border-radius: 7px; padding: 8px 10px; }
-  .ui-form dt { font-size: 10.5px; color: #8A95A5; }
+  .ui-form dt { font-size: 10.5px; color: var(--faint); }
   .ui-form dd { font-size: 12.5px; font-weight: 600; margin-top: 1px; }
   .ui-actions { display: flex; justify-content: flex-end; gap: 8px; }
   .ui-btn { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 6px; font-size: 11.5px; font-weight: 700; background: #fff; box-shadow: inset 0 0 0 1px #D7DCE4; }
@@ -204,7 +204,7 @@
   .ui-doc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 2px solid var(--navy); }
   .ui-doc-head b { font-size: 13px; letter-spacing: .06em; }
   .ui-doc dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
-  .ui-doc dt { font-size: 10.5px; color: #8A95A5; }
+  .ui-doc dt { font-size: 10.5px; color: var(--faint); }
   .ui-doc dd { font-size: 12px; font-weight: 600; }
   .ui-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .ui-timeline li { position: relative; padding: 0 0 10px 22px; }
@@ -213,7 +213,7 @@
   .ui-timeline li[data-done]::before { background: var(--ok); box-shadow: none; }
   .ui-timeline li[data-now]::before { background: var(--cyan); box-shadow: 0 0 0 4px rgb(4 173 206 / .2); }
   .ui-timeline b { display: block; font-size: 12px; }
-  .ui-timeline span { font-size: 11px; color: #8A95A5; }
+  .ui-timeline span { font-size: 11px; color: var(--faint); }
   .tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
   .ui-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; padding-top: 10px; border-top: 2px solid #EEF1F5; font-size: 12px; }
   .ui-total b { font-size: 16px; }
@@ -416,6 +416,10 @@
   .wf-n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--cyan); color: #04252D; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
   .wf b { color: #fff; font-size: 16.5px; }
   .wf b + span { color: var(--on-navy-faint); font-size: 14px; line-height: 1.45; }
+  /* step cards over a band photo get a darker glass and lighter text, so small text stays at 4.5:1+ */
+  .fr8-navy:has(> .wf-bg) .wf li { background: rgb(8 20 42 / .62); border-color: rgb(255 255 255 / .14); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .fr8-navy:has(> .wf-bg) .wf b + span { color: var(--on-navy-muted); }
+  .fr8-navy:has(> .wf-bg) .lead { color: #D3DCE8; }
   /* "How it works" steps come alive under the pointer: when it moves over the row the steps light up one after
      another (--i is each step's position), and the step under the pointer lifts and glows.
      The sweep runs on ::before and the lift uses transform, because the steps' own animation and translate belong

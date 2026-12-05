@@ -12,5 +12,8 @@ export default defineConfig({
   // Keep the classic HTML-aware compression instead.
   compressHTML: true,
   integrations: [sitemap()],
+  // Build CSS for Safari 16+, Firefox 115+ and Chrome/Edge 110+, so needed prefixes (e.g. -webkit-backdrop-filter
+  // for Safari 16/17) are added automatically. The site was checked against these versions (see TESTING.md).
+  vite: { build: { cssTarget: ['safari16', 'ios16', 'firefox115', 'chrome110', 'edge110'] } },
   devToolbar: { enabled: false },
 });

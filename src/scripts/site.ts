@@ -404,7 +404,11 @@ function carousels() {
         // a slide's video plays from the start while the slide is visible, then holds its last frame
         const video = $<HTMLVideoElement>('video[data-slide-video]', s);
         if (video) {
-          if (on && !reduceMotion()) { video.currentTime = 0; video.play().catch(() => {}); }
+          // the video downloads only when its slide is shown (preload="none"), and not at all on phones or with
+          // data saver on: the poster image stays instead (the file is ~8.5 MB until the compressed version arrives)
+          const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+          const phone = matchMedia('(max-width: 760px)').matches;
+          if (on && !reduceMotion() && !saveData && !phone) { video.currentTime = 0; video.play().catch(() => {}); }
           else video.pause();
         }
       });

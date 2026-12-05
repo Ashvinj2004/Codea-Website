@@ -251,7 +251,7 @@
   .sv-tier-ico { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border-radius: 50%; background: #fff; color: var(--navy); }
   .sv-tier-ico .icon { width: 20px; height: 20px; }
   .sv-tier[aria-selected="true"] .sv-tier-ico { background: rgb(255 255 255 / .12); color: var(--on-navy-accent); }
-  .sv-tier-n { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--faint); }
+  .sv-tier-n { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--muted); }
   .sv-tier[aria-selected="true"] .sv-tier-n { color: var(--on-navy-muted); }
   .sv-tier-bar b { font-size: clamp(17px, 1.6vw, 21px); }
   /* the steps rise in, one after another, as the section scrolls into view */
