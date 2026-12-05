@@ -1,0 +1,33 @@
+---
+/**
+ * Animated architecture pipeline (used for the IoT architecture on /services/enterprise-application-development/).
+ * Stages run left to right with data pulsing along the connectors; a shared layer sits underneath. The stages work as
+ * tabs (tabs() in site.ts): they cycle while in view, stop when the visitor picks one, and the panel says what happens
+ * at that stage. On narrow screens the stages wrap into a grid. No movement with reduced motion.
+ */
+import Icon from '../Icon.astro';
+import type { Pipeline } from '../../data/services';
+
+interface Props { d: Pipeline; id: string }
+const { d, id } = Astro.props;
+---
+<div class="sv-pipe" data-tabs data-autoplay="4200" style={`--n:${d.stages.length}`}>
+  <div class="sv-pipe-flow" role="tablist" aria-label={d.label}>
+    {d.stages.map((s, i) => (
+      <button type="button" class="sv-pipe-stage" data-tab={s.id} id={`${id}-t-${s.id}`} aria-controls={`${id}-p-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'}>
+        <span class="sv-pipe-ico"><Icon name={s.icon} /></span>
+        <span class="sv-pipe-n">{String(i + 1).padStart(2, '0')}</span>
+        <b>{s.label}</b>
+      </button>
+    ))}
+  </div>
+  <div class="sv-pipe-base">
+    <b>{d.base.title}</b>
+    <ul>{d.base.items.map((x) => <li><Icon name="shield-check" />{x}</li>)}</ul>
+  </div>
+  {d.stages.map((s, i) => (
+    <p class="sv-pipe-panel" data-panel={s.id} id={`${id}-p-${s.id}`} aria-labelledby={`${id}-t-${s.id}`} role="tabpanel" hidden={i !== 0}>
+      <span class="sv-pipe-panel-n">{String(i + 1).padStart(2, '0')}</span><span><b>{s.label}:</b> {s.text}</span>
+    </p>
+  ))}
+</div>

@@ -21,8 +21,8 @@ export type Step = { title: string; text: string };
 
 /** Extra sections a service page can carry, in order, between "How we work" and the case studies. */
 export type Block =
-  | { kind: 'groups'; id: string; nav: string; eyebrow: string; title: string; lead?: string; groups: { title: string; items: string[] }[]; surface?: boolean }
-  | { kind: 'cards'; id: string; nav: string; eyebrow: string; title: string; lead?: string; items: { name: string; tag?: string; text: string }[]; surface?: boolean; diagram?: SyncDiagram }
+  | { kind: 'groups'; id: string; nav: string; eyebrow: string; title: string; lead?: string; groups: { title: string; items: string[] }[]; surface?: boolean; pipeline?: Pipeline; sensors?: { title: string; items: { icon: string; label: string }[] } }
+  | { kind: 'cards'; id: string; nav: string; eyebrow: string; title: string; lead?: string; items: { name: string; tag?: string; text: string }[]; surface?: boolean; diagram?: SyncDiagram; paths?: MigrationPaths }
   | { kind: 'compare'; id: string; nav: string; eyebrow: string; title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; surface?: boolean };
 
 /**
@@ -35,6 +35,23 @@ export type SyncDiagram = {
   flows: { id: string; icon: string; label: string; to: 'left' | 'right'; text: string }[];
   stepsTitle?: string;
   steps?: Step[];
+};
+
+/**
+ * Interactive migration paths (components/services/PathDiagram.astro): pick a path to see where your systems start
+ * and watch them move into the target. Shown in place of a cards block's cards.
+ */
+export type MigrationPaths = {
+  target: { title: string; sub: string };
+  paths: { id: string; label: string; tag: string; from: string[]; text: string; example: string }[];
+};
+
+/** An animated architecture pipeline (components/services/PipelineDiagram.astro): stages left to right with data
+ *  flowing between them, a shared layer underneath, and a description of the stage the visitor picks. */
+export type Pipeline = {
+  label: string;
+  stages: { id: string; icon: string; label: string; text: string }[];
+  base: { title: string; items: string[] };
 };
 
 export type Group = 'build' | 'modernize' | 'support';
@@ -264,6 +281,21 @@ export const services: SoftwareService[] = [
           { name: 'System conversion', tag: 'Convert', text: 'Convert an existing SAP Business Suite system to S/4HANA and use the new data model to remove aggregates and batch processing.' },
           { name: 'Landscape transformation', tag: 'Consolidate', text: 'Consolidate regional SAP systems into one global S/4HANA system, or migrate data selectively.' },
         ],
+        // the old SAP page's three transition-scenario diagrams, as an interactive diagram (replaces the cards)
+        paths: {
+          target: { title: 'SAP S/4HANA', sub: 'On premise, in the cloud or hybrid' },
+          paths: [
+            { id: 'new', label: 'New implementation', tag: 'Start fresh', from: ['ERP system', 'Non-SAP system'],
+              text: 'Implement SAP S/4HANA processes on new infrastructure and retire the old landscape. It standardizes and simplifies what you run, lowering total cost of ownership and opening the door to the latest innovations.',
+              example: 'a business moving off an ageing ERP and a separate non-SAP system onto one new S/4HANA system.' },
+            { id: 'convert', label: 'System conversion', tag: 'Convert', from: ['SAP ECC or R/3'],
+              text: 'A business-led migration: your existing SAP Business Suite system is converted to S/4HANA in full. The simpler landscape lowers total cost of ownership, and you can move step by step.',
+              example: 'one SAP ECC system on a non-HANA database, converted to S/4HANA with its data and processes.' },
+            { id: 'consolidate', label: 'Landscape transformation', tag: 'Consolidate', from: ['ERP · region A', 'ERP · region B', 'ERP · region C'],
+              text: 'Bring regional SAP systems together on the new platform, or migrate data selectively. Use S/4HANA’s new data model to remove aggregates and batch processing, and rethink processes as you go.',
+              example: 'three regional SAP Business Suite systems consolidated into one global S/4HANA system.' },
+          ],
+        },
       },
       {
         kind: 'groups', id: 'iot', nav: 'IoT', eyebrow: 'Internet of things', surface: true,
@@ -275,6 +307,31 @@ export const services: SoftwareService[] = [
           { title: 'Platforms and hardware', items: ['AWS IoT Core, Azure IoT Hub', 'Raspberry Pi, Arduino, BeagleBone', 'C/C++, C#, Go, Python'] },
           { title: 'Data and analytics', items: ['Apache Kafka, Hadoop, Elasticsearch', 'Python, Spark ML, PyTorch', 'Grafana dashboards'] },
         ],
+        // the old IoT page's architecture diagram and its ebook's five components, as an animated pipeline
+        pipeline: {
+          label: 'IoT architecture',
+          stages: [
+            { id: 'sensors', icon: 'radio', label: 'Sensors & devices', text: 'Sensors and actuators on machines, products and sites capture what is happening, from temperature and motion to pressure and power.' },
+            { id: 'edge', icon: 'router', label: 'Gateways & edge', text: 'Field and cloud gateways connect devices securely. Edge computing filters and acts on data close to the source, so only what matters travels on.' },
+            { id: 'stream', icon: 'activity', label: 'Stream processing', text: 'Data ingestion and stream processing handle readings as they arrive, so alerts and dashboards update in real time.' },
+            { id: 'store', icon: 'database', label: 'Data lake & warehouse', text: 'Raw readings land in a data lake; cleaned data moves to a big data warehouse for cold-path analytics over months and years.' },
+            { id: 'analytics', icon: 'brain-circuit', label: 'Analytics & ML', text: 'Data analytics and machine learning find patterns, predict failures and drive the business logic behind your product.' },
+            { id: 'apps', icon: 'layout-dashboard', label: 'Apps & integration', text: 'Web and mobile apps for your users and teams, and integration with the enterprise systems you already run.' },
+          ],
+          base: { title: 'Across every stage', items: ['Device management', 'User administration', 'Security monitoring'] },
+        },
+        // the old IoT page's sensor list
+        sensors: {
+          title: 'Sensors we work with',
+          items: [
+            { icon: 'radar', label: 'Proximity and presence' }, { icon: 'thermometer', label: 'Temperature' },
+            { icon: 'droplets', label: 'Humidity and moisture' }, { icon: 'waves', label: 'Water quality' },
+            { icon: 'flame', label: 'Smoke detection' }, { icon: 'move', label: 'Motion and velocity' },
+            { icon: 'flask-conical', label: 'Chemical and gas' }, { icon: 'sun', label: 'Infrared radiation' },
+            { icon: 'audio-lines', label: 'Sound and vibration' }, { icon: 'weight', label: 'Force, load and pressure' },
+            { icon: 'magnet', label: 'Electric and magnetic' }, { icon: 'scan-eye', label: 'Light and machine vision' },
+          ],
+        },
       },
     ],
     benefits: {

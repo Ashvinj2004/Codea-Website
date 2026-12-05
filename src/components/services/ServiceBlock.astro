@@ -1,7 +1,13 @@
 ---
-/** One optional section of a service page: grouped lists, cards (optionally with a sync diagram) or a comparison table (see Block in services.ts). */
+/**
+ * One optional section of a service page (see Block in services.ts): grouped lists (optionally with an architecture
+ * pipeline and a sensor grid), cards (optionally with a sync diagram, or migration paths in place of the cards) or a
+ * comparison table.
+ */
 import Icon from '../Icon.astro';
 import SyncDiagram from './SyncDiagram.astro';
+import PathDiagram from './PathDiagram.astro';
+import PipelineDiagram from './PipelineDiagram.astro';
 import type { Block } from '../../data/services';
 interface Props { b: Block }
 const { b } = Astro.props;
@@ -15,6 +21,8 @@ const titleId = `${b.id}-title`;
       {b.lead && <p class="lead">{b.lead}</p>}
     </div>
 
+    {b.kind === 'groups' && b.pipeline && <PipelineDiagram d={b.pipeline} id={b.id} />}
+
     {b.kind === 'groups' && (
       <ul class="sv-groups" style={`--n:${b.groups.length}`}>
         {b.groups.map((g) => (
@@ -26,9 +34,18 @@ const titleId = `${b.id}-title`;
       </ul>
     )}
 
+    {b.kind === 'groups' && b.sensors && (
+      <div class="sv-sensors">
+        <h3 class="h4">{b.sensors.title}</h3>
+        <ul>{b.sensors.items.map((x) => <li><Icon name={x.icon} />{x.label}</li>)}</ul>
+      </div>
+    )}
+
+    {b.kind === 'cards' && b.paths && <PathDiagram d={b.paths} id={b.id} />}
+
     {b.kind === 'cards' && b.diagram && <SyncDiagram d={b.diagram} id={b.id} />}
 
-    {b.kind === 'cards' && (
+    {b.kind === 'cards' && !b.paths && (
       <ul class="sv-cards" style={`--n:${b.items.length}`}>
         {b.items.map((c) => (
           <li class="reveal">

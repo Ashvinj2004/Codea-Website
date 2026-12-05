@@ -1,0 +1,44 @@
+---
+/**
+ * Interactive migration paths (used for SAP S/4HANA on /services/enterprise-application-development/).
+ * The paths work as tabs (tabs() in site.ts): they cycle while in view and stop when the visitor picks one. Each panel
+ * shows the starting systems sliding in, data flowing along the arrow, and the target system, with the explanation
+ * and an example underneath. No movement with reduced motion.
+ */
+import Icon from '../Icon.astro';
+import type { MigrationPaths } from '../../data/services';
+
+interface Props { d: MigrationPaths; id: string }
+const { d, id } = Astro.props;
+---
+<div class="sv-paths" data-tabs data-autoplay="5500">
+  <div class="sv-paths-tabs" role="tablist" aria-label={`Ways to move to ${d.target.title}`}>
+    {d.paths.map((p, i) => (
+      <button type="button" class="sv-paths-tab" data-tab={p.id} id={`${id}-t-${p.id}`} aria-controls={`${id}-p-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'}>
+        <span>{p.tag}</span><b>{p.label}</b>
+      </button>
+    ))}
+  </div>
+
+  {d.paths.map((p, i) => (
+    <div class="sv-paths-panel" data-panel={p.id} id={`${id}-p-${p.id}`} aria-labelledby={`${id}-t-${p.id}`} role="tabpanel" hidden={i !== 0}>
+      <div class="sv-paths-map" role="img" aria-label={`${p.from.join(', ')} moving to ${d.target.title}`}>
+        <div class="sv-paths-from" style={`--count:${p.from.length}`}>
+          {p.from.map((f, k) => (
+            <div class="sv-sys" style={`--k:${k}`}><Icon name="server" /><span>{f}</span></div>
+          ))}
+        </div>
+        <div class="sv-paths-arrow" aria-hidden="true"><span class="sv-lane-track"><i></i><i></i><i></i></span><Icon name="arrow-right" /></div>
+        <div class="sv-paths-to">
+          <span class="ico"><Icon name="cloud" /></span>
+          <b>{d.target.title}</b>
+          <span>{d.target.sub}</span>
+        </div>
+      </div>
+      <div class="sv-paths-copy">
+        <p>{p.text}</p>
+        <p class="sv-paths-eg"><b>Example:</b> {p.example}</p>
+      </div>
+    </div>
+  ))}
+</div>
