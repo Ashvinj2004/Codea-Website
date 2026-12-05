@@ -74,12 +74,13 @@ export const about = {
 
 /* ---------------------------------------------------------------- leadership */
 // TODO_CONFIRM: names and titles are from the May 2019 announcement. Current roles, photos and short bios needed.
-export const leaders = [
-  { name: 'Jacob George', role: 'President and Chief Executive Officer' },
-  { name: 'Bino Jose', role: 'Enterprise Business, Strategic Partnerships and Alliances' },
-  { name: 'Jaison Jose', role: 'Chief of Partnerships and Alliances' },
-  { name: 'Deepthi Jose', role: 'Head of Microsoft Technologies' },
-  { name: 'Baby John', role: 'Head of Marketing' },
+// `text` and the CEO's `quote` are from the same announcement (old site's news page, 11 May 2019).
+export const leaders: { name: string; role: string; text: string; quote?: string }[] = [
+  { name: 'Jacob George', role: 'President and Chief Executive Officer', text: 'Leads Codea and its mission to help clients through their digital transformation.', quote: 'I am confident that this team will propel Codea’s growth globally.' },
+  { name: 'Bino Jose', role: 'Enterprise Business, Strategic Partnerships and Alliances', text: 'Drives growth across our enterprise business verticals and strategic business units, and leads strategic partnerships and alliances. Previously Chief Strategy and Marketing Officer.' },
+  { name: 'Jaison Jose', role: 'Chief of Partnerships and Alliances', text: 'Leads Codea’s partnerships and alliances.' },
+  { name: 'Deepthi Jose', role: 'Head of Microsoft Technologies', text: 'Leads our Microsoft technology practice. Previously led Codea’s research and development.' },
+  { name: 'Baby John', role: 'Head of Marketing', text: 'Leads marketing at Codea. Previously led strategic initiatives.' },
 ];
 
 /* ---------------------------------------------------------------- CSR and diversity */

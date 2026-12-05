@@ -40,11 +40,14 @@ const ld = {
             <span class="co-avatar" aria-hidden="true">{initials(l.name)}</span>
             <div>
               <h3 class="h4">{l.name}</h3>
-              <p>{l.role}</p>
+              <p class="co-leader-role">{l.role}</p>
+              <p>{l.text}</p>
+              {l.quote && <blockquote class="co-leader-quote"><p>“{l.quote}”</p></blockquote>}
             </div>
           </li>
         ))}
       </ul>
+      <p class="co-source"><a class="link-arrow" href="/insights/news/leadership-appointments-2019/">Read the leadership announcement<Icon name="arrow-right" /></a></p>
     </div>
   </section>
 

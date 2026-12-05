@@ -88,8 +88,13 @@
   /* leadership */
   .co-note { margin-bottom: 20px; }
   .co-leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .co-leader { display: flex; gap: 18px; align-items: center; }
-  .co-leader p { margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+  .co-leader { display: flex; gap: 18px; align-items: flex-start; transition: border-color .25s, translate .25s var(--ease), box-shadow .25s; }
+  .co-leader:hover { border-color: var(--navy); translate: 0 -2px; box-shadow: var(--shadow); }
+  .co-leader p { margin-top: 6px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+  .co-leader .co-leader-role { margin-top: 2px; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--accent); }
+  .co-leader-quote { margin-top: 12px; padding-left: 14px; border-left: 3px solid var(--cyan); }
+  .co-leader-quote p { margin: 0; font-size: 16px; font-style: italic; color: var(--text); }
+  .co-source { margin-top: 18px; }
   .co-leader-lead { grid-column: span 2; }
   .co-avatar { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: 20px; letter-spacing: .02em; }
   .co-leader-lead .co-avatar { width: 84px; height: 84px; font-size: 26px; background: linear-gradient(135deg, var(--navy), var(--cyan-ink)); }
