@@ -51,9 +51,23 @@ export type Case = {
   features: string[];
   tech: string[];
   related?: { label: string; href: string }[];
+  /** Optional picture for "What we built": a solution architecture diagram, or a real app screenshot. */
+  figure?: { kind: 'architecture'; d: Architecture } | { kind: 'shot'; src: string; alt: string; caption: string };
   /** Contact topic for "start a similar project". */
   topic: 'fr8' | 'software' | 'products';
   description: string;
+};
+
+/** A solution architecture (components/cases/ArchitectureDiagram.astro): client apps and on-premise systems
+ *  connected to a cloud platform made of service layers, with a tool attached on top. */
+export type Architecture = {
+  platform: string;
+  layers: string[];
+  top: { icon: string; label: string };
+  clients: { icon: string; label: string }[];
+  onprem: { icon: string; label: string }[];
+  link: string;
+  caption: string;
 };
 
 const banner = (f: string) => img(`case-studies/banners/${f}.jpg`);
@@ -197,6 +211,7 @@ export const cases: Case[] = [
     },
     features: ['Price aggregation', 'Carrier API integration', 'Order tracking', 'Planning', 'Management reporting'],
     tech: ['Swift', 'Kotlin', 'Yii 2', 'MySQL', 'REST APIs'],
+    figure: { kind: 'shot', src: 'services/app-turud.png', alt: 'The Turud app home screen with courier, automobile and shipping services', caption: 'Turud, the on-demand logistics app Codea built for WGA Logistics.' },
     related: [{ label: 'Mobile app development', href: '/services/mobile-app-development/' }],
     topic: 'software',
   },
@@ -311,8 +326,14 @@ export const cases: Case[] = [
         'Approval tracking, with approvals possible directly from email',
         'Approved purchase orders emailed to suppliers automatically',
         'Goods receipt notes matched against orders and supplier invoices',
+        'Short deliveries reordered automatically, and management alerted by email when a supplier’s price changes',
+        'Purchase invoices and debit notes for returns',
+        'Daily consumption and wastage entries approved by the chef, costed automatically on a FIFO basis',
+        'Stock transfers between stores and branches, stock adjustments and physical stock checks with variance reports',
         'A daily purchasing and inventory dashboard, with opening and closing stock calculated automatically',
+        'Daily revenue entry for every point of sale, and planning that forecasts sales, raw material cost and profit',
         'Controls on back-dated and late edits, with administrator overrides',
+        'A web portal and mobile app where staff at the companies it caters for order food, with loyalty benefits and several payment options',
       ],
     },
     results: {
@@ -322,8 +343,21 @@ export const cases: Case[] = [
         'Costs and stock levels calculated automatically, with approvals tracked',
       ],
     },
-    features: ['Indents', 'Purchase orders', 'Email approvals', 'Goods receipt', 'Inventory', 'Consumption', 'Revenue & planning', 'Reporting'],
+    features: ['Indents', 'Purchase orders', 'Email approvals', 'Goods receipt', 'Inventory', 'Consumption', 'Revenue & planning', 'Reporting', 'Mobile ordering app'],
     tech: [],
+    // the old page's solution architecture image, rebuilt
+    figure: {
+      kind: 'architecture',
+      d: {
+        platform: 'Codea Quiq cloud platform',
+        layers: ['Security and encryption', 'Notification service', 'Location service', 'User management', 'Database services', 'Web services', 'Lists and forms'],
+        top: { icon: 'pencil-ruler', label: 'WYSIWYG visual editor' },
+        clients: [{ icon: 'smartphone', label: 'iOS app' }, { icon: 'tablet-smartphone', label: 'Android app' }, { icon: 'globe', label: 'Web app (HTML5)' }],
+        onprem: [{ icon: 'server', label: 'On-premise server' }, { icon: 'monitor-smartphone', label: 'Point of sale' }],
+        link: 'REST API',
+        caption: 'Solution architecture: iOS, Android and web apps connect to the Codea Quiq cloud platform through REST APIs. The platform syncs with an on-premise server and point-of-sale terminals, and a visual editor works on top of it.',
+      },
+    },
     related: [{ label: 'Codea Quiq business apps', href: '/solutions/supply-chain-management-software/' }],
     topic: 'products',
   },
@@ -364,6 +398,7 @@ export const cases: Case[] = [
         'Maintenance teams can act on faults while on the move',
         'Better planning and coordination of maintenance',
         'Less unplanned downtime and faster response to failures',
+        'Alarms and work orders sent straight to technicians’ devices, which the client says can cut unplanned downtime by as much as 65%',
       ],
     },
     features: ['Asset management', 'Asset health dashboard', 'IoT and sensor data', 'Preventive maintenance', 'Planning', 'Reporting'],
@@ -398,6 +433,7 @@ export const cases: Case[] = [
         'Booking and refunds extended to the new markets',
         'New railways, airports and bus stations added at the client’s request',
         'Analytics and marketing automation for a smooth search and booking experience',
+        'Full-cycle integration of new travel providers: requirements analysis, implementation, continuous monitoring and testing',
       ],
     },
     results: {
@@ -405,10 +441,11 @@ export const cases: Case[] = [
         'The platform runs successfully in its new Central European, Eastern European and Nordic markets',
         'Minimal downtime during the expansion',
         'Continuous delivery of new features',
+        'Integration success in the markets Codea handled has measured 100% from the start, against 55% and 60% in the client’s other markets',
       ],
     },
     features: ['Multi-modal search', 'Booking & refunds', 'Partner integrations', 'Analytics', 'Cloud infrastructure'],
-    tech: [],
+    tech: ['Microsoft Azure', 'React', 'Node.js', 'Java Spring'],
     related: [{ label: 'Cloud consulting & support', href: '/services/cloud-consulting/' }],
     topic: 'software',
   },

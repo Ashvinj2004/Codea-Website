@@ -1,0 +1,49 @@
+---
+/**
+ * Solution architecture diagram (used on /case-studies/contract-catering/, rebuilt from the old page's image).
+ * Client apps on the left and on-premise systems on the right connect to a cloud platform in the middle, made of
+ * service layers, with a tool attached on top. Dashed connectors flow towards the platform, and the layers stack in
+ * one by one as the figure scrolls into view. Hovering a node highlights it and its connector.
+ * The drawing is decorative (aria-hidden); the caption describes it.
+ */
+import Icon from '../Icon.astro';
+import type { Architecture } from '../../data/cases';
+
+interface Props { d: Architecture }
+const { d } = Astro.props;
+const n = d.layers.length;
+---
+<figure class="ca">
+  <div class="ca-grid" aria-hidden="true">
+    <div class="ca-top">
+      <span class="ca-node"><Icon name={d.top.icon} />{d.top.label}</span>
+      <span class="ca-link ca-v"></span>
+    </div>
+
+    <ul class="ca-side ca-left">
+      {d.clients.map((x) => (
+        <li><span class="ca-node"><Icon name={x.icon} />{x.label}</span><span class="ca-link ca-h"><b>{d.link}</b></span></li>
+      ))}
+    </ul>
+
+    <div class="ca-core">
+      <span class="ca-core-title"><Icon name="cloud" />{d.platform}</span>
+      <ol>
+        {d.layers.map((l, i) => (
+          <li style={`--i:${i};--t:${i / (n - 1)};animation-range:entry ${10 + i * 6}% entry ${40 + i * 6}%`}>{l}</li>
+        ))}
+      </ol>
+    </div>
+
+    <ul class="ca-side ca-right">
+      {d.onprem.map((x, i) => (
+        <li>
+          {i === 0 && <span class="ca-link ca-h ca-rev"><b>{d.link}</b></span>}
+          <span class="ca-node"><Icon name={x.icon} />{x.label}</span>
+          {i === 0 && d.onprem.length > 1 && <span class="ca-link ca-v ca-down"></span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+  <figcaption>{d.caption}</figcaption>
+</figure>

@@ -6,8 +6,9 @@ import Icon from '../../components/Icon.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CaseCard from '../../components/cases/CaseCard.astro';
 import CaseCta from '../../components/cases/CaseCta.astro';
+import ArchitectureDiagram from '../../components/cases/ArchitectureDiagram.astro';
 import { cases, industries, serviceLabels, type Case } from '../../data/cases';
-import { company } from '../../data/site';
+import { company, img } from '../../data/site';
 import '../../styles/home.css';
 import '../../styles/cases.css';
 
@@ -76,6 +77,13 @@ const sections = [
             <h2 class="h3" id={`${x.id}-title`}>{x.title}</h2>
             {x.s.text && <p>{x.s.text}</p>}
             {x.s.points.length > 0 && <ul class="check-list">{x.s.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>}
+            {x.id === 'solution' && c.figure?.kind === 'architecture' && <ArchitectureDiagram d={c.figure.d} />}
+            {x.id === 'solution' && c.figure?.kind === 'shot' && (
+              <figure class="cd-shot reveal">
+                <Image src={img(c.figure.src)} alt={c.figure.alt} width={320} widths={[240, 320]} sizes="(max-width: 760px) 60vw, 300px" />
+                <figcaption>{c.figure.caption}</figcaption>
+              </figure>
+            )}
           </section>
         ))}
       </article>
