@@ -34,6 +34,8 @@ export type CyberService = {
   deliverables: Step[];
   stack?: { id: string; nav: string; title: string; lead: string; items: { name: string; text: string }[]; note?: string };
   stages: { startups: Stage; enterprises: Stage };
+  /** optional benefits band (icon, title, text), shown before the engagement models */
+  benefits?: Item[];
   models: Step[];
   faq: { q: string; a: string }[];
 };
@@ -311,6 +313,13 @@ export const services: CyberService[] = [
       startups: { text: 'Enterprise-level monitoring without the cost and complexity of hiring a security team.', outcomes: ['24/7 cover from day one', 'No tools or staff to buy', 'Evidence of monitoring for customers and auditors'] },
       enterprises: { text: 'Fully managed or co-managed operations alongside your own IT and security staff.', outcomes: ['Faster detection and response', 'Less alert fatigue for your team', 'Continuous visibility across complex environments'] },
     },
+    // "Key benefits" on the old SOC page
+    benefits: [
+      { icon: 'zap', title: 'Faster threat detection', text: 'Threats are caught early, before they can escalate.' },
+      { icon: 'timer', title: 'Shorter time to respond', text: 'Faster containment and resolution, cutting mean time to respond (MTTR).' },
+      { icon: 'eye', title: 'Continuous visibility', text: 'Uninterrupted insight into your environment, 24/7.' },
+      { icon: 'piggy-bank', title: 'Cost efficiency', text: 'No in-house SOC to build, equip and staff.' },
+    ],
     models: [
       { title: 'Fully managed SOC', text: 'We own monitoring and response end to end.' },
       { title: 'Co-managed SOC', text: 'We work alongside your internal team.' },

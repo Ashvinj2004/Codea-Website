@@ -164,6 +164,14 @@ const scopeCols = s.scope.items.length % 3 === 0 || s.scope.items.length === 5 ?
   )}
 
   <Stages stages={s.stages} />
+  {s.benefits && (
+    <section class="section-tight" aria-labelledby="ben-title">
+      <div class="container cy-why">
+        <h2 class="h3" id="ben-title">Key benefits</h2>
+        <ul>{s.benefits.map((w) => <li class="reveal"><Icon name={w.icon} /><b>{w.title}</b><span>{w.text}</span></li>)}</ul>
+      </div>
+    </section>
+  )}
   <EngagementModels models={s.models} title="Engagement models" />
 
   <section class="section-tight" aria-labelledby="rel-title">
