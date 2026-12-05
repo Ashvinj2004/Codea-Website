@@ -474,6 +474,14 @@
   :is(.section, .section-tight, .cs-hero, .in-hero, .sv-hero, .ct-hero, .page-hero):not([class*="bg-"], .flagship, .fr8-navy, .bl-post-hero)
     + :is(.section, .section-tight):not([class*="bg-"], .flagship, .fr8-navy) { padding-top: 0; }
 
+  /* Headings reveal word by word as they scroll into view (wordReveal() in site.ts adds these classes; without the
+     script, or with reduced motion, headings simply show). Each word rises out of its own clipped box. */
+  .wr-word { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+  .wr-word > span { display: inline-block; translate: 0 110%; transition: translate .75s cubic-bezier(.2, .75, .2, 1); transition-delay: calc(var(--wi) * 45ms); }
+  .wr-in .wr-word > span { translate: 0 0; }
+  .wr-follow { opacity: 0; translate: 0 14px; transition: opacity .7s var(--ease), translate .7s var(--ease); transition-delay: var(--wd, .2s); }
+  .wr-follow.wr-in { opacity: 1; translate: 0 0; }
+
   /* Scroll-driven reveal: pure CSS, no JavaScript. Browsers without support show content immediately. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {

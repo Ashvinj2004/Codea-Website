@@ -123,6 +123,10 @@ area stylesheet imported by the page. Use `Base` as the layout and `Breadcrumbs`
   border and its icon fills in, on both hover and keyboard focus; buttons lift and gain a shadow. This lives in
   `global.css`. Do not add per-page `:hover` rules that change border, shadow or position, or the effect becomes
   inconsistent; add a new selector to the shared list instead.
+- **Motion on scroll is shared.** Cards with `.reveal` fade up as they scroll in (CSS only). Section headings
+  (`h2.h2`, `h2.h3`, and `h1.display` below the fold) reveal word by word, with their `.eyebrow` and `.lead`
+  following (`wordReveal()` in `site.ts`). Add `data-no-reveal` to a container to opt out. Both are off with
+  reduced motion.
 - **No decorative grid or dot patterns** in backgrounds. Use plain surfaces, the soft colour glows already in the
   hero styles, or a real photograph.
 - **Section spacing is automatic.** Wrap each band in `.section` (full) or `.section-tight`. When two white bands
