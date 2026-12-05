@@ -1,10 +1,12 @@
 ---
 /**
  * Full-screen scroll story (used on /services/custom-software-development/ in place of the "What we do" cards).
- * A sticky stage fills the viewport; as the visitor scrolls through the section, each chapter's photo fades in with a
- * slow zoom and its text card slides up. The side index jumps to a chapter. scrollStory() in site.ts sets
- * data-active on the section; without JavaScript the first chapter shows. With reduced motion there is no zoom or
- * slide, only a quick change.
+ * A pinned stage fills the viewport while the visitor scrolls through the section:
+ * - left: every chapter title stacked large; the current one is bright with a progress line, the others dimmed
+ * - behind: the current chapter's photo, darkened, zooming slowly with the scroll; a new photo wipes in
+ * - right: a sharp copy of the photo (wipes in), the text filling in word by word as you scroll, chips and a link
+ * scrollStory() in site.ts sets .is-on / .is-past and the --cp (chapter progress) and --progress variables.
+ * Without JavaScript the first chapter shows in full. With reduced motion nothing zooms, wipes or fills.
  */
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
@@ -15,8 +17,9 @@ interface Props { story: NonNullable<SoftwareService['story']>; title: string; l
 const { story, title, lead } = Astro.props;
 const n = story.chapters.length;
 const pad = (i: number) => String(i).padStart(2, '0');
+const words = (t: string) => { const w = t.split(' '); return w.map((x, k) => ({ x, at: (k / w.length).toFixed(3) })); };
 ---
-<section class="sv-story" id="offer" aria-labelledby="offer-title" data-story data-active="0" style={`--n:${n}`}>
+<section class="sv-story" id="offer" aria-labelledby="offer-title" data-story style={`--n:${n}`}>
   <div class="section-tight sv-story-intro">
     <div class="container">
       <div class="section-head">
@@ -29,28 +32,41 @@ const pad = (i: number) => String(i).padStart(2, '0');
 
   <div class="sv-story-track">
     <div class="sv-story-stage">
-      {story.chapters.map((c, i) => (
-        <Image class:list={['sv-story-img', { 'is-on': i === 0 }]} data-i={i} src={img(c.photo)} alt={c.alt} widths={[960, 1440, 2000]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} />
-      ))}
-      <div class="sv-story-shade" aria-hidden="true"></div>
-
-      <div class="container sv-story-copy-wrap">
+      <div class="sv-story-bgs" aria-hidden="true">
         {story.chapters.map((c, i) => (
-          <article class:list={['sv-story-copy', { 'is-on': i === 0 }]} data-i={i}>
-            <span class="sv-story-count">{pad(i + 1)} <span>/ {pad(n)}</span></span>
-            <h3 class="h2">{c.title}</h3>
-            <p>{c.text}</p>
-            {c.points && <ul class="sv-story-points">{c.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>}
-            {c.link && <a class="link-arrow" href={c.link.href}>{c.link.label}<Icon name="arrow-right" /></a>}
-          </article>
+          <Image class:list={['sv-story-bg', { 'is-on': i === 0 }]} data-i={i} src={img(c.photo)} alt="" widths={[960, 1440, 2000]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} />
         ))}
       </div>
+      <div class="sv-story-shade" aria-hidden="true"></div>
 
-      <ol class="sv-story-index" aria-label="Chapters">
-        {story.chapters.map((c, i) => (
-          <li><button type="button" data-story-go={i} aria-current={i === 0 ? 'true' : undefined} aria-label={`${c.title} (${i + 1} of ${n})`}><span>{pad(i + 1)}</span><b>{c.title}</b></button></li>
-        ))}
-      </ol>
+      <div class="container sv-story-grid">
+        <ol class="sv-story-list" aria-label="Chapters">
+          {story.chapters.map((c, i) => (
+            <li>
+              <button type="button" class:list={['sv-story-item', { 'is-on': i === 0 }]} data-i={i} data-story-go={i} aria-current={i === 0 ? 'true' : undefined}>
+                <span class="sv-story-num">{pad(i + 1)}</span>
+                <span class="sv-story-name">{c.title}</span>
+                <span class="sv-story-line" aria-hidden="true"></span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <div class="sv-story-side">
+          {story.chapters.map((c, i) => (
+            <article class:list={['sv-story-copy', { 'is-on': i === 0 }]} data-i={i} aria-labelledby={`story-h-${i}`}>
+              <div class="sv-story-photo">
+                <Image src={img(c.photo)} alt={c.alt} width={720} widths={[480, 720]} sizes="(max-width: 1080px) 90vw, 440px" loading={i === 0 ? 'eager' : 'lazy'} />
+              </div>
+              <h3 class="sv-story-h" id={`story-h-${i}`}><span>{pad(i + 1)} / {pad(n)}</span> {c.title}</h3>
+              <p class="sv-story-text">{words(c.text).map((w) => <span style={`--at:${w.at}`}>{w.x} </span>)}</p>
+              {c.points && <ul class="sv-story-points">{c.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>}
+              {c.link && <a class="link-arrow" href={c.link.href}>{c.link.label}<Icon name="arrow-right" /></a>}
+            </article>
+          ))}
+        </div>
+      </div>
+
       <div class="sv-story-progress" aria-hidden="true"><i></i></div>
     </div>
   </div>

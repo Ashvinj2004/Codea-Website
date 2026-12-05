@@ -228,36 +228,49 @@ function caseFilter() {
   $('[data-case-reset]', root)?.addEventListener('click', () => { state.industry = ''; state.services = ''; apply(); });
 }
 
-/* ---------- full-screen scroll story (services/ScrollStory.astro): which chapter is on screen ---------- */
+/* ---------- full-screen scroll story (services/ScrollStory.astro) ---------- */
+// Sets .is-on on the current chapter's parts and .is-past on earlier ones, plus two variables the CSS animates with:
+// --progress (0–1 through the whole story) and --cp (0–1 through the current chapter: word fill, line, zoom).
 function scrollStory() {
   $$('[data-story]').forEach((root) => {
     const track = $('.sv-story-track', root);
     if (!track) return;
     const n = Number(getComputedStyle(root).getPropertyValue('--n')) || 1;
+    const parts = $$<HTMLElement>('[data-i]', root);
+    const buttons = $$<HTMLElement>('[data-story-go]', root);
     let raf = 0;
+    let current = -1;
     const update = () => {
       raf = 0;
       const r = track.getBoundingClientRect();
       const scrollable = r.height - innerHeight; // how far the stage stays pinned
       const p = Math.min(1, Math.max(0, -r.top / Math.max(1, scrollable)));
       const i = Math.min(n - 1, Math.floor(p * n));
-      if (root.dataset.active !== String(i)) {
-        root.dataset.active = String(i);
-        $$<HTMLElement>('[data-i]', root).forEach((el) => el.classList.toggle('is-on', el.dataset.i === String(i)));
-        $$<HTMLElement>('[data-story-go]', root).forEach((b) => b.dataset.storyGo === String(i) ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+      // chapter progress, eased so the words finish filling a little before the chapter ends
+      const cp = Math.min(1, (p * n - i) / 0.8);
+      if (i !== current) {
+        current = i;
+        parts.forEach((el) => {
+          const k = Number(el.dataset.i);
+          el.classList.toggle('is-on', k === i);
+          el.classList.toggle('is-past', k < i);
+        });
+        buttons.forEach((b) => (b.dataset.storyGo === String(i) ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
       }
       root.style.setProperty('--progress', p.toFixed(4));
+      root.style.setProperty('--cp', (reduceMotion() ? 1 : cp).toFixed(4));
     };
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     addEventListener('resize', update);
+    root.classList.add('is-live'); // CSS only dims and fills once the script is running
     update();
-    // the side index scrolls to the middle of that chapter's stretch
+    // a chapter title scrolls to the start of that chapter's stretch
     const go = (i: number, smooth = true) => {
       const top = track.getBoundingClientRect().top + scrollY;
       const scrollable = track.offsetHeight - innerHeight;
-      window.scrollTo({ top: top + scrollable * ((i + 0.5) / n), behavior: smooth && !reduceMotion() ? 'smooth' : 'auto' });
+      window.scrollTo({ top: top + scrollable * ((i + 0.02) / n), behavior: smooth && !reduceMotion() ? 'smooth' : 'auto' });
     };
-    $$<HTMLButtonElement>('[data-story-go]', root).forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.storyGo))));
+    buttons.forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.storyGo))));
     // keyboard users tabbing to a link in a chapter that isn't showing: bring that chapter on screen
     $$<HTMLElement>('.sv-story-copy', root).forEach((c) => c.addEventListener('focusin', () => {
       if (!c.classList.contains('is-on')) go(Number(c.dataset.i), false);
