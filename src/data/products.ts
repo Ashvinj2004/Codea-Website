@@ -23,6 +23,7 @@ export type Product = {
   groups: Group[];
   steps?: { title: string; text: string }[];
   stepsTitle?: string;
+  stepsPhoto?: string;      // photo faintly behind the steps band, path under src/assets/images
   faq: { q: string; a: string }[];
   options: string[];        // "What do you need?" checkboxes in the enquiry form
   related: { icon: string; title: string; text: string; href: string }[];
@@ -101,6 +102,7 @@ export const products: Record<string, Product> = {
           ['TRK-104', '28', '93%', 'ok:High'], ['VAN-022', '21', '70%', 'ok:Normal'], ['CAR-009', '6', '20%', 'warn:Under-used'], ['TRK-131', '2', '7%', 'coral:Review'] ] } },
     ],
     stepsTitle: 'From the first start to the last stop',
+    stepsPhoto: 'photos/fleet-vehicles.jpg', // from the old fleet management page
     steps: [
       { title: 'Add your fleet', text: 'Vehicles, assets and their documents, with renewal reminders.' },
       { title: 'Assign', text: 'Schedule assets and assign them to drivers.' },

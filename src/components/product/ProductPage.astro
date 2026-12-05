@@ -15,7 +15,7 @@ import EnquiryForm from '../EnquiryForm.astro';
 import Capabilities from '../module/Capabilities.astro';
 import Steps from '../module/Steps.astro';
 import type { Product } from '../../data/products';
-import { company } from '../../data/site';
+import { company, img } from '../../data/site';
 import '../../styles/home.css';
 import '../../styles/fr8.css';
 import '../../styles/products.css';
@@ -106,7 +106,7 @@ const hlCols = p.highlights.length % 3 === 0 ? 'g-3' : 'g-4';
     </section>
   )}
 
-  {p.steps && <Steps m={{ steps: p.steps }} title={p.stepsTitle} lead="Each step picks up where the last one finished, so nothing is typed twice." />}
+  {p.steps && <Steps m={{ steps: p.steps }} title={p.stepsTitle} lead="Each step picks up where the last one finished, so nothing is typed twice." bg={p.stepsPhoto ? img(p.stepsPhoto) : undefined} />}
 
   <section class="section-tight" aria-labelledby="rel-title">
     <div class="container">

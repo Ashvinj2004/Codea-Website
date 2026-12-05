@@ -1,9 +1,13 @@
 ---
-/** The workflow a module or product covers, step by step (navy band). Used by FR8 module pages and product pages. */
-interface Props { m: { steps: { title: string; text: string }[] }; title?: string; lead?: string }
-const { m, title = 'One record, from start to finish', lead = 'Each step picks up where the last one finished, so nothing is typed twice.' } = Astro.props;
+/** The workflow a module or product covers, step by step (navy band). Used by FR8 module pages and product pages.
+ *  `bg` puts a photo faintly behind the band (Codea iFleet: the old fleet page's vehicles photo). */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { m: { steps: { title: string; text: string }[] }; title?: string; lead?: string; bg?: ImageMetadata }
+const { m, title = 'One record, from start to finish', lead = 'Each step picks up where the last one finished, so nothing is typed twice.', bg } = Astro.props;
 ---
 <section class="section fr8-navy" id="workflow" aria-labelledby="wf-title">
+  {bg && <Image class="wf-bg" src={bg} alt="" width={1012} widths={[800, 1012]} sizes="100vw" />}
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">How it works</span>
