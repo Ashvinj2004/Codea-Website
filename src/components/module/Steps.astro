@@ -2,11 +2,11 @@
 /** The workflow a module or product covers, step by step (navy band). Used by FR8 module pages and product pages.
  *  `bg` (a path under src/assets/images/) puts a photo faintly behind the band (BandPhoto). */
 import BandPhoto from '../BandPhoto.astro';
-interface Props { m: { steps: { title: string; text: string }[] }; title?: string; lead?: string; bg?: string }
-const { m, title = 'One record, from start to finish', lead = 'Each step picks up where the last one finished, so nothing is typed twice.', bg } = Astro.props;
+interface Props { m: { steps: { title: string; text: string }[] }; title?: string; lead?: string; bg?: string; bgLight?: boolean }
+const { m, title = 'One record, from start to finish', lead = 'Each step picks up where the last one finished, so nothing is typed twice.', bg, bgLight = false } = Astro.props;
 ---
 <section class="section fr8-navy" id="workflow" aria-labelledby="wf-title">
-  {bg && <BandPhoto src={bg} />}
+  {bg && <BandPhoto src={bg} light={bgLight} />}
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">How it works</span>

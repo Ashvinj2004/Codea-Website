@@ -24,6 +24,7 @@ export type Product = {
   steps?: { title: string; text: string }[];
   stepsTitle?: string;
   stepsPhoto?: string;      // photo faintly behind the steps band, path under src/assets/images
+  stepsPhotoLight?: boolean; // darken a bright steps photo (BandPhoto `light`)
   faq: { q: string; a: string }[];
   options: string[];        // "What do you need?" checkboxes in the enquiry form
   related: { icon: string; title: string; text: string; href: string }[];
@@ -195,7 +196,7 @@ export const products: Record<string, Product> = {
       { id: 'delivery', label: 'Delivery', icon: 'truck',
         title: 'Delivery planning and proof of delivery',
         text: 'Plan deliveries by uploading the items to deliver, then give drivers their routes and customers in the app.',
-        points: ['Delivery areas and vehicles', 'Delivery plans from uploaded items, quantities, invoices and customers', 'Routes and customers per route for drivers', 'Mark delivered or not delivered, with a reason', 'Import invoice and dispatch details for orders'],
+        points: ['Delivery areas and vehicles', 'Delivery plans from uploaded items, quantities, invoices and customers', 'Routes and customers per route for drivers', 'Mark delivered or not delivered, with a reason', 'Import invoice and dispatch details for orders', 'High-value goods tagged with GPS or RFID, and customers kept updated on their orders'],
         screen: { url: u('quiq', 'scm/delivery'), title: 'Delivery plan', meta: 'Route 3', head: ['Invoice', 'Customer', 'Items', 'Status'], rows: [
           ['INV-20931', 'Lakeview Traders', '12', 'ok:Delivered'], ['INV-20934', 'Metro Supplies', '4', 'ok:Delivered'], ['INV-20940', 'Sunrise Mart', '9', 'warn:Not delivered'], ['INV-20942', 'Hill Agencies', '6', 'info:Out for delivery'] ] } },
       { id: 'accounts', label: 'Accounts & reports', icon: 'receipt',
@@ -206,6 +207,7 @@ export const products: Record<string, Product> = {
           ['Lakeview Traders', '$8,400', '$15,000', 'ok:Within limit'], ['Sunrise Mart', '$12,950', '$12,000', 'coral:Over limit'], ['Metro Supplies', '$3,100', '$10,000', 'ok:Within limit'], ['Hill Agencies', '$6,200', '45 days', 'warn:Overdue'] ] } },
     ],
     stepsTitle: 'From demand to delivery',
+    stepsPhoto: 'photos/scm-reach-truck.jpg', stepsPhotoLight: true, // from the old Quiq SCM page
     steps: [
       { title: 'Plan demand', text: 'Forecasts and orders in one demand stream.' },
       { title: 'Sell', text: 'Representatives follow journey plans and take orders.' },
