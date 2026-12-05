@@ -1,0 +1,53 @@
+---
+/**
+ * Three overlapping circles and what they make together (used for DevOps on /services/devops/).
+ * The circles slide together as the section scrolls into view. The parts work as tabs (tabs() in site.ts), and the
+ * circles and centre label select too ([data-tab-go]); the chosen circle fills navy (the centre fills all three),
+ * and the panel explains it. Cycles while in view, stops when the visitor picks one.
+ */
+import Icon from '../Icon.astro';
+import type { Venn } from '../../data/services';
+
+interface Props { d: Venn; id: string }
+const { d, id } = Astro.props;
+const [a, b, c, centre] = d.parts;
+// circle centres, label positions and the direction each circle slides in from
+const circles = [
+  { p: a, k: 0, cx: 155, cy: 140, lx: 118, ly: 112, fx: -36, fy: -18 },
+  { p: b, k: 1, cx: 245, cy: 140, lx: 282, ly: 112, fx: 36, fy: -18 },
+  { p: c, k: 2, cx: 200, cy: 218, lx: 200, ly: 270, fx: 0, fy: 36 },
+];
+// labels of two words or more go on two lines so they stay inside their circle
+const lines = (t: string) => { const w = t.split(' '); return w.length > 1 && t.length > 13 ? [w.slice(0, -1).join(' '), w.at(-1)!] : [t]; };
+---
+<div class="sv-venn" data-tabs data-autoplay="4500">
+  <div class="sv-venn-figure">
+    <svg viewBox="0 0 400 340" aria-hidden="true" focusable="false">
+      {circles.map((o) => (
+        <g class="sv-venn-c" data-k={o.k} data-tab-go={`${id}-${o.p.id}`} style={`--fx:${o.fx}px;--fy:${o.fy}px`}>
+          <circle cx={o.cx} cy={o.cy} r="96" />
+          <text x={o.lx} y={o.ly - (lines(o.p.label).length - 1) * 8} text-anchor="middle">
+            {lines(o.p.label).map((l, i) => <tspan x={o.lx} dy={i ? 17 : 0}>{l}</tspan>)}
+          </text>
+        </g>
+      ))}
+      <g class="sv-venn-centre" data-tab-go={`${id}-${centre.id}`}>
+        <text x="200" y="172" text-anchor="middle">{centre.label}</text>
+      </g>
+    </svg>
+  </div>
+  <div class="sv-venn-side">
+    <div class="sv-venn-tabs" role="tablist" aria-label={d.label}>
+      {d.parts.map((p, i) => (
+        <button type="button" class="sv-venn-tab" data-k={i} data-tab={`${id}-${p.id}`} id={`${id}-t-${p.id}`} aria-controls={`${id}-p-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'}>{p.label}</button>
+      ))}
+    </div>
+    {d.parts.map((p, i) => (
+      <div class="sv-venn-panel" data-panel={`${id}-${p.id}`} id={`${id}-p-${p.id}`} aria-labelledby={`${id}-t-${p.id}`} role="tabpanel" hidden={i !== 0}>
+        <h3 class="h3">{p.label}</h3>
+        <p>{p.text}</p>
+        <ul class="check-list">{p.items.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+</div>

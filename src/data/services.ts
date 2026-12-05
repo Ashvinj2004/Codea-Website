@@ -24,6 +24,7 @@ export type Block =
   | { kind: 'groups'; id: string; nav: string; eyebrow: string; title: string; lead?: string; groups: { title: string; items: string[] }[]; surface?: boolean; pipeline?: Pipeline; sensors?: { title: string; items: { icon: string; label: string }[] }; arc?: ArcModel }
   | { kind: 'cards'; id: string; nav: string; eyebrow: string; title: string; lead?: string; items: { name: string; tag?: string; text: string; photo?: string; alt?: string; feature?: boolean; points?: string[]; link?: { label: string; href: string } }[]; surface?: boolean; diagram?: SyncDiagram; paths?: MigrationPaths; showcase?: boolean }
   | { kind: 'features'; id: string; nav: string; eyebrow: string; title: string; lead?: string; surface?: boolean; rows: FeatureRow[] }
+  | { kind: 'venn'; id: string; nav: string; eyebrow: string; title: string; lead?: string; surface?: boolean; venn: Venn }
   | { kind: 'tiers'; id: string; nav: string; eyebrow: string; title: string; lead?: string; surface?: boolean; tiers: Tier[] }
   | { kind: 'compare'; id: string; nav: string; eyebrow: string; title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; surface?: boolean };
 
@@ -64,6 +65,10 @@ export type ArcModel = { label: string; segments: { id: string; icon: string; la
 
 /** A photo-and-text row (components/services/FeatureRows.astro); rows alternate sides. `photo` is under src/assets/images/. */
 export type FeatureRow = { photo: string; alt: string; contain?: boolean; eyebrow: string; title: string; text: string[]; lists: { title: string; items: string[] }[] };
+
+/** Three overlapping circles and what they make together (components/services/VennDiagram.astro). `parts` has
+ *  the three circles then the centre; each has a short text and points. */
+export type Venn = { label: string; parts: { id: string; label: string; text: string; items: string[] }[] };
 
 /** One level of a tiered model (components/services/TiersDiagram.astro), e.g. Solve, Optimize, Grow. */
 export type Tier = { id: string; icon: string; label: string; title: string; text: string; groups: { title?: string; items: string[] }[] };
@@ -876,6 +881,21 @@ export const services: SoftwareService[] = [
       { title: 'Run and improve', text: 'Operate it for you, or support your team as it grows.' },
     ],
     blocks: [
+      // the old DevOps page's only image: development, QA and IT operations overlapping into DevOps
+      {
+        kind: 'venn', id: 'devops-venn', nav: 'What DevOps is', eyebrow: 'What DevOps is',
+        title: 'Where development, testing and operations meet',
+        lead: 'DevOps joins three teams that used to hand work over the wall to each other into one automated way of shipping software.',
+        venn: {
+          label: 'Parts of DevOps',
+          parts: [
+            { id: 'dev', label: 'Development', text: 'Every change is merged and built automatically, so new work reaches testing within minutes, not weeks.', items: ['Version control and branching', 'Automated builds on every change', 'Code review before merge'] },
+            { id: 'qa', label: 'Quality assurance', text: 'Tests and checks run in every pipeline, so problems are caught before they reach your users.', items: ['Automated tests in every pipeline', 'Code analysis with SonarQube', 'Dependency and container scanning'] },
+            { id: 'ops', label: 'IT operations', text: 'Infrastructure as code, automated deployments and monitoring keep every environment consistent and visible.', items: ['Terraform, Ansible and containers', 'Automated, repeatable deployments', 'Monitoring and alerts'] },
+            { id: 'devops', label: 'DevOps', text: 'Where the three meet: one automated pipeline from commit to production, owned together by the people who build and run the software.', items: ['Continuous integration', 'Continuous delivery', 'Shared ownership of releases'] },
+          ],
+        },
+      },
       {
         kind: 'groups', id: 'tools', nav: 'Tools', eyebrow: 'Tools', surface: true,
         title: 'Tools and platforms',

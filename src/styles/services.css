@@ -332,6 +332,43 @@
   .sv-feat-lists .check-list { font-size: 14.5px; }
   .sv-feat-lists:not(.is-two) .check-list { columns: 2; column-gap: 24px; }
 
+  /* ---------- three-circle diagram (components/services/VennDiagram.astro) ---------- */
+  .sv-venn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(20px, 3vw, 40px); border: 1px solid var(--border); border-radius: var(--radius-xl); background: #fff; }
+  .sv-venn-figure svg { display: block; width: 100%; max-width: 460px; height: auto; margin-inline: auto; overflow: visible; }
+  /* --on is 1 for the chosen circle; choosing the centre (DevOps) lights all three a little */
+  .sv-venn-c { --on: 0; cursor: pointer; }
+  .sv-venn-c circle { fill: color-mix(in srgb, var(--navy) calc(var(--on) * 85%), color-mix(in srgb, var(--cyan) 16%, transparent)); stroke: color-mix(in srgb, var(--navy) 35%, transparent); stroke-width: 1.5; mix-blend-mode: multiply; transition: fill .4s var(--ease); }
+  .sv-venn-c text { font: 700 14px var(--font-sans); fill: color-mix(in srgb, #fff calc(var(--on) * 100%), var(--navy)); pointer-events: none; transition: fill .4s; }
+  .sv-venn-c:hover circle { fill: color-mix(in srgb, var(--navy) calc(var(--on) * 85% + 12%), color-mix(in srgb, var(--cyan) 22%, transparent)); }
+  .sv-venn:has(.sv-venn-tab[data-k="0"][aria-selected="true"]) .sv-venn-c[data-k="0"] { --on: 1; }
+  .sv-venn:has(.sv-venn-tab[data-k="1"][aria-selected="true"]) .sv-venn-c[data-k="1"] { --on: 1; }
+  .sv-venn:has(.sv-venn-tab[data-k="2"][aria-selected="true"]) .sv-venn-c[data-k="2"] { --on: 1; }
+  .sv-venn:has(.sv-venn-tab[data-k="3"][aria-selected="true"]) .sv-venn-c { --on: .38; }
+  .sv-venn:has(.sv-venn-tab[data-k="3"][aria-selected="true"]) .sv-venn-c text { fill: var(--navy); }
+  .sv-venn-centre { cursor: pointer; }
+  .sv-venn-centre text { font: 800 19px var(--font-sans); letter-spacing: -.01em; fill: var(--navy); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; transition: fill .4s, stroke .4s; }
+  .sv-venn:has(.sv-venn-tab[data-k="3"][aria-selected="true"]) .sv-venn-centre text { fill: #fff; stroke: var(--navy); }
+  /* the circles slide together as the section scrolls into view */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .sv-venn-c { animation: sv-venn-in linear both; animation-timeline: view(); animation-range: entry 10% entry 80%; }
+      @keyframes sv-venn-in { from { translate: var(--fx) var(--fy); opacity: .2; } to { translate: 0 0; opacity: 1; } }
+    }
+  }
+  .sv-venn-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sv-venn-tab { position: relative; padding: 8px 14px; overflow: hidden; border: 1px solid var(--border); border-radius: 99px; background: var(--surface); font: inherit; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer; transition: background-color .25s, border-color .25s, color .25s; }
+  .sv-venn-tab:hover { border-color: var(--navy); }
+  .sv-venn-tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .sv-venn-tab::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--cyan-bright); }
+  [data-playing] .sv-venn-tab[aria-selected="true"]::after { animation: progress var(--autoplay, 4500ms) linear forwards; }
+  .sv-venn-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sv-venn-panel { margin-top: 22px; }
+  .sv-venn-panel[hidden] { display: none; }
+  .sv-venn-panel:not([hidden]) { animation: sv-fade .45s var(--ease) both; }
+  .sv-venn-panel > p { margin-top: 10px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+  .sv-venn-panel .check-list { margin-top: 14px; font-size: 15px; }
+  @media (prefers-reduced-motion: reduce) { .sv-venn-c circle, .sv-venn-c text { transition: none; } }
+
   /* more client work (short stories without a case study) */
   .sv-sub { margin-bottom: 24px; }
   .sv-clients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -346,6 +383,7 @@
   .sv-client blockquote a { color: var(--accent); font-weight: 600; }
 
   @media (max-width: 1080px) {
+    .sv-venn { grid-template-columns: minmax(0, 1fr); }
     .sv-feat-row { grid-template-columns: minmax(0, 1fr); }
     .sv-feat-row.is-flip .sv-feat-media { order: 0; }
     .sv-feat-media { max-width: 640px; }

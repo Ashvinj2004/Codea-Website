@@ -2,7 +2,7 @@
 /**
  * One optional section of a service page (see Block in services.ts): grouped lists (optionally with an architecture
  * pipeline and a sensor grid), cards (optionally with a sync diagram, or migration paths in place of the cards) or a
- * comparison table, a tiered model (staircase), or alternating photo-and-text rows.
+ * comparison table, a tiered model (staircase), alternating photo-and-text rows, or a three-circle diagram.
  */
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
@@ -14,6 +14,7 @@ import TiersDiagram from './TiersDiagram.astro';
 import AppShowcase from './AppShowcase.astro';
 import ArcDiagram from './ArcDiagram.astro';
 import FeatureRows from './FeatureRows.astro';
+import VennDiagram from './VennDiagram.astro';
 import type { Block } from '../../data/services';
 interface Props { b: Block }
 const { b } = Astro.props;
@@ -72,6 +73,8 @@ const titleId = `${b.id}-title`;
     )}
 
     {b.kind === 'features' && <FeatureRows rows={b.rows} />}
+
+    {b.kind === 'venn' && <VennDiagram d={b.venn} id={b.id} />}
 
     {b.kind === 'tiers' && <TiersDiagram tiers={b.tiers} id={b.id} label={b.title} />}
 
