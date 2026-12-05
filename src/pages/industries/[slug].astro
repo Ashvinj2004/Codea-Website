@@ -8,6 +8,7 @@ import SubNav from '../../components/SubNav.astro';
 import Faq from '../../components/Faq.astro';
 import CaseCard from '../../components/cases/CaseCard.astro';
 import CaseCta from '../../components/cases/CaseCta.astro';
+import AppJourney from '../../components/industry/AppJourney.astro';
 import { industryPages, type IndustryPage } from '../../data/industries';
 import { cases } from '../../data/cases';
 import { company } from '../../data/site';
@@ -26,6 +27,7 @@ const contact = `/contact/?topic=${p.topic}`;
 const related = cases.filter((c) => p.caseIndustry?.includes(c.industry)).slice(0, 3);
 const links = [
   { href: '#products', label: 'Products' },
+  ...(p.journey ? [{ href: `#${p.journey.id}`, label: p.journey.app }] : []),
   { href: '#services', label: 'Services' },
   ...(related.length ? [{ href: '#cases', label: 'Case studies' }] : []),
   ...(p.faq ? [{ href: '#faq', label: 'FAQ' }] : []),
@@ -120,6 +122,8 @@ if (stack) wide.fill(true);
       </ul>
     </div>
   </section>
+
+  {p.journey && <AppJourney j={p.journey} />}
 
   <section class="section-tight" id="services" aria-labelledby="svc-title">
     <div class="container">

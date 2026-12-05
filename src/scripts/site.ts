@@ -108,6 +108,10 @@ function tabs() {
       });
     });
     panels.forEach((p) => p.setAttribute('role', 'tabpanel'));
+    // "Next step" buttons inside a panel: select that tab and stop autoplay
+    own<HTMLButtonElement>('[data-tab-go]').forEach((b) => b.addEventListener('click', () => {
+      stop(); root.dataset.stopped = ''; select(b.dataset.tabGo!, true);
+    }));
     select((tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0]).dataset.tab!);
 
     const ms = Number(root.dataset.autoplay);

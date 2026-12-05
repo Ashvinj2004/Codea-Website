@@ -41,6 +41,25 @@ export type IndustryPage = {
   services: { icon: string; title: string; text: string; href: string }[];
   caseIndustry?: string[];
   faq?: { q: string; a: string }[];
+  journey?: Journey;        // an interactive app walkthrough (components/industry/AppJourney.astro)
+};
+
+/** A phone screen in an app walkthrough. Everything shown is an illustration with sample data. */
+export type PhoneScreen = {
+  title: string;
+  sub?: string;
+  big?: { value: string; label: string; progress?: number }; // a large figure, with an optional progress bar (0–1)
+  video?: { initials: string; caption: string };              // a video call area
+  items: { k: string; v?: string; chip?: { tone: 'ok' | 'info' | 'warn' | 'gray'; text: string } }[];
+  cta?: string;
+};
+export type Journey = {
+  id: string;
+  app: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  steps: { id: string; icon: string; label: string; title: string; text: string; screen: PhoneScreen }[];
 };
 
 const svc = {
@@ -402,6 +421,53 @@ export const industryPages: IndustryPage[] = [
       svc.mobile,
       svc.custom,
     ],
+    // The Smart Consult patient app, from the old Codea Treat page (its five-step "Codea SMART CONSULT App" strip)
+    journey: {
+      id: 'patient-app',
+      app: 'Smart Consult',
+      eyebrow: 'Codea Smart Consult',
+      title: 'The patient app, from booking to video consultation',
+      lead: 'No more calling clinics, standing in long queues or waiting rooms. With Codea Treat’s Smart Consult app, patients book, follow their token live, and get prescriptions, reports and bills on their phone.',
+      steps: [
+        { id: 'book', icon: 'calendar-plus', label: 'Book or cancel',
+          title: 'Book and cancel appointments for the whole family',
+          text: 'Patients find the right clinic, see its doctors, their experience and availability, and book, schedule or cancel appointments for themselves and their family. No double bookings, online or at the desk.',
+          screen: { title: 'Book an appointment', sub: 'City Clinic · General medicine', items: [
+            { k: 'Dr. A. Menon', v: '10:30', chip: { tone: 'ok', text: 'Available' } },
+            { k: 'Dr. S. Rao', v: '11:15', chip: { tone: 'ok', text: 'Available' } },
+            { k: 'Dr. K. Iyer', v: '12:00', chip: { tone: 'gray', text: 'Full' } },
+            { k: 'Booking for', v: 'Anna (daughter)' } ], cta: 'Book the 10:30 slot' } },
+        { id: 'token', icon: 'bell-ring', label: 'Live token alerts',
+          title: 'A smart token, and its progress live',
+          text: 'Patients get a token number and an estimated time to be at the clinic, then follow the token’s progress on their phone, so they arrive when the doctor is ready. Next-visit reminders and alerts, such as a doctor on leave, arrive the same way.',
+          screen: { title: 'Your token', sub: 'Dr. A. Menon · today', big: { value: 'T-15', label: 'Now serving T-12 · be at the clinic by 10:42', progress: 0.72 }, items: [
+            { k: 'Estimated time', v: '10:42' },
+            { k: 'Next visit', v: '18 Dec' },
+            { k: 'Reminders', chip: { tone: 'info', text: 'On' } } ] } },
+        { id: 'records', icon: 'file-text', label: 'Prescriptions & reports',
+          title: 'Prescriptions and lab reports on the phone',
+          text: 'The doctor’s digitally signed prescription, with diagnosis, medicines, dosage and the next consultation date, reaches the patient’s app. Lab reports follow as soon as the lab finalises them. No paper to lose.',
+          screen: { title: 'My records', sub: 'Anna · 2 new', items: [
+            { k: 'Prescription · Dr. A. Menon', v: 'Today', chip: { tone: 'ok', text: 'New' } },
+            { k: 'Lab report · Blood count', v: 'Today', chip: { tone: 'ok', text: 'Ready' } },
+            { k: 'Prescription · Dr. S. Rao', v: '12 Nov' },
+            { k: 'Lab report · HbA1c', v: '12 Nov' } ] } },
+        { id: 'pay', icon: 'credit-card', label: 'Bills & payments',
+          title: 'Every bill in one place, paid securely online',
+          text: 'Registration and consultation fees, lab and pharmacy bills appear in the app and can be paid securely online, or at the clinic’s billing desk. Medicines are ready to collect once paid, so queues stay short.',
+          screen: { title: 'Bills', sub: 'Visit · today', items: [
+            { k: 'Consultation', v: '₹400' },
+            { k: 'Lab tests', v: '₹650' },
+            { k: 'Pharmacy', v: '₹312' },
+            { k: 'Total', v: '₹1,362' } ], cta: 'Pay ₹1,362 securely' } },
+        { id: 'video', icon: 'video', label: 'Video consultation',
+          title: 'See a specialist from anywhere',
+          text: 'Managed video consultations use the same token system, with scheduled slots and advance online payment. The e-prescription reaches the patient and the clinic’s pharmacy, which can deliver the medicines home.',
+          screen: { title: 'Video consultation', sub: 'Token V-03 · 6:30 pm', video: { initials: 'AM', caption: 'Dr. A. Menon' }, items: [
+            { k: 'Payment', chip: { tone: 'ok', text: 'Paid online' } },
+            { k: 'Prescription', v: 'To pharmacy' } ] } },
+      ],
+    },
     faq: [
       { q: 'Which clinics is Codea Treat for?', a: 'Allopathy, dental, Ayurveda and homeopathy clinics. It offers almost everything a hospital management system does, sized for a clinic.' },
       { q: 'Can patients book and see reports on their phone?', a: 'Yes. With the Smart Consult app patients book and cancel appointments, follow their token live, get next-visit reminders, and see prescriptions, lab reports and bills.' },
