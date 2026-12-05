@@ -1,0 +1,116 @@
+/**
+ * Company pages (/company/…, /careers/). Facts come from the old site's Perspective, Innovation, CSR, Diversity,
+ * Partners and Careers pages and the 2019 leadership announcement. TODO_CONFIRM items are listed in CONTENT-TODO.md.
+ */
+import type { ImageMetadata } from 'astro';
+import { img } from './site';
+
+const P = (f: string) => img('company/' + f);
+
+/* ---------------------------------------------------------------- about */
+export const about = {
+  // "Codea in a nutshell" on the old Perspective page; 500+ clients and 6 countries are confirmed by Codea
+  stats: [
+    { value: 500, suffix: '+', label: 'Clients served' },
+    { value: 600, suffix: '+', label: 'Projects delivered' },
+    { value: 6, suffix: '', label: 'Countries we operate in' },
+    { value: 200, suffix: '+', label: 'Client teams augmented' },
+  ],
+  pillars: [
+    { icon: 'ship', title: 'Codea FR8 logistics ERP', text: 'Our flagship product runs forwarding, warehousing, transport, container freight stations and accounting in one system.', href: '/solutions/logistics-erp/' },
+    { icon: 'code', title: 'Software engineering and IT', text: 'Custom software, AI, cloud, modernisation, testing and dedicated teams for clients in the US, UK and beyond.', href: '/services/' },
+    { icon: 'shield-check', title: 'Cybersecurity', text: 'Penetration testing, security assessments, managed SOC, SIEM and compliance from our certified team.', href: '/services/cybersecurity/' },
+    { icon: 'layout-grid', title: 'Industry software', text: 'ERP, retail, hospitality, healthcare, fleet and HR products for the industries we know best.', href: '/industries/' },
+  ],
+  timeline: [
+    { year: '2008', text: 'Codea is founded in India, with its delivery hub in Kochi, Kerala.' },
+    { year: '2009', text: 'Codea opens in the United States and the United Kingdom. The head office is in New York.' },
+    { year: '2019', text: 'A three-year digital transformation engagement with NCFS Freight and Logistics, and an extended alliance with Triune for hospitality in the Middle East.', href: '/insights/news/' },
+    { year: '2024', text: 'Codea builds an ERP for Kochi Salem Pipeline, a joint venture of Indian Oil Corporation and Bharat Petroleum.', href: '/case-studies/ksppl/' },
+  ],
+  values: [
+    { photo: P('team-collab.jpg'), title: 'Truly agile. Awake when you are.', text: 'Our teams become an extension of yours, adapting to your needs. Offices in the US, UK and India keep us close to your working day.' },
+    { photo: P('team-desk.jpg'), title: 'Always learning, always delivering', text: 'We combine agile and DevOps to keep process discipline without slowing down, and our people are committed to learning and sharing.' },
+    { photo: P('team-review.jpg'), title: 'Flexible and collaborative', text: 'Big enough to deliver, small enough to stay flexible: attentive leadership and one team across consulting, engineering and operations.' },
+  ],
+  innovation: {
+    lead: 'The Spark Innovation Ecosystem (SIE) looks beyond what Codea and its partners build in house, drawing on start-ups, academic research and practitioners across industries.',
+    items: [
+      { photo: P('sie-lab.jpg'), title: 'SIE Lab', text: 'A collaboration platform that connects established enterprises with promising start-ups, bringing trust, understanding and distribution to new ideas.' },
+      { photo: P('sie-ignite.jpg'), title: 'Ignite Accelerator', text: 'Works with universities, research institutes and industry bodies to find technologies and frameworks that are ready to be applied.' },
+      { photo: P('sie-cocreation.jpg'), title: 'Co-creation Hub', text: 'Builds proofs of concept, prototypes and pilots for strategic clients in three steps: scoping, resourcing and executing.' },
+    ],
+  },
+};
+
+/* ---------------------------------------------------------------- leadership */
+// TODO_CONFIRM: names and titles are from the May 2019 announcement. Current roles, photos and short bios needed.
+export const leaders = [
+  { name: 'Jacob George', role: 'President and Chief Executive Officer' },
+  { name: 'Bino Jose', role: 'Enterprise Business, Strategic Partnerships and Alliances' },
+  { name: 'Jaison Jose', role: 'Chief of Partnerships and Alliances' },
+  { name: 'Deepthi Jose', role: 'Head of Microsoft Technologies' },
+  { name: 'Baby John', role: 'Head of Marketing' },
+];
+
+/* ---------------------------------------------------------------- CSR and diversity */
+export const csr = {
+  community: [
+    { icon: 'presentation', title: 'Tech seminars in universities', text: 'Our engineers deliver technology seminars for university students.' },
+    { icon: 'users', title: 'Meetups and conferences', text: 'We host technology meetups and sponsor conferences.' },
+    { icon: 'graduation-cap', title: 'Workshops for girls in school', text: 'Workshops with high school students, with a focus on women’s empowerment.' },
+  ],
+  environment: [
+    'Waste sorting containers in every Codea location',
+    'Reusable or biodegradable containers to cut waste',
+    'Responsible disposal of batteries and contaminated materials',
+    '700 trees planted in 2017 to offset carbon',
+  ],
+  diversity: [
+    { title: 'Invest', text: 'We invest in our people, benchmarking our policies and procedures with regular reviews and meeting specialised training needs.' },
+    { title: 'Initiate', text: 'We run programmes that help our people learn about different ethnicities, geographies and cultures, and see where they can help those in need.' },
+    { title: 'Involve', text: '“Nobody brings change alone, but everyone can contribute.” We work with our employees to understand their needs and plan action together.' },
+  ],
+};
+
+/* ---------------------------------------------------------------- partners */
+export const partnerPrograms: { id: string; photo: ImageMetadata; title: string; text: string; points: string[] }[] = [
+  {
+    id: 'strategic', photo: P('partner-strategic.jpg'), title: 'Strategic partners',
+    text: 'Grow into new technology areas with Codea behind you. Our partner-centric approach helps strategic partners expand their footprint and revenue.',
+    points: ['Offer leading-edge technology solutions', 'Use our pre-sales, market research, consultants and development team', 'Grow revenue while keeping operating costs down', 'Build joint solutions with other partners'],
+  },
+  {
+    id: 'business', photo: P('partner-business.jpg'), title: 'Business partners',
+    text: 'Sell, resell and implement Codea software, including ERP, HRMS, AI, cloud and industrial IoT solutions, and take part in delivery, implementation and support.',
+    points: ['Sell and resell Codea products', 'Implement and support them for your clients', 'Help shape new features and custom solutions'],
+  },
+  {
+    id: 'development', photo: P('partner-development.jpg'), title: 'Development partners',
+    text: 'Integrate your applications with Codea software to give clients a complete, connected solution.',
+    points: ['Marketing and technical support', 'Access to product upgrades and demos', 'Technical documentation and tools'],
+  },
+  {
+    id: 'consultants', photo: P('partner-consultant.jpg'), title: 'Certified consultants',
+    text: 'For independent consultants, or consultants at a Codea business partner, who want to be certified to implement, install and support Codea software.',
+    points: ['Certification on Codea products', 'The full Codea product catalogue', 'The same benefits as business partners'],
+  },
+];
+export const partnerBenefits = [
+  { icon: 'badge-check', title: 'Free to join', text: 'No up-front payment.' },
+  { icon: 'graduation-cap', title: 'Training included', text: 'Technical and sales training.' },
+  { icon: 'megaphone', title: 'Marketing support', text: 'Tailored marketing and content.' },
+  { icon: 'coins', title: 'Commissions', text: 'Commissions and other incentives.' },
+];
+
+/* ---------------------------------------------------------------- careers */
+export const careers = {
+  why: [
+    { icon: 'sprout', title: 'Grow with us', text: 'We look for passionate, talented people and help them grow, professionally and as socially responsible individuals.' },
+    { icon: 'book-open', title: 'Keep learning', text: 'Training and development for the whole Codea community, and a culture of learning and sharing.' },
+    { icon: 'globe', title: 'Work with global clients', text: 'Complex challenges in AI, ERP, logistics, apps and security, for clients in the US, UK, Middle East and India.' },
+    { icon: 'heart-handshake', title: 'Belong', text: 'An equal opportunity employer with diversity and inclusion programmes, and volunteering in our communities.' },
+  ],
+  // TODO_CONFIRM: current openings (the old site still lists three roles from 2020) and a careers email address
+  openings: [] as { title: string; place: string; type: string; href: string }[],
+};

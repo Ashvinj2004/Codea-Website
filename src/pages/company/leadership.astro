@@ -1,0 +1,67 @@
+---
+/** Leadership: /company/leadership/. Names and titles from the 2019 announcement until Codea confirms current roles. */
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Todo from '../../components/Todo.astro';
+import PageHero from '../../components/PageHero.astro';
+import CaseCta from '../../components/cases/CaseCta.astro';
+import { leaders } from '../../data/company';
+import { company } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/cases.css';
+import '../../styles/company.css';
+
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.name,
+  url: Astro.site?.toString(),
+  employee: leaders.map((l) => ({ '@type': 'Person', name: l.name, jobTitle: l.role })),
+};
+---
+<Base title="Leadership: the team behind Codea Technologies" description="Meet the leadership team of Codea Technologies, the logistics ERP, software engineering and cybersecurity company headquartered in New York.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About Codea', href: '/company/about/' }, { label: 'Leadership', href: '/company/leadership/' }]}
+    eyebrow="Leadership"
+    title="The team behind Codea"
+    lead="Attentive leadership is part of how we work: the people who run Codea stay close to our clients and our teams."
+  />
+
+  <section class="section-tight" aria-labelledby="lead-title">
+    <div class="container">
+      <h2 class="sr-only" id="lead-title">Leadership team</h2>
+      <p class="co-note"><Todo note="names and titles are from the May 2019 announcement; confirm current roles, photos and short bios" /></p>
+      <ul class="co-leaders">
+        {leaders.map((l, i) => (
+          <li class:list={['card', 'co-leader', 'reveal', { 'co-leader-lead': i === 0 }]}>
+            <span class="co-avatar" aria-hidden="true">{initials(l.name)}</span>
+            <div>
+              <h3 class="h4">{l.name}</h3>
+              <p>{l.role}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight bg-surface" aria-labelledby="join-title">
+    <div class="container co-join">
+      <div>
+        <h2 class="h3" id="join-title">Want to work with us?</h2>
+        <p>We are always looking for passionate, talented people.</p>
+      </div>
+      <a class="link-arrow" href="/careers/">See careers at Codea<Icon name="arrow-right" /></a>
+    </div>
+  </section>
+
+  <CaseCta
+    title="Talk to our leadership team"
+    text="About a partnership, a large programme or anything else. We reply within one business day."
+    primary={{ label: 'Contact us', href: '/contact/' }}
+    secondary={{ label: 'About Codea', href: '/company/about/' }}
+  />
+</Base>

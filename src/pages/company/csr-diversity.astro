@@ -1,0 +1,85 @@
+---
+/** CSR & diversity: /company/csr-diversity/. Combines the old site's CSR Initiatives and Diversity pages. */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import SubNav from '../../components/SubNav.astro';
+import CaseCta from '../../components/cases/CaseCta.astro';
+import { csr } from '../../data/company';
+import { img } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/fr8.css';
+import '../../styles/cases.css';
+import '../../styles/company.css';
+---
+<Base title="CSR and diversity at Codea Technologies" description="How Codea gives back: volunteer-run community programmes in Kerala, tech seminars and workshops, the Codea Ambiental environmental programme, and diversity and inclusion focused on gender and disability.">
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About Codea', href: '/company/about/' }, { label: 'CSR & diversity', href: '/company/csr-diversity/' }]}
+    eyebrow="CSR & diversity"
+    title="Helping transform communities"
+    lead="Codea has a long-standing commitment to corporate responsibility. We set ambitious goals and invest in environmental sustainability, diversity and inclusion, responsible supply chains and social impact."
+  />
+
+  <SubNav title="CSR & diversity" mark={false} cta={{ label: 'Get in touch', href: '/contact/' }} links={[
+    { href: '#community', label: 'Community' },
+    { href: '#environment', label: 'Environment' },
+    { href: '#diversity', label: 'Diversity & inclusion' },
+  ]} />
+
+  <section class="section" id="community" aria-labelledby="com-title">
+    <div class="container co-split">
+      <div class="section-head">
+        <span class="eyebrow">Community</span>
+        <h2 class="h2" id="com-title">Volunteers who believe in the power of technology</h2>
+        <p class="lead">We take part directly in community initiatives in the villages of Kerala in South India. All of our programmes are run by volunteers who believe in inspiring people through technology.</p>
+      </div>
+      <ul class="co-list">
+        {csr.community.map((c) => (
+          <li class="reveal"><span class="ico ico-navy"><Icon name={c.icon} /></span><div><b>{c.title}</b><p>{c.text}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section fr8-navy" id="environment" aria-labelledby="env-title">
+    <div class="container co-split">
+      <div class="section-head">
+        <span class="eyebrow">Environment</span>
+        <h2 class="h2" id="env-title">Codea Ambiental</h2>
+        <p class="lead">Our environmental programme reduces our impact on ecosystems and strengthens our commitment to sustainable development, from waste management and resource use to carbon offsetting.</p>
+      </div>
+      <ul class="co-env">
+        {csr.environment.map((e) => <li class="reveal"><Icon name="leaf" />{e}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="diversity" aria-labelledby="div-title">
+    <div class="container co-split co-split-photo">
+      <div>
+        <span class="eyebrow">Diversity & inclusion</span>
+        <h2 class="h2" id="div-title">Everyone is unique, and that makes us better</h2>
+        <p class="lead co-lead">The different backgrounds our people come from add to the points of view and experience they bring to the table. We embrace difference and treat everyone with dignity and respect, and we are an equal opportunity employer.</p>
+        <p class="co-body">We give every aspect of diversity equal importance, and we have picked two focus areas for our programmes: <strong>gender</strong> and <strong>disability</strong>. We also recruit talent from diverse backgrounds, nationalities and ethnicities.</p>
+      </div>
+      <figure class="co-side-photo">
+        <Image src={img('company/inclusion.jpg')} alt="Portraits of nine people of different ages, genders and ethnicities" width={640} widths={[400, 640]} sizes="(max-width: 1080px) 100vw, 460px" />
+      </figure>
+    </div>
+    <div class="container">
+      <ul class="grid g-3 co-iii">
+        {csr.diversity.map((d, i) => (
+          <li class="card reveal"><span class="co-iii-n" aria-hidden="true">0{i + 1}</span><b>{d.title}</b><p>{d.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CaseCta
+    title="Want to know more about our approach to CSR?"
+    text="Or partner with us on a community programme. We reply within one business day."
+    primary={{ label: 'Get in touch', href: '/contact/' }}
+    secondary={{ label: 'Careers at Codea', href: '/careers/' }}
+  />
+</Base>

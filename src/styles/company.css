@@ -1,0 +1,101 @@
+/* Company pages: about, leadership, CSR & diversity, partners, careers (/company/…, /careers/). */
+@layer sections {
+  .co-sub { margin-bottom: 24px; }
+  .co-hero-photo { margin: 0; }
+  .co-hero-photo img { width: 100%; height: auto; aspect-ratio: 1; max-height: 440px; object-fit: cover; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); }
+
+  /* icon cards that link somewhere (what we do, more about Codea, careers) */
+  .co-pillar { display: flex; flex-direction: column; gap: 10px; height: 100%; }
+  .co-pillar .ico { margin-bottom: 4px; }
+  .co-pillar b { font-size: 17px; }
+  .co-pillar p { font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+  .co-pillar .link-arrow { margin-top: auto; padding-top: 6px; }
+
+  /* text left, list right */
+  .co-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .co-split > .section-head { margin-bottom: 0; }
+  .co-lead { margin-top: 16px; }
+  .co-body { margin-top: 14px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+
+  /* timeline */
+  .co-timeline { display: grid; gap: 0; border-left: 2px solid var(--border-strong); margin-left: 8px; }
+  .co-timeline li { position: relative; padding: 0 0 26px 28px; }
+  .co-timeline li:last-child { padding-bottom: 0; }
+  .co-timeline li::before { content: ""; position: absolute; left: -8px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--cyan); }
+  .co-year { font-size: 22px; font-weight: 800; letter-spacing: -.01em; color: var(--navy); }
+  .co-timeline p { margin-top: 4px; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+
+  /* photo cards */
+  .co-photo-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .co-photo { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); }
+  .co-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .co-photo-body { display: grid; gap: 8px; padding: 22px 24px 26px; }
+  .co-photo-body b { font-size: 17px; }
+  .co-photo-body p { font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+  .co-inno { border-radius: var(--radius-lg); overflow: hidden; background: var(--navy-2); border: 1px solid var(--navy-line); }
+  .co-inno .co-photo-body b { color: #fff; }
+  .co-inno .co-photo-body p { color: var(--on-navy-muted); }
+
+  /* leadership */
+  .co-note { margin-bottom: 20px; }
+  .co-leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .co-leader { display: flex; gap: 18px; align-items: center; }
+  .co-leader p { margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+  .co-leader-lead { grid-column: span 2; }
+  .co-avatar { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: 20px; letter-spacing: .02em; }
+  .co-leader-lead .co-avatar { width: 84px; height: 84px; font-size: 26px; background: linear-gradient(135deg, var(--navy), var(--cyan-ink)); }
+  .co-join { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .co-join p { margin-top: 4px; color: var(--muted); }
+
+  /* CSR */
+  .co-list { display: grid; gap: 14px; }
+  .co-list li { display: flex; gap: 16px; padding: 20px 22px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff; }
+  .co-list b { font-size: 16.5px; }
+  .co-list p { margin-top: 4px; font-size: 14.5px; color: var(--muted); }
+  .co-env { display: grid; gap: 12px; }
+  .co-env li { display: flex; gap: 12px; align-items: center; padding: 16px 20px; border-radius: var(--radius-lg); background: var(--navy-2); border: 1px solid var(--navy-line); font-weight: 600; }
+  .co-env .icon { flex: none; width: 22px; height: 22px; color: var(--on-navy-accent); }
+  .co-split-photo { align-items: center; margin-bottom: clamp(32px, 4vw, 48px); }
+  .co-side-photo { margin: 0; }
+  .co-side-photo img { width: 100%; height: auto; max-width: 460px; margin-left: auto; border-radius: var(--radius-xl); }
+  .co-iii li { display: grid; gap: 8px; align-content: start; }
+  .co-iii-n { font-size: 13px; font-weight: 800; color: var(--cyan-ink); letter-spacing: .08em; }
+  .co-iii b { font-size: 20px; }
+  .co-iii p { font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+  /* partners */
+  .co-benefit { display: flex; gap: 14px; align-items: flex-start; }
+  .co-benefit b { font-size: 16px; }
+  .co-benefit p { margin-top: 2px; font-size: 14.5px; color: var(--muted); }
+  .co-programs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .co-program { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); padding: 0; overflow: hidden; scroll-margin-top: calc(var(--header-h) + 24px); }
+  .co-program .co-photo { aspect-ratio: auto; min-height: 100%; }
+  .co-program-body { display: flex; flex-direction: column; gap: 12px; padding: 24px 26px 26px; }
+  .co-program-body > p { font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .co-program-body .check-list { font-size: 14.5px; }
+  .co-program-body .link-arrow { margin-top: auto; padding-top: 4px; }
+
+  /* careers */
+  .co-nojobs { display: flex; gap: 18px; align-items: flex-start; max-width: 860px; }
+  .co-nojobs b { font-size: 18px; }
+  .co-nojobs p { margin-top: 6px; color: var(--muted); line-height: 1.65; }
+  .co-jobs { display: grid; gap: 12px; }
+  .co-job { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; }
+  .co-job span { color: var(--muted); font-size: 14.5px; }
+  .co-place { display: flex; gap: 14px; align-items: flex-start; }
+  .co-place .icon { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--cyan-ink); }
+  .co-place b { font-size: 16.5px; }
+  .co-place p { margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+
+  @media (max-width: 1080px) {
+    .co-split { grid-template-columns: minmax(0, 1fr); }
+    .co-programs { grid-template-columns: minmax(0, 1fr); }
+    .co-hero-photo img { aspect-ratio: 16 / 9; max-height: 360px; }
+  }
+  @media (max-width: 760px) {
+    .co-leaders { grid-template-columns: minmax(0, 1fr); }
+    .co-leader-lead { grid-column: auto; }
+    .co-program { grid-template-columns: minmax(0, 1fr); }
+    .co-program .co-photo { aspect-ratio: 16 / 9; }
+  }
+}

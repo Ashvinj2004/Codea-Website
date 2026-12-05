@@ -1,0 +1,65 @@
+---
+/** Partners: /company/partners/. The four partner programmes from the old site's Partners page. */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import CaseCta from '../../components/cases/CaseCta.astro';
+import { partnerPrograms, partnerBenefits } from '../../data/company';
+import { FOUNDED_YEAR } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/cases.css';
+import '../../styles/company.css';
+
+const contact = '/contact/?topic=partnership';
+---
+<Base title="Partner with Codea: strategic, business and development partners" description="Codea's partner programmes for strategic partners, resellers and implementers, development partners and certified consultants. Free to join, with training, marketing support and commissions.">
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About Codea', href: '/company/about/' }, { label: 'Partners', href: '/company/partners/' }]}
+    eyebrow="Partners"
+    title="Grow with Codea"
+    lead={`Since ${FOUNDED_YEAR}, we have worked with partners to build profitable businesses across the globe. Our partners sell, implement and extend Codea software, and help shape what we build next.`}
+    primary={{ label: 'Become a partner', href: contact }}
+    secondary={{ label: 'See the programmes', href: '#programmes' }}
+  />
+
+  <section class="section-tight bg-surface" aria-labelledby="ben-title">
+    <div class="container">
+      <h2 class="h3 co-sub" id="ben-title">Every programme includes</h2>
+      <ul class="grid g-4">
+        {partnerBenefits.map((b) => (
+          <li class="co-benefit reveal"><span class="ico ico-navy"><Icon name={b.icon} /></span><div><b>{b.title}</b><p>{b.text}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="programmes" aria-labelledby="prog-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Programmes</span>
+        <h2 class="h2" id="prog-title">Four ways to partner</h2>
+      </div>
+      <ul class="co-programs">
+        {partnerPrograms.map((p) => (
+          <li class="card co-program reveal" id={p.id}>
+            <div class="co-photo"><Image src={p.photo} alt="" width={600} widths={[400, 600]} sizes="(max-width: 760px) 100vw, 360px" /></div>
+            <div class="co-program-body">
+              <h3 class="h3">{p.title}</h3>
+              <p>{p.text}</p>
+              <ul class="check-list">{p.points.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
+              <a class="link-arrow" href={contact}>Talk to us about this programme<Icon name="arrow-right" /></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CaseCta
+    title="Let's talk partner opportunities"
+    text="Tell us about your business and the programme that interests you. We reply within one business day."
+    primary={{ label: 'Become a partner', href: contact }}
+    secondary={{ label: 'About Codea', href: '/company/about/' }}
+  />
+</Base>

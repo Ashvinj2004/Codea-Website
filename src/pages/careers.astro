@@ -1,0 +1,92 @@
+---
+/** Careers: /careers/. Openings come from careers.openings in src/data/company.ts; until Codea sends current roles the
+ * page invites general applications. */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Todo from '../components/Todo.astro';
+import PageHero from '../components/PageHero.astro';
+import CaseCta from '../components/cases/CaseCta.astro';
+import { careers } from '../data/company';
+import { offices, company, img } from '../data/site';
+import '../styles/home.css';
+import '../styles/fr8.css';
+import '../styles/cases.css';
+import '../styles/company.css';
+---
+<Base title="Careers at Codea Technologies" description="Build logistics ERP, enterprise software and security solutions with Codea. Teams in Kochi, New York and London.">
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Careers', href: '/careers/' }]}
+    eyebrow="Careers"
+    title="We just want great people working for us"
+    lead="Codea keeps growing, with clients in new markets across the globe. Join a team that builds next-generation enterprise software, from logistics ERP to AI and cybersecurity."
+    primary={{ label: 'See open roles', href: '#openings' }}
+    secondary={{ label: 'Life at Codea', href: '#why' }}
+  >
+    <figure class="co-hero-photo">
+      <Image src={img('company/team-collab.jpg')} alt="Codea colleagues working together around a laptop" width={560} widths={[400, 560]} sizes="(max-width: 1080px) 100vw, 480px" loading="eager" />
+    </figure>
+  </PageHero>
+
+  <section class="section" id="why" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Life at Codea</span>
+        <h2 class="h2" id="why-title">Grow with us</h2>
+      </div>
+      <ul class="grid g-4">
+        {careers.why.map((w) => (
+          <li class="card co-pillar reveal"><span class="ico ico-navy"><Icon name={w.icon} /></span><b>{w.title}</b><p>{w.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-surface" id="openings" aria-labelledby="open-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Open roles</span>
+        <h2 class="h2" id="open-title">Current openings</h2>
+      </div>
+      {careers.openings.length > 0 ? (
+        <ul class="co-jobs">
+          {careers.openings.map((j) => (
+            <li><a class="card co-job" href={j.href}><b>{j.title}</b><span>{j.place} · {j.type}</span><Icon name="arrow-right" /></a></li>
+          ))}
+        </ul>
+      ) : (
+        <div class="card co-nojobs">
+          <span class="ico ico-navy"><Icon name="mail" /></span>
+          <div>
+            <b>No roles are listed right now</b>
+            <p>We are always happy to hear from passionate, talented people. Send your CV and a short note about the work you want to do to <a class="text-link" href={`mailto:${company.email}?subject=Job%20application`}>{company.email}</a>. <Todo note="current openings and a careers email address" /></p>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="where-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Where you'd work</span>
+        <h2 class="h2" id="where-title">Teams in three countries</h2>
+      </div>
+      <ul class="grid g-3">
+        {offices.map((o) => (
+          <li class="card co-place reveal">
+            <Icon name="map-pin" />
+            <div><b>{o.city}, {o.country}</b><p>{o.role || 'Office'}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CaseCta
+    title="Questions about working at Codea?"
+    text="Get in touch. We reply within one business day."
+    primary={{ label: 'Contact us', href: '/contact/?topic=other' }}
+    secondary={{ label: 'About Codea', href: '/company/about/' }}
+  />
+</Base>

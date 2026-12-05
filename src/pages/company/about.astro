@@ -1,0 +1,172 @@
+---
+/** About Codea: /company/about/. Content from src/data/company.ts (old Perspective and Innovation pages). */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import CaseCta from '../../components/cases/CaseCta.astro';
+import { about } from '../../data/company';
+import { offices, company, img, FOUNDED_YEAR } from '../../data/site';
+import '../../styles/home.css';
+import '../../styles/fr8.css';
+import '../../styles/cases.css';
+import '../../styles/company.css';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About Codea Technologies',
+  url: new URL('/company/about/', Astro.site).href,
+  mainEntity: { '@type': 'Organization', name: company.name, foundingDate: String(FOUNDED_YEAR), url: Astro.site?.toString() },
+};
+const more = [
+  { icon: 'users', title: 'Leadership', text: 'The people who run Codea.', href: '/company/leadership/' },
+  { icon: 'leaf', title: 'CSR & diversity', text: 'Our communities, environment and inclusion.', href: '/company/csr-diversity/' },
+  { icon: 'handshake', title: 'Partners', text: 'Partner programmes for resellers, developers and consultants.', href: '/company/partners/' },
+  { icon: 'briefcase', title: 'Careers', text: 'Grow with us.', href: '/careers/' },
+];
+---
+<Base title="About Codea Technologies: logistics ERP, software engineering and cybersecurity" description={`Codea Technologies builds logistics ERP, enterprise software and cybersecurity services. Founded in ${FOUNDED_YEAR} in India, headquartered in New York, with offices in the UK and a delivery hub in Kochi.`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About Codea', href: '/company/about/' }]}
+    eyebrow="About Codea"
+    title="We love coding, but our purpose goes beyond it"
+    lead={`Since ${FOUNDED_YEAR}, Codea has built software that runs real operations: logistics ERP, enterprise applications and security for businesses in the US, UK, the Middle East and India. For us, success also means making a positive difference in the communities where we work.`}
+    primary={{ label: 'Talk to us', href: '/contact/' }}
+    secondary={{ label: 'Our leadership', href: '/company/leadership/' }}
+  >
+    <figure class="co-hero-photo">
+      <Image src={img('company/codea-sign.jpg')} alt="The Codea Technologies logo on an office wall" width={560} widths={[400, 560]} sizes="(max-width: 1080px) 100vw, 480px" loading="eager" />
+    </figure>
+  </PageHero>
+
+  <section class="section-tight" aria-label="Codea in numbers">
+    <div class="container">
+      <dl class="presence-stats reveal">
+        {about.stats.map((s) => (
+          <div>
+            <dt class="sr-only">{s.label}</dt>
+            <dd style="margin:0">
+              <div class="stat-num" data-count={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</div>
+              <div class="stat-label" aria-hidden="true">{s.label}</div>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="what" aria-labelledby="what-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
+        <h2 class="h2" id="what-title">Products and engineering under one roof</h2>
+        <p class="lead">Our business process knowledge, industry expertise and experience running complex operations shape every product and project.</p>
+      </div>
+      <ul class="grid g-4">
+        {about.pillars.map((p) => (
+          <li class="reveal"><a class="card co-pillar" href={p.href}><span class="ico ico-navy"><Icon name={p.icon} /></span><b>{p.title}</b><p>{p.text}</p><span class="link-arrow">Learn more<Icon name="arrow-right" /></span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-surface" id="story" aria-labelledby="story-title">
+    <div class="container co-split">
+      <div class="section-head">
+        <span class="eyebrow">Our story</span>
+        <h2 class="h2" id="story-title">From Kochi to New York, and back every day</h2>
+        <p class="lead">Codea started in India and has worked with US clients for well over a decade. Today our head office is in New York, with an office in London and our delivery hub in Kochi.</p>
+      </div>
+      <ol class="co-timeline">
+        {about.timeline.map((t) => (
+          <li class="reveal">
+            <span class="co-year">{t.year}</span>
+            <p>{t.text}{t.href && <> <a class="text-link" href={t.href}>Read more<span class="sr-only"> about {t.year}</span></a></>}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="culture" aria-labelledby="culture-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How we work</span>
+        <h2 class="h2" id="culture-title">A culture of creativity, innovation and mastery</h2>
+      </div>
+      <ul class="grid g-3">
+        {about.values.map((v) => (
+          <li class="card co-photo-card reveal">
+            <div class="co-photo"><Image src={v.photo} alt="" width={600} widths={[400, 600]} sizes="(max-width: 760px) 100vw, 380px" /></div>
+            <div class="co-photo-body"><b>{v.title}</b><p>{v.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section fr8-navy" id="innovation" aria-labelledby="inno-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Innovation</span>
+        <h2 class="h2" id="inno-title">The Spark Innovation Ecosystem</h2>
+        <p class="lead">{about.innovation.lead}</p>
+      </div>
+      <ul class="grid g-3">
+        {about.innovation.items.map((v) => (
+          <li class="co-inno reveal">
+            <div class="co-photo"><Image src={v.photo} alt="" width={600} widths={[400, 600]} sizes="(max-width: 760px) 100vw, 380px" /></div>
+            <div class="co-photo-body"><b>{v.title}</b><p>{v.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="offices" aria-labelledby="off-title">
+    <div class="container">
+      <div class="section-head-row">
+        <div class="section-head">
+          <span class="eyebrow">Where we are</span>
+          <h2 class="h2" id="off-title">Offices in the US, UK and India</h2>
+          <p class="lead">In Qatar, we work through a local partner.</p>
+        </div>
+        <a class="link-arrow" href="/contact/#offices">Contact details<Icon name="arrow-right" /></a>
+      </div>
+      <ul class="grid g-3">
+        {offices.map((o) => (
+          <li class="office reveal" data-tz={o.tz}>
+            <div class="office-top">
+              <div><h3 class="office-city">{o.city}</h3><div class="office-country">{o.country}</div></div>
+              <span class="office-state" data-state aria-live="off"></span>
+            </div>
+            <div class="office-time" data-time aria-label={`Local time in ${o.city}`}>--:--</div>
+            {o.role && <span class="tag tag-cyan">{o.role}</span>}
+            <address class="office-addr"><b>{o.entity}</b><br />{o.addr}</address>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="more-title">
+    <div class="container">
+      <h2 class="h3 co-sub" id="more-title">More about Codea</h2>
+      <ul class="grid g-4">
+        {more.map((m) => (
+          <li class="reveal"><a class="card co-pillar" href={m.href}><span class="ico ico-navy"><Icon name={m.icon} /></span><b>{m.title}</b><p>{m.text}</p></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CaseCta
+    title="Let's build something that runs your business better"
+    text="Tell us what you need. We reply within one business day."
+    primary={{ label: 'Book a consultation', href: '/contact/' }}
+    secondary={{ label: 'See our case studies', href: '/case-studies/' }}
+  />
+</Base>
