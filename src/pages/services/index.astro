@@ -1,5 +1,6 @@
 ---
 /** Services overview: /services/ */
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -9,7 +10,7 @@ import CaseCard from '../../components/cases/CaseCard.astro';
 import ServiceContact from '../../components/services/ServiceContact.astro';
 import { services, groups, cyberCard, models, alsoCovered } from '../../data/services';
 import { caseBySlug } from '../../data/cases';
-import { company, offices, FOUNDED_YEAR } from '../../data/site';
+import { company, offices, FOUNDED_YEAR, img } from '../../data/site';
 import '../../styles/home.css';
 import '../../styles/fr8.css';
 import '../../styles/cyber.css';
@@ -58,12 +59,19 @@ const ld = {
   <section class="sv-hero" aria-labelledby="sv-title">
     <div class="container">
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }]} />
-      <span class="eyebrow">Services</span>
-      <h1 class="display" id="sv-title">Software services, from the first build to long-term support</h1>
-      <p class="lead">We design and build custom and enterprise software, modernize legacy systems, move them to the cloud, and keep them tested, secure and supported. One partner for the whole life of your software.</p>
-      <div class="btn-row">
-        <a class="btn btn-coral btn-lg" href="#contact">Discuss your project</a>
-        <a class="btn btn-secondary btn-lg" href="/case-studies/">See case studies</a>
+      <div class="sv-hub-grid">
+        <div>
+          <span class="eyebrow">Services</span>
+          <h1 class="display" id="sv-title">Software services, from the first build to long-term support</h1>
+          <p class="lead">We design and build custom and enterprise software, modernize legacy systems, move them to the cloud, and keep them tested, secure and supported. One partner for the whole life of your software.</p>
+          <div class="btn-row">
+            <a class="btn btn-coral btn-lg" href="#contact">Discuss your project</a>
+            <a class="btn btn-secondary btn-lg" href="/case-studies/">See case studies</a>
+          </div>
+        </div>
+        <figure class="sv-hub-photo">
+          <Image src={img('photos/engineering-team.jpg')} alt="Two engineers reviewing code on a large monitor" width={720} widths={[480, 720, 960]} sizes="(max-width: 1080px) 100vw, 560px" loading="eager" fetchpriority="high" />
+        </figure>
       </div>
       <nav class="sv-jump" aria-label="Service groups">
         {groups.map((g) => <a href={`#${g.id}`}>{g.label}</a>)}
@@ -79,6 +87,7 @@ const ld = {
             <span class="eyebrow">0{gi + 1}</span>
             <h2 class="h2">{g.label}</h2>
             <p>{g.text}</p>
+            <Image class="sv-group-photo" src={img(g.photo)} alt={g.alt} width={520} widths={[320, 520]} sizes="(max-width: 1080px) 100vw, 260px" />
           </div>
           <ul class="sv-group-cards">
             {cards(g.id).map((c) => (

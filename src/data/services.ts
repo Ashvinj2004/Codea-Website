@@ -54,10 +54,11 @@ export type SoftwareService = {
   faq: { q: string; a: string }[];
 };
 
-export const groups: { id: Group; label: string; text: string }[] = [
-  { id: 'build', label: 'Build', text: 'New software, designed around how your business works.' },
-  { id: 'modernize', label: 'Modernize & scale', text: 'Move legacy systems forward and run them on modern infrastructure.' },
-  { id: 'support', label: 'Assure & support', text: 'Keep what you run secure, tested, maintained and staffed.' },
+/** Service groups on /services/. `photo` (under src/assets/images/) shows under each group's heading; old-site photos. */
+export const groups: { id: Group; label: string; text: string; photo: string; alt: string }[] = [
+  { id: 'build', label: 'Build', text: 'New software, designed around how your business works.', photo: 'photos/services-planning.jpg', alt: 'A developer sketching a system design on a whiteboard' },
+  { id: 'modernize', label: 'Modernize & scale', text: 'Move legacy systems forward and run them on modern infrastructure.', photo: 'photos/services-servers.jpg', alt: 'Rows of servers in a data centre' },
+  { id: 'support', label: 'Assure & support', text: 'Keep what you run secure, tested, maintained and staffed.', photo: 'photos/services-support.jpg', alt: 'A support engineer working at her laptop' },
 ];
 
 export const services: SoftwareService[] = [
