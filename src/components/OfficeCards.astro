@@ -1,0 +1,45 @@
+---
+/**
+ * Office photo cards: each office as a full portrait landmark photo (from the old contact page) with its details
+ * over a dark gradient. `detailed` (contact page) adds the live local time, address, phone and directions; without it
+ * (careers) a card shows the city, country and role. Local time is filled in by clocks() in site.ts.
+ * Styles: .oc* in global.css. Wrap in .oc-split to put a section heading beside the cards.
+ */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { offices, img } from '../data/site';
+
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props;
+const tel = (p: string) => `tel:${p.replace(/[^+\d]/g, '')}`;
+const maps = (o: (typeof offices)[number]) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${o.entity}, ${o.addr}, ${o.country}`)}`;
+---
+<ul class="oc-list">
+  {offices.map((o) => (
+    <li class="oc" data-tz={detailed ? o.tz : undefined}>
+      <Image class="oc-photo" src={img(o.photo)} alt={o.photoAlt} width={271} densities={[1]} sizes="290px" />
+      <div class="oc-body">
+        <div>
+          <h3 class="oc-city">{o.city}</h3>
+          <span class="oc-country">{o.country}</span>
+        </div>
+        {detailed && <div class="oc-time"><span data-time>--:--</span><span class="sr-only"> local time</span><small aria-hidden="true">local time</small></div>}
+        <div class="oc-foot">
+          {o.role && <span class="oc-role">{o.role}</span>}
+          {detailed && (
+            <>
+              <address><b>{o.entity}</b><br />{o.addr}</address>
+              <div class="oc-links">
+                <a href={tel(o.phone)}><Icon name="phone" />{o.phone}</a>
+                <a href={maps(o)} target="_blank" rel="noopener">
+                  <Icon name="map-pin" />Get directions<span class="sr-only"> to the {o.city} office (opens Google Maps in a new tab)</span>
+                </a>
+              </div>
+            </>
+          )}
+          {!detailed && <span class="oc-entity">{o.entity}</span>}
+        </div>
+      </div>
+    </li>
+  ))}
+</ul>

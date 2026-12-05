@@ -143,10 +143,6 @@
   .co-jobs { display: grid; gap: 12px; }
   .co-job { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; }
   .co-job span { color: var(--muted); font-size: 14.5px; }
-  .co-place { display: flex; gap: 14px; align-items: flex-start; }
-  .co-place .icon { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--cyan-ink); }
-  .co-place b { font-size: 16.5px; }
-  .co-place p { margin-top: 2px; color: var(--muted); font-size: 14.5px; }
 
   /* 404 */
   .nf .eyebrow { margin-top: clamp(40px, 6vw, 80px); }

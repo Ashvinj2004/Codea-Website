@@ -6,9 +6,10 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Todo from '../components/Todo.astro';
 import PageHero from '../components/PageHero.astro';
+import OfficeCards from '../components/OfficeCards.astro';
 import CaseCta from '../components/cases/CaseCta.astro';
 import { careers } from '../data/company';
-import { offices, company, img } from '../data/site';
+import { company, img } from '../data/site';
 import '../styles/home.css';
 import '../styles/fr8.css';
 import '../styles/cases.css';
@@ -67,19 +68,13 @@ import '../styles/company.css';
   </section>
 
   <section class="section" aria-labelledby="where-title">
-    <div class="container">
+    <div class="container oc-split">
       <div class="section-head">
         <span class="eyebrow">Where you'd work</span>
         <h2 class="h2" id="where-title">Teams in three countries</h2>
+        <p class="lead">Head office in New York, an office in London and our delivery hub in Kochi, Kerala.</p>
       </div>
-      <ul class="grid g-3">
-        {offices.map((o) => (
-          <li class="card co-place reveal">
-            <Icon name="map-pin" />
-            <div><b>{o.city}, {o.country}</b><p>{o.role || 'Office'}</p></div>
-          </li>
-        ))}
-      </ul>
+      <OfficeCards />
     </div>
   </section>
 

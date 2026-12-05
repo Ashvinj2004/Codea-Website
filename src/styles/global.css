@@ -358,6 +358,40 @@
   .office a { font-size: 14px; color: var(--accent); font-weight: 600; margin-top: auto; }
   .office .tag { margin-top: 2px; }
 
+  /* office photo cards (components/OfficeCards.astro): landmark photos from the old contact page, details over a gradient.
+     .oc-split puts a section heading beside the cards. */
+  .oc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .oc-split .section-head { margin-bottom: 0; }
+  .oc-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .oc { position: relative; isolation: isolate; aspect-ratio: 271 / 400; min-height: 380px; overflow: hidden; border-radius: var(--radius-lg); background: var(--navy); color: #fff; box-shadow: var(--shadow); transition: translate .3s var(--ease), box-shadow .3s; }
+  .oc-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale .7s var(--ease); }
+  .oc::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(10 24 46 / .62) 0%, rgb(10 24 46 / .15) 32%, rgb(10 24 46 / .45) 55%, rgb(10 24 46 / .92) 100%); transition: background-color .3s; }
+  .oc:hover { translate: 0 -4px; box-shadow: var(--shadow-lg); }
+  .oc:hover .oc-photo { scale: 1.06; }
+  .oc:hover::after { background-color: rgb(10 24 46 / .18); }
+  .oc-body { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px; text-shadow: 0 1px 2px rgb(0 0 0 / .35); }
+  .oc-city { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.01em; color: #fff; }
+  .oc-country { font-size: 13px; color: rgb(255 255 255 / .85); }
+  .oc-time { display: flex; align-items: baseline; gap: 8px; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .oc-time small { font-size: 12px; font-weight: 600; color: rgb(255 255 255 / .8); }
+  .oc-foot { display: grid; gap: 8px; margin-top: auto; font-size: 13.5px; line-height: 1.5; }
+  .oc-role { justify-self: start; padding: 3px 10px; border-radius: 99px; background: rgb(255 255 255 / .18); border: 1px solid rgb(255 255 255 / .35); font-size: 12px; font-weight: 700; text-shadow: none; backdrop-filter: blur(4px); }
+  .oc-foot address { font-style: normal; color: rgb(255 255 255 / .88); }
+  .oc-foot address b { color: #fff; }
+  .oc-entity { font-size: 13.5px; color: rgb(255 255 255 / .88); }
+  .oc-links { display: grid; gap: 4px; }
+  .oc-links a { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #fff; }
+  .oc-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .oc-links .icon { width: 16px; height: 16px; color: var(--cyan-bright); }
+  .oc-links a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+  @media (max-width: 1080px) { .oc-split { grid-template-columns: minmax(0, 1fr); } }
+  /* on phones the cards swipe sideways */
+  @media (max-width: 700px) {
+    .oc-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    .oc { scroll-snap-align: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .oc, .oc-photo { transition: none; } }
+
   /* forms */
   .form { display: grid; gap: 16px; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

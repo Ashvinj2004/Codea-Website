@@ -1,10 +1,10 @@
 ---
 /** Contact page: /contact/. Links can preselect a topic with ?topic=fr8|security|software|products|partnership|other. */
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { company, offices, img } from '../data/site';
+import OfficeCards from '../components/OfficeCards.astro';
+import { company, offices } from '../data/site';
 import '../styles/contact.css';
 
 const topics = [
@@ -23,7 +23,6 @@ const steps = [
 ];
 
 const tel = (p: string) => `tel:${p.replace(/[^\d+]/g, '')}`;
-const maps = (o: (typeof offices)[number]) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${o.entity}, ${o.addr}, ${o.country}`)}`;
 
 const ld = {
   '@context': 'https://schema.org',
@@ -131,37 +130,14 @@ const ld = {
   </section>
 
   <section class="section bg-surface" id="offices" aria-labelledby="off-title">
-    <div class="container ct-offices">
+    <div class="container oc-split">
       <div class="section-head">
         <span class="eyebrow">Our offices</span>
         <h2 class="h2" id="off-title">Three offices, three time zones</h2>
         <p class="lead">Headquartered in New York, with delivery led from our hub in Kochi. In Qatar, we work through a local partner.</p>
       </div>
-      <!-- full photo cards, as on the old contact page; details sit over a dark gradient -->
-      <ul class="ct-office-list">
-        {offices.map((o) => (
-          <li class="ct-office" data-tz={o.tz}>
-            <Image class="ct-office-photo" src={img(o.photo)} alt={o.photoAlt} width={271} densities={[1]} sizes="290px" />
-            <div class="ct-office-body">
-              <div>
-                <h3 class="ct-office-city">{o.city}</h3>
-                <span class="ct-office-country">{o.country}</span>
-              </div>
-              <div class="ct-office-time"><span data-time>--:--</span><span class="sr-only"> local time</span><small aria-hidden="true">local time</small></div>
-              <div class="ct-office-foot">
-                {o.role && <span class="ct-office-role">{o.role}</span>}
-                <address><b>{o.entity}</b><br />{o.addr}</address>
-                <div class="ct-office-links">
-                  <a href={tel(o.phone)}><Icon name="phone" />{o.phone}</a>
-                  <a href={maps(o)} target="_blank" rel="noopener">
-                    <Icon name="map-pin" />Get directions<span class="sr-only"> to the {o.city} office (opens Google Maps in a new tab)</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <!-- full photo cards, as on the old contact page -->
+      <OfficeCards detailed />
     </div>
   </section>
 </Base>
