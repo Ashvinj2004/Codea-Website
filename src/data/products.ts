@@ -267,7 +267,7 @@ export const products: Record<string, Product> = {
       { id: 'payroll', label: 'Payroll', icon: 'calculator',
         title: 'Payroll calculated for you',
         text: 'Quiq HRMS calculates allowances and deductions from attendance and each employee’s salary method, then processes payroll and produces payslips.',
-        points: ['Allowance and deduction calculator', 'Weekly payroll for contract labour, monthly for regular staff', 'Automatic payslips', 'Payroll reports'],
+        points: ['Allowance and deduction calculator', 'Weekly or monthly payroll, for regular staff and contract labour', 'Automatic payslips', 'Payroll reports'],
         screen: { url: u('quiq', 'hrms/payslips'), title: 'Payslips', meta: 'November', head: ['Employee', 'Gross', 'Deductions', 'Status'], rows: [
           ['A. Varghese', '₹48,500', '₹6,210', 'ok:Issued'], ['S. Kumar', '₹36,200', '₹4,380', 'ok:Issued'], ['R. Das (weekly)', '₹5,600', '₹420', 'ok:Issued'], ['L. Joseph', '₹52,000', '₹6,940', 'info:Draft'] ] } },
       { id: 'incentives', label: 'Incentives & reports', icon: 'trophy',
@@ -277,6 +277,7 @@ export const products: Record<string, Product> = {
         screen: { url: u('quiq', 'hrms/incentives'), title: 'Incentives', meta: 'November', head: ['Type', 'Employees', 'Amount', 'Status'], rows: [
           ['Sales', '38', '₹4.6 L', 'ok:Approved'], ['Branch', '6', '₹1.2 L', 'ok:Approved'], ['Production', '112', '₹3.1 L', 'info:Calculating'] ] } },
     ],
+    stepsPhoto: 'company/team-review.jpg', stepsPhotoLight: true, // two colleagues reviewing a tablet (old Perspective page)
     stepsTitle: 'From attendance to payslip',
     steps: [
       { title: 'Record', text: 'Employees and their locations and categories.' },
@@ -287,7 +288,7 @@ export const products: Record<string, Product> = {
     ],
     faq: [
       { q: 'Does Quiq HRMS work with biometric attendance devices?', a: 'Yes. Attendance can be entered by location or updated automatically by integrating with your biometric attendance system.' },
-      { q: 'Can it run payroll for contract labour?', a: 'Yes. Payroll can be processed weekly or monthly, for contract labour and regular employees respectively.' },
+      { q: 'Can it run payroll for contract labour?', a: 'Yes. Payroll can be processed weekly or monthly, for regular employees and contract labour.' },
       { q: 'Can employees apply for leave themselves?', a: 'Yes. Employees log in to request leave, and requests follow an approval queue based on their location or department.' },
       { q: 'Does it produce PF and ESI reports?', a: 'Yes, along with reports on payroll, attendance, and allowances and deductions.' },
     ],

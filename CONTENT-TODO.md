@@ -132,6 +132,8 @@ Agreed 2026-12-04: use the old site's claims, keep the drafted steps for now, an
 ### Products (pages built 2026-12-05)
 - [ ] Codea PMIS: the old PMIS page is gone, so the page has only the homepage's one-line description. Modules and features?
 - [ ] iFleet, Quiq SCM, HRMS, Office and Pharma pages use the old product pages' feature lists. Anything to add or remove?
+- [ ] Quiq HRMS payroll: the old page says weekly payroll for regular employees and monthly for contract labour (usually it's the
+      other way round). The page now just says "weekly or monthly, for regular staff and contract labour". Which is right?
 
 ### Insights
 - [x] The 18 old blog posts and 3 news releases are moved over (old phone numbers removed from the posts)
