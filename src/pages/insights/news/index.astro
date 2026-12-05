@@ -1,0 +1,59 @@
+---
+/** News index: /insights/news/, from src/data/news.ts. */
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CaseCta from '../../../components/cases/CaseCta.astro';
+import { news, newsUrl } from '../../../data/news';
+import { fmtDate } from '../../../data/blog';
+import '../../../styles/home.css';
+import '../../../styles/cases.css';
+import '../../../styles/insights.css';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Codea news',
+  url: new URL('/insights/news/', Astro.site).href,
+  hasPart: news.map((n) => ({ '@type': 'NewsArticle', headline: n.title, datePublished: n.date, url: new URL(newsUrl(n), Astro.site).href })),
+};
+---
+<Base title="News: announcements from Codea Technologies" description="Announcements from Codea Technologies: partnerships, client engagements and leadership news.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'News', href: '/insights/news/' }]}
+    eyebrow="News & events"
+    title="Codea news"
+    lead="Announcements about our partnerships, client engagements and people."
+  />
+
+  <section class="section-tight" aria-labelledby="nw-title">
+    <div class="container">
+      <h2 class="sr-only" id="nw-title">All announcements</h2>
+      <ul class="nw-list">
+        {news.map((n) => (
+          <li class="reveal">
+            <a class="card nw-item" href={newsUrl(n)}>
+              <div class="nw-img"><Image src={n.img} alt="" width={680} widths={[400, 680]} sizes="(max-width: 760px) 100vw, 340px" /></div>
+              <div class="nw-body">
+                <div class="post-meta"><span class="tag tag-cyan">Announcement</span><time datetime={n.date}>{fmtDate(new Date(n.date))}</time></div>
+                <b>{n.title}</b>
+                <p>{n.summary}</p>
+                <span class="link-arrow">Read the announcement<Icon name="arrow-right" /></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CaseCta
+    title="Press or partnership enquiry?"
+    text="Tell us what you're working on. We reply within one business day."
+    primary={{ label: 'Contact us', href: '/contact/?topic=partnership' }}
+    secondary={{ label: 'Read the blog', href: '/insights/blog/' }}
+  />
+</Base>

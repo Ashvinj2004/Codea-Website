@@ -122,10 +122,10 @@ export const menus: Menu[] = [
     groups: [
       { group: 'Insights', items: [
         { label: 'Blog', desc: 'ERP, logistics and security articles', href: '/insights/blog/' },
-        { label: 'News & events', desc: 'Announcements and exhibitions', href: '/insights/news/' },
+        { label: 'News & events', desc: 'Announcements and company news', href: '/insights/news/' },
       ]},
     ],
-    feature: { tag: 'Latest article', title: 'ERP vs accounting software: when to upgrade from Tally or QuickBooks', text: 'A 12-sign checklist for growing businesses.', cta: 'Read the article', href: '/insights/blog/' },
+    feature: { tag: 'Latest article', title: 'ERP vs accounting software: when to upgrade from Tally or QuickBooks', text: 'A 12-sign checklist for growing businesses.', cta: 'Read the article', href: '/insights/blog/erp-vs-accounting-software/' },
   },
   {
     id: 'company', label: 'Company', href: '/company/about/',
@@ -221,9 +221,3 @@ export const testimonials: Testimonial[] = [
 
 /* Case studies live in src/data/cases.ts. */
 
-const B = (f: string) => img('blog/' + f);
-export const latestPosts = [
-  { tag: 'Logistics', date: '2026-11-04', read: 7, title: 'Container freight station management: 9 features that cut demurrage risk and billing leaks', img: B('cfs-management-system-1.jpg'), href: '/insights/blog/' },
-  { tag: 'ERP', date: '2026-11-28', read: 8, title: 'ERP vs accounting software: when is it time to upgrade from Tally, QuickBooks and spreadsheets?', img: B('erp-vs-accounting-software.webp'), href: '/insights/blog/' },
-  { tag: 'Security', date: '2026-10-13', read: 6, title: 'Advanced cyber security solutions: what they are and why your business needs them', img: B('advanced-cyber-security-solutions-3.jpg'), href: '/insights/blog/' },
-];

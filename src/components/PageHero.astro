@@ -1,0 +1,39 @@
+---
+/**
+ * Light page header for simple pages (blog, news, company, legal): breadcrumbs, eyebrow, h1, lead and optional
+ * buttons. Anything in the default slot goes in a right-hand column (a photo or a fact card) on wide screens.
+ */
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Link { label: string; href: string }
+interface Props {
+  crumbs: Link[];
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  primary?: Link;
+  secondary?: Link;
+  id?: string;
+}
+const { crumbs, eyebrow, title, lead, primary, secondary, id = 'page-title' } = Astro.props;
+const aside = Astro.slots.has('default');
+---
+<section class="page-hero" aria-labelledby={id}>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <div class:list={{ 'page-hero-grid': aside }}>
+      <div>
+        <span class="eyebrow">{eyebrow}</span>
+        <h1 class="display" id={id}>{title}</h1>
+        {lead && <p class="lead">{lead}</p>}
+        {(primary || secondary) && (
+          <div class="btn-row">
+            {primary && <a class="btn btn-coral btn-lg" href={primary.href}>{primary.label}</a>}
+            {secondary && <a class="btn btn-secondary btn-lg" href={secondary.href}>{secondary.label}</a>}
+          </div>
+        )}
+      </div>
+      {aside && <div class="page-hero-aside"><slot /></div>}
+    </div>
+  </div>
+</section>

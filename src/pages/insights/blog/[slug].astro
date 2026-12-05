@@ -1,0 +1,96 @@
+---
+/** Blog post: /insights/blog/<slug>/, from src/content/blog/<slug>.md. "On this page" is built from the post's h2s. */
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { allPosts, readMinutes, postUrl, fmtDate, topicCta, type Post } from '../../../data/blog';
+import { company } from '../../../data/site';
+import '../../../styles/home.css';
+import '../../../styles/insights.css';
+
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p, posts } }));
+}
+interface Props { p: Post; posts: Post[] }
+const { p, posts } = Astro.props;
+const { Content, headings } = await render(p);
+const toc = headings.filter((h) => h.depth === 2);
+const cta = topicCta[p.data.tag];
+const iso = p.data.date.toISOString().slice(0, 10);
+
+// Related: same topic first, then the newest others
+const related = posts.filter((x) => x.id !== p.id).sort((a, b) => Number(b.data.tag === p.data.tag) - Number(a.data.tag === p.data.tag)).slice(0, 3);
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: p.data.title,
+  description: p.data.description,
+  datePublished: iso,
+  image: new URL(p.data.cover.src, Astro.site).href,
+  url: new URL(postUrl(p), Astro.site).href,
+  author: { '@type': 'Organization', name: company.name, url: Astro.site?.toString() },
+  publisher: { '@type': 'Organization', name: company.name, logo: { '@type': 'ImageObject', url: new URL(company.logoUrl, Astro.site).href } },
+};
+---
+<Base title={p.data.title} description={p.data.description} ogImage={new URL(p.data.cover.src, Astro.site).href}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <article>
+    <header class="page-hero bl-post-hero">
+      <div class="container">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/insights/blog/' }, { label: p.data.title, href: postUrl(p) }]} />
+        <div class="bl-post-head">
+          <div class="post-meta"><span class="tag tag-cyan">{p.data.tag}</span><time datetime={iso}>{fmtDate(p.data.date)}</time>· {readMinutes(p)} min read</div>
+          <h1 class="display">{p.data.title}</h1>
+          <p class="lead">{p.data.description}</p>
+        </div>
+        <Image class="bl-cover" src={p.data.cover} alt={p.data.coverAlt} width={1200} widths={[640, 960, 1200]} sizes="(max-width: 1240px) 100vw, 1200px" loading="eager" fetchpriority="high" />
+      </div>
+    </header>
+
+    <div class="section-tight">
+      <div class="container bl-layout">
+        <div class="prose bl-body"><Content /></div>
+        <aside class="bl-aside" aria-label="About this article">
+          {toc.length > 2 && (
+            <nav class="bl-toc" aria-labelledby="toc-title">
+              <h2 id="toc-title">On this page</h2>
+              <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+          <div class="bl-cta">
+            <b>{cta.title}</b>
+            <p>{cta.text}</p>
+            <a class="btn btn-coral" href={cta.href}>{cta.label}</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <section class="section-tight bg-surface" aria-labelledby="rel-title">
+    <div class="container">
+      <div class="section-head-row">
+        <h2 class="h3" id="rel-title">Keep reading</h2>
+        <a class="link-arrow" href="/insights/blog/">All articles<Icon name="arrow-right" /></a>
+      </div>
+      <ul class="grid g-3">
+        {related.map((r) => (
+          <li class="reveal">
+            <a class="card post" href={postUrl(r)}>
+              <div class="post-img"><Image src={r.data.cover} alt="" width={720} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 400px" /></div>
+              <div class="post-body">
+                <div class="post-meta"><span class="tag tag-cyan">{r.data.tag}</span><time datetime={r.data.date.toISOString().slice(0, 10)}>{fmtDate(r.data.date)}</time></div>
+                <b>{r.data.title}</b>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

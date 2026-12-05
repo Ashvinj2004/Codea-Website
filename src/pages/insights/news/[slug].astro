@@ -1,0 +1,81 @@
+---
+/** News release: /insights/news/<slug>/, from src/data/news.ts. */
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { news, newsUrl, type NewsItem } from '../../../data/news';
+import { fmtDate } from '../../../data/blog';
+import { company } from '../../../data/site';
+import '../../../styles/home.css';
+import '../../../styles/insights.css';
+
+export function getStaticPaths() {
+  return news.map((n) => ({ params: { slug: n.slug }, props: { n } }));
+}
+interface Props { n: NewsItem }
+const { n } = Astro.props;
+const others = news.filter((x) => x.slug !== n.slug);
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: n.title,
+  description: n.summary,
+  datePublished: n.date,
+  dateline: n.place,
+  image: new URL(n.img.src, Astro.site).href,
+  url: new URL(newsUrl(n), Astro.site).href,
+  publisher: { '@type': 'Organization', name: company.name, logo: { '@type': 'ImageObject', url: new URL(company.logoUrl, Astro.site).href } },
+};
+---
+<Base title={n.title} description={n.summary}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <article>
+    <header class="page-hero bl-post-hero">
+      <div class="container">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'News', href: '/insights/news/' }, { label: n.title, href: newsUrl(n) }]} />
+        <div class="bl-post-head">
+          <div class="post-meta"><span class="tag tag-cyan">Announcement</span><time datetime={n.date}>{fmtDate(new Date(n.date))}</time></div>
+          <h1 class="display">{n.title}</h1>
+          {n.subhead && <p class="lead">{n.subhead}</p>}
+        </div>
+      </div>
+    </header>
+
+    <div class="section-tight">
+      <div class="container bl-layout">
+        <div class="prose bl-body">
+          <Image src={n.img} alt="" width={720} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 720px" />
+          {n.body.map((t, i) => <p>{i === 0 && <span class="nw-dateline">{n.place}, {fmtDate(new Date(n.date))}: </span>}{t}</p>)}
+          {n.quote && (
+            <blockquote class="nw-quote">
+              <p>“{n.quote.text}”</p>
+              <footer>{n.quote.by}</footer>
+            </blockquote>
+          )}
+          {n.bodyAfter?.map((t) => <p>{t}</p>)}
+          {n.related && <p><a href={n.related.href}>{n.related.label}</a></p>}
+        </div>
+        <aside class="bl-aside" aria-label="More news">
+          <div class="bl-toc nw-more">
+            <h2>More news</h2>
+            <ol>{others.map((o) => <li><a href={newsUrl(o)}>{o.title}</a></li>)}</ol>
+          </div>
+          <div class="bl-cta">
+            <b>Media and partnerships</b>
+            <p>For press, partnership or general enquiries, get in touch.</p>
+            <a class="btn btn-coral" href="/contact/?topic=partnership">Contact us</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <section class="section-tight bg-surface" aria-label="Back to all news">
+    <div class="container">
+      <a class="link-arrow" href="/insights/news/">All news<Icon name="arrow-right" /></a>
+    </div>
+  </section>
+</Base>

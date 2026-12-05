@@ -1,0 +1,86 @@
+---
+/** Blog index: /insights/blog/. The newest post is featured; the rest can be filtered by topic (postFilter() in site.ts). */
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CaseCta from '../../../components/cases/CaseCta.astro';
+import { allPosts, readMinutes, postUrl, fmtDate } from '../../../data/blog';
+import { blogTags } from '../../../content.config';
+import '../../../styles/home.css';
+import '../../../styles/cases.css';
+import '../../../styles/insights.css';
+
+const posts = await allPosts();
+const [lead, ...rest] = posts;
+const tags = blogTags.filter((t) => rest.some((p) => p.data.tag === t));
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'The Codea blog',
+  url: new URL('/insights/blog/', Astro.site).href,
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, datePublished: p.data.date.toISOString().slice(0, 10), url: new URL(postUrl(p), Astro.site).href })),
+};
+---
+<Base title="Blog: ERP, logistics software, cybersecurity and AI" description="Practical articles from Codea on ERP, logistics and CFS software, cybersecurity, AI and cloud: checklists, comparisons and how-tos for growing businesses.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/insights/blog/' }]}
+    eyebrow="Insights"
+    title="The Codea blog"
+    lead="Practical articles on ERP, logistics software, cybersecurity, AI and cloud, written for the people who run operations, finance and IT."
+  />
+
+  <section class="section-tight bl-feature-wrap" aria-labelledby="bl-latest">
+    <div class="container">
+      <h2 class="sr-only" id="bl-latest">Latest article</h2>
+      <a class="card bl-feature reveal" href={postUrl(lead)}>
+        <div class="bl-feature-img"><Image src={lead.data.cover} alt="" width={1100} widths={[600, 900, 1100]} sizes="(max-width: 1080px) 100vw, 640px" loading="eager" /></div>
+        <div class="bl-feature-body">
+          <div class="post-meta"><span class="tag tag-cyan">{lead.data.tag}</span><span class="bl-new">Latest</span></div>
+          <h3 class="h2">{lead.data.title}</h3>
+          <p>{lead.data.description}</p>
+          <div class="post-meta"><time datetime={lead.data.date.toISOString().slice(0, 10)}>{fmtDate(lead.data.date)}</time>· {readMinutes(lead)} min read</div>
+          <span class="link-arrow">Read the article<Icon name="arrow-right" /></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="bl-all">
+    <div class="container" data-post-filter>
+      <div class="section-head-row bl-head">
+        <h2 class="h3" id="bl-all">More articles</h2>
+        <div class="cs-filter" role="group" aria-label="Filter articles by topic">
+          <button type="button" class="chip-btn" data-tag-btn="" aria-pressed="true">All</button>
+          {tags.map((t) => <button type="button" class="chip-btn" data-tag-btn={t} aria-pressed="false">{t}</button>)}
+        </div>
+      </div>
+      <p class="sr-only" data-post-status aria-live="polite"></p>
+      <ul class="grid g-3 bl-grid">
+        {rest.map((p) => (
+          <li class="reveal" data-tag={p.data.tag}>
+            <a class="card post" href={postUrl(p)}>
+              <div class="post-img"><Image src={p.data.cover} alt="" width={720} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 400px" /></div>
+              <div class="post-body">
+                <div class="post-meta"><span class="tag tag-cyan">{p.data.tag}</span><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time></div>
+                <b>{p.data.title}</b>
+                <p class="bl-excerpt">{p.data.description}</p>
+                <span class="post-meta">{readMinutes(p)} min read</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CaseCta
+    title="Have a question an article didn't answer?"
+    text="Ask the team that wrote it. We reply within one business day."
+    primary={{ label: 'Contact us', href: '/contact/' }}
+    secondary={{ label: 'News & events', href: '/insights/news/' }}
+  />
+</Base>

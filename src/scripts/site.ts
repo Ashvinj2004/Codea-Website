@@ -224,6 +224,37 @@ function caseFilter() {
   $('[data-case-reset]', root)?.addEventListener('click', () => { state.industry = ''; state.services = ''; apply(); });
 }
 
+/* ---------- blog index: filter articles by topic ---------- */
+function postFilter() {
+  const root = $('[data-post-filter]');
+  if (!root) return;
+  const btns = $$<HTMLButtonElement>('[data-tag-btn]', root);
+  const items = $$('[data-tag]', root);
+  const status = $('[data-post-status]', root);
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const tag = b.dataset.tagBtn!;
+    let shown = 0;
+    items.forEach((i) => { i.hidden = !!tag && i.dataset.tag !== tag; if (!i.hidden) shown++; });
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (status) status.textContent = tag ? `Showing ${shown} ${tag} articles` : `Showing all ${shown} articles`;
+  }));
+}
+
+/* ---------- blog post: highlight the "On this page" link for the section in view ---------- */
+function tocSpy() {
+  const links = $$<HTMLAnchorElement>('.bl-toc a');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const byId = new Map(links.map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      byId.get(e.target.id)?.setAttribute('aria-current', 'location');
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  byId.forEach((_, id) => { const h = document.getElementById(id); if (h) io.observe(h); });
+}
+
 /* ---------- contact page: /contact/?topic=security preselects that topic ---------- */
 function topicFromUrl() {
   const topic = new URLSearchParams(location.search).get('topic');
@@ -265,7 +296,7 @@ function subnav() {
     links.forEach((a) => a.removeAttribute('aria-current'));
     if (current) {
       const a = map.get(current)!;
-      a.setAttribute('aria-current', 'true');
+      a.setAttribute('aria-current', 'location');
       const ul = a.closest('ul')!; // on phones the link row scrolls sideways: keep the current one in view
       if (ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: a.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2, behavior: reduceMotion() ? 'auto' : 'smooth' });
     }
@@ -386,4 +417,6 @@ clocks();
 counters();
 topicFromUrl();
 caseFilter();
+postFilter();
+tocSpy();
 forms();
