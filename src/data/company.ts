@@ -33,13 +33,42 @@ export const about = {
     { photo: P('team-desk.jpg'), title: 'Always learning, always delivering', text: 'We combine agile and DevOps to keep process discipline without slowing down, and our people are committed to learning and sharing.' },
     { photo: P('team-review.jpg'), title: 'Flexible and collaborative', text: 'Big enough to deliver, small enough to stay flexible: attentive leadership and one team across consulting, engineering and operations.' },
   ],
-  innovation: {
-    lead: 'The Spark Innovation Ecosystem (SIE) looks beyond what Codea and its partners build in house, drawing on start-ups, academic research and practitioners across industries.',
-    items: [
-      { photo: P('sie-lab.jpg'), title: 'SIE Lab', text: 'A collaboration platform that connects established enterprises with promising start-ups, bringing trust, understanding and distribution to new ideas.' },
-      { photo: P('sie-ignite.jpg'), title: 'Ignite Accelerator', text: 'Works with universities, research institutes and industry bodies to find technologies and frameworks that are ready to be applied.' },
-      { photo: P('sie-cocreation.jpg'), title: 'Co-creation Hub', text: 'Builds proofs of concept, prototypes and pilots for strategic clients in three steps: scoping, resourcing and executing.' },
+  // "Bilingual teams solving complex challenges" on the old Perspective page
+  teams: {
+    title: 'Teams built around you',
+    points: [
+      'Each team is hand-selected for your needs, so it works together from day one',
+      'We enjoy complex challenges: AI, machine learning, IoT and automation, ERP and apps',
+      'More than 12 years of working with US-based clients',
+      'Backed by Codea specialists in security, performance, DevOps and QA',
     ],
+  },
+  // the old Innovation page: the Spark Innovation Ecosystem and its three pillars
+  innovation: {
+    lead: 'The Spark Innovation Ecosystem (SIE) applies what comes next, beyond what Codea and its partners build in house. It draws on disruptive start-ups, academic research and frameworks from practitioners across industries and countries.',
+    photo: P('sie-ecosystem.jpg'),
+    photoAlt: 'A person using a mixed-reality headset in front of a floating app interface',
+    items: [
+      {
+        id: 'lab', photo: P('sie-lab.jpg'), title: 'SIE Lab', kicker: 'A collaboration platform',
+        text: 'An open platform built on a partnership between Codea, our enterprise customers and promising start-ups worldwide. Established enterprises are often slow to innovate; start-ups are fast but lack scale and distribution. SIE Lab bridges that gap.',
+        points: ['Connects legacy and digital-native enterprises with disruptive start-ups', 'Codea brings the trust, deep understanding and distribution'],
+      },
+      {
+        id: 'ignite', photo: P('sie-ignite.jpg'), title: 'Ignite Accelerator', kicker: 'Innovation on the fast track',
+        text: 'Brings together universities, research institutes, consulates and industry bodies to find technologies, software and frameworks that are ready to be applied and commercialized.',
+        points: ['Licensed technologies, innovation marketplaces and venture capital', 'Access to incubators, spin-outs and start-ups', 'A large network of global corporations'],
+      },
+      {
+        id: 'cocreation', photo: P('sie-cocreation.jpg'), title: 'Co-creation Hub', kicker: 'Prototypes and pilots',
+        text: 'Our innovation factory for strategic clients: custom-built proofs of concept, prototypes and pilots of disruptive solutions, in three steps.',
+        steps: [
+          { title: 'Scoping', text: 'Define complementary and disruptive solutions, and pinpoint the end customer’s needs.' },
+          { title: 'Resourcing', text: 'Plan the effort and roles, the joint architecture, and which start-ups and solutions to bring in.' },
+          { title: 'Executing', text: 'From ideation and requirements to solution design, delivery and go-to-market.' },
+        ],
+      },
+    ] as { id: string; photo: ImageMetadata; title: string; kicker: string; text: string; points?: string[]; steps?: { title: string; text: string }[] }[],
   },
 };
 

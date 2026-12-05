@@ -105,24 +105,47 @@ const more = [
           </li>
         ))}
       </ul>
+      <div class="co-teams reveal">
+        <h3 class="h3">{about.teams.title}</h3>
+        <ul class="check-list">{about.teams.points.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
+      </div>
     </div>
   </section>
 
   <section class="section fr8-navy" id="innovation" aria-labelledby="inno-title">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Innovation</span>
-        <h2 class="h2" id="inno-title">The Spark Innovation Ecosystem</h2>
-        <p class="lead">{about.innovation.lead}</p>
+      <div class="co-inno-head">
+        <div class="section-head">
+          <span class="eyebrow">Innovation</span>
+          <h2 class="h2" id="inno-title">The Spark Innovation Ecosystem</h2>
+          <p class="lead">{about.innovation.lead}</p>
+        </div>
+        <figure class="co-inno-hero reveal"><Image src={about.innovation.photo} alt={about.innovation.photoAlt} width={640} widths={[400, 640]} sizes="(max-width: 1080px) 100vw, 480px" /></figure>
       </div>
-      <ul class="grid g-3">
-        {about.innovation.items.map((v) => (
-          <li class="co-inno reveal">
-            <div class="co-photo"><Image src={v.photo} alt="" width={600} widths={[400, 600]} sizes="(max-width: 760px) 100vw, 380px" /></div>
-            <div class="co-photo-body"><b>{v.title}</b><p>{v.text}</p></div>
-          </li>
+
+      <!-- the three pillars as tabs (tabs() in site.ts): cycles while in view, stops when the visitor picks one -->
+      <div class="co-sie" data-tabs data-autoplay="6500">
+        <div class="co-sie-tabs" role="tablist" aria-label="Pillars of the Spark Innovation Ecosystem" aria-orientation="vertical">
+          {about.innovation.items.map((v, i) => (
+            <button type="button" class="co-sie-tab" data-tab={`sie-${v.id}`} id={`sie-t-${v.id}`} aria-controls={`sie-p-${v.id}`} aria-selected={i === 0 ? 'true' : 'false'}>
+              <span class="co-sie-n">{String(i + 1).padStart(2, '0')}</span>
+              <span><b>{v.title}</b><small>{v.kicker}</small></span>
+            </button>
+          ))}
+        </div>
+        {about.innovation.items.map((v, i) => (
+          <div class="co-sie-panel" data-panel={`sie-${v.id}`} id={`sie-p-${v.id}`} aria-labelledby={`sie-t-${v.id}`} role="tabpanel" hidden={i !== 0}>
+            <div class="co-sie-photo"><Image src={v.photo} alt="" width={750} widths={[400, 750]} sizes="(max-width: 1080px) 100vw, 560px" /></div>
+            <div class="co-sie-body">
+              <span class="co-sie-kicker">{v.kicker}</span>
+              <h3 class="h3">{v.title}</h3>
+              <p>{v.text}</p>
+              {v.points && <ul class="check-list">{v.points.map((x) => <li><Icon name="check" />{x}</li>)}</ul>}
+              {v.steps && <ol class="co-sie-steps">{v.steps.map((x, k) => <li><span>{k + 1}</span><div><b>{x.title}</b><p>{x.text}</p></div></li>)}</ol>}
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 
