@@ -1,0 +1,54 @@
+---
+/**
+ * A model drawn as a half-circle of segments (used for managed IT on /services/cloud-consulting/).
+ * The labels under the arc are tabs (tabs() in site.ts) and the segments themselves select too ([data-tab-go]); the
+ * chosen segment fills navy and lifts outward, and the panel lists its services. Cycles while in view, stops when the
+ * visitor picks one. The arc is SVG computed at build time; benefits sit in a row underneath.
+ */
+import Icon from '../Icon.astro';
+import type { ArcModel } from '../../data/services';
+
+interface Props { d: ArcModel; id: string }
+const { d, id } = Astro.props;
+const n = d.segments.length;
+const cx = 200, cy = 200, R = 190, r = 104, gap = 1.2; // degrees of gap between segments
+const pt = (rad: number, deg: number) => [cx + rad * Math.cos((deg * Math.PI) / 180), cy + rad * Math.sin((deg * Math.PI) / 180)];
+const segs = d.segments.map((s, i) => {
+  const a0 = 180 + (i * 180) / n + gap, a1 = 180 + ((i + 1) * 180) / n - gap, mid = (a0 + a1) / 2;
+  const [x0, y0] = pt(R, a0), [x1, y1] = pt(R, a1), [x2, y2] = pt(r, a1), [x3, y3] = pt(r, a0);
+  const path = `M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} A${r} ${r} 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`;
+  const [ix, iy] = pt((R + r) / 2, mid);
+  const [dx, dy] = [Math.cos((mid * Math.PI) / 180) * 8, Math.sin((mid * Math.PI) / 180) * 8];
+  return { ...s, i, path, left: (ix / 400) * 100, top: (iy / 210) * 100, dx, dy };
+});
+---
+<div class="sv-arc" data-tabs data-autoplay="5000">
+  <div class="sv-arc-visual">
+    <div class="sv-arc-figure reveal">
+      <svg viewBox="0 0 400 210" aria-hidden="true" focusable="false">
+        {segs.map((s) => <path class="sv-arc-seg" data-k={s.i} data-tab-go={`${id}-${s.id}`} d={s.path} style={`--dx:${s.dx.toFixed(1)}px;--dy:${s.dy.toFixed(1)}px`} />)}
+      </svg>
+      {segs.map((s) => <span class="sv-arc-ico" data-k={s.i} aria-hidden="true" style={`left:${s.left.toFixed(1)}%;top:${s.top.toFixed(1)}%;--dx:${s.dx.toFixed(1)}px;--dy:${s.dy.toFixed(1)}px`}><Icon name={s.icon} /></span>)}
+      <span class="sv-arc-center" aria-hidden="true">{d.label}</span>
+    </div>
+    <div class="sv-arc-tabs" role="tablist" aria-label={d.label}>
+      {segs.map((s) => (
+        <button type="button" class="sv-arc-tab" data-k={s.i} data-tab={`${id}-${s.id}`} id={`${id}-t-${s.id}`} aria-controls={`${id}-p-${s.id}`} aria-selected={s.i === 0 ? 'true' : 'false'}>{s.label}</button>
+      ))}
+    </div>
+  </div>
+
+  <div class="sv-arc-panels">
+    {segs.map((s) => (
+      <div class="sv-arc-panel" data-panel={`${id}-${s.id}`} id={`${id}-p-${s.id}`} aria-labelledby={`${id}-t-${s.id}`} role="tabpanel" hidden={s.i !== 0}>
+        <span class="sv-arc-kicker"><Icon name={s.icon} />{String(s.i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span>
+        <h3 class="h3">{s.label}</h3>
+        <ul class="check-list">{s.items.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+
+  {d.values && (
+    <ul class="sv-arc-values">{d.values.map((v) => <li><Icon name="badge-check" />{v}</li>)}</ul>
+  )}
+</div>

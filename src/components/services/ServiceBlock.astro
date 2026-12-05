@@ -12,6 +12,7 @@ import PathDiagram from './PathDiagram.astro';
 import PipelineDiagram from './PipelineDiagram.astro';
 import TiersDiagram from './TiersDiagram.astro';
 import AppShowcase from './AppShowcase.astro';
+import ArcDiagram from './ArcDiagram.astro';
 import type { Block } from '../../data/services';
 interface Props { b: Block }
 const { b } = Astro.props;
@@ -26,6 +27,8 @@ const titleId = `${b.id}-title`;
     </div>
 
     {b.kind === 'groups' && b.pipeline && <PipelineDiagram d={b.pipeline} id={b.id} />}
+
+    {b.kind === 'groups' && b.arc && <ArcDiagram d={b.arc} id={b.id} />}
 
     {b.kind === 'groups' && (
       <ul class="sv-groups" style={`--n:${b.groups.length}`}>

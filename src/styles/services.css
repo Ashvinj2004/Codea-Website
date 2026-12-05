@@ -283,6 +283,40 @@
   @keyframes sv-phone-in { from { opacity: 0; translate: 0 18px; scale: .97; } }
   @media (prefers-reduced-motion: reduce) { .sv-show-panel:not([hidden]) .sv-show-phone { animation: none; } }
 
+  /* ---------- half-circle model (components/services/ArcDiagram.astro) ---------- */
+  .sv-arc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-bottom: clamp(28px, 4vw, 40px); padding: clamp(20px, 3vw, 36px); border: 1px solid var(--border); border-radius: var(--radius-xl); background: #fff; }
+  .sv-arc-figure { position: relative; }
+  .sv-arc-figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+  /* --on is 1 for the chosen segment (rules below), which fills navy and lifts outward */
+  .sv-arc-seg { --on: 0; fill: color-mix(in srgb, var(--navy) calc(var(--on) * 100%), var(--surface-2)); stroke: #fff; stroke-width: 2; cursor: pointer; translate: calc(var(--dx) * var(--on)) calc(var(--dy) * var(--on)); transition: fill .35s var(--ease), translate .45s var(--ease); }
+  .sv-arc-seg:hover { fill: color-mix(in srgb, var(--navy) calc(var(--on) * 100%), var(--tile-hover)); }
+  .sv-arc-ico { --on: 0; position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; pointer-events: none; color: color-mix(in srgb, #fff calc(var(--on) * 100%), var(--navy)); translate: calc(var(--dx) * var(--on)) calc(var(--dy) * var(--on)); transition: color .35s, translate .45s var(--ease); }
+  .sv-arc-ico .icon { width: 24px; height: 24px; }
+  .sv-arc:has(.sv-arc-tab[data-k="0"][aria-selected="true"]) :is(.sv-arc-seg, .sv-arc-ico)[data-k="0"] { --on: 1; }
+  .sv-arc:has(.sv-arc-tab[data-k="1"][aria-selected="true"]) :is(.sv-arc-seg, .sv-arc-ico)[data-k="1"] { --on: 1; }
+  .sv-arc:has(.sv-arc-tab[data-k="2"][aria-selected="true"]) :is(.sv-arc-seg, .sv-arc-ico)[data-k="2"] { --on: 1; }
+  .sv-arc:has(.sv-arc-tab[data-k="3"][aria-selected="true"]) :is(.sv-arc-seg, .sv-arc-ico)[data-k="3"] { --on: 1; }
+  .sv-arc:has(.sv-arc-tab[data-k="4"][aria-selected="true"]) :is(.sv-arc-seg, .sv-arc-ico)[data-k="4"] { --on: 1; }
+  .sv-arc:has(.sv-arc-tab[data-k="5"][aria-selected="true"]) :is(.sv-arc-seg, .sv-arc-ico)[data-k="5"] { --on: 1; }
+  .sv-arc-center { position: absolute; left: 50%; bottom: 2%; translate: -50% 0; font-size: 15px; font-weight: 800; letter-spacing: -.01em; color: var(--navy); white-space: nowrap; }
+  .sv-arc-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+  .sv-arc-tab { position: relative; padding: 10px 12px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font: inherit; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer; transition: background-color .25s, border-color .25s, color .25s; }
+  .sv-arc-tab:hover { border-color: var(--navy); }
+  .sv-arc-tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .sv-arc-tab::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--cyan-bright); }
+  [data-playing] .sv-arc-tab[aria-selected="true"]::after { animation: progress var(--autoplay, 5000ms) linear forwards; }
+  .sv-arc-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sv-arc-panel[hidden] { display: none; }
+  .sv-arc-panel:not([hidden]) { animation: sv-fade .45s var(--ease) both; }
+  .sv-arc-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; color: var(--cyan-ink); }
+  .sv-arc-kicker .icon { width: 18px; height: 18px; }
+  .sv-arc-panel .h3 { margin-top: 8px; }
+  .sv-arc-panel .check-list { margin-top: 14px; font-size: 15px; }
+  .sv-arc-values { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .sv-arc-values li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .sv-arc-values .icon { width: 18px; height: 18px; color: var(--cyan-ink); }
+  @media (prefers-reduced-motion: reduce) { .sv-arc-seg, .sv-arc-ico { transition: none; } }
+
   /* more client work (short stories without a case study) */
   .sv-sub { margin-bottom: 24px; }
   .sv-clients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -297,6 +331,8 @@
   .sv-client blockquote a { color: var(--accent); font-weight: 600; }
 
   @media (max-width: 1080px) {
+    .sv-arc { grid-template-columns: minmax(0, 1fr); }
+    .sv-arc-visual { max-width: 520px; }
     .sv-show { gap: 28px; }
     .sv-tiers { grid-template-columns: minmax(0, 1fr); }
     .sv-tiers-steps { height: 240px; }
@@ -317,6 +353,9 @@
     .sv-also { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
+    .sv-arc-ico { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+    .sv-arc-ico .icon { width: 18px; height: 18px; }
+    .sv-arc-center { font-size: 12.5px; }
     .sv-show { grid-template-columns: minmax(0, 1fr); }
     .sv-show-stage { order: -1; }
     .sv-show-phone { width: min(260px, 80%); }

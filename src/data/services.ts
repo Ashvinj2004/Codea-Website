@@ -21,7 +21,7 @@ export type Step = { title: string; text: string };
 
 /** Extra sections a service page can carry, in order, between "How we work" and the case studies. */
 export type Block =
-  | { kind: 'groups'; id: string; nav: string; eyebrow: string; title: string; lead?: string; groups: { title: string; items: string[] }[]; surface?: boolean; pipeline?: Pipeline; sensors?: { title: string; items: { icon: string; label: string }[] } }
+  | { kind: 'groups'; id: string; nav: string; eyebrow: string; title: string; lead?: string; groups: { title: string; items: string[] }[]; surface?: boolean; pipeline?: Pipeline; sensors?: { title: string; items: { icon: string; label: string }[] }; arc?: ArcModel }
   | { kind: 'cards'; id: string; nav: string; eyebrow: string; title: string; lead?: string; items: { name: string; tag?: string; text: string; photo?: string; alt?: string; feature?: boolean; points?: string[]; link?: { label: string; href: string } }[]; surface?: boolean; diagram?: SyncDiagram; paths?: MigrationPaths; showcase?: boolean }
   | { kind: 'tiers'; id: string; nav: string; eyebrow: string; title: string; lead?: string; surface?: boolean; tiers: Tier[] }
   | { kind: 'compare'; id: string; nav: string; eyebrow: string; title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; surface?: boolean };
@@ -54,6 +54,12 @@ export type Pipeline = {
   stages: { id: string; icon: string; label: string; text: string }[];
   base: { title: string; items: string[] };
 };
+
+/**
+ * A model shown as a half-circle of segments (components/services/ArcDiagram.astro), e.g. the parts of managed IT.
+ * Picking a segment lights it up and lists its services; `values` is a row of benefits shown with it.
+ */
+export type ArcModel = { label: string; segments: { id: string; icon: string; label: string; items: string[] }[]; values?: string[] };
 
 /** One level of a tiered model (components/services/TiersDiagram.astro), e.g. Solve, Optimize, Grow. */
 export type Tier = { id: string; icon: string; label: string; title: string; text: string; groups: { title?: string; items: string[] }[] };
@@ -747,6 +753,17 @@ export const services: SoftwareService[] = [
         kind: 'groups', id: 'managed-it', nav: 'Managed support', eyebrow: 'Managed cloud and IT', surface: true,
         title: 'Day-to-day support for your infrastructure',
         lead: 'A predictable monthly fee for monitoring and support that complements your in-house IT team.',
+        // the old IT infrastructure page's managed IT graphic and its list of benefits
+        arc: {
+          label: 'Managed IT services',
+          segments: [
+            { id: 'central', icon: 'server-cog', label: 'Centralized services', items: ['Patch management', 'Asset monitoring and remediation', 'Cloud services management', 'Antivirus and antimalware management', 'Backup management', 'Scripting and automation'] },
+            { id: 'admin', icon: 'settings', label: 'System administration', items: ['Technology standards', 'Vendor best practices', 'Asset management', 'System documentation', 'Third-party vendor management', 'Scheduled technology check-ups'] },
+            { id: 'reactive', icon: 'headset', label: 'Reactive support', items: ['Help desk', 'On-site support', 'Cloud services support', 'How-to documentation', 'Customer portal', 'Rapid remote support'] },
+            { id: 'vcio', icon: 'compass', label: 'Virtual CIO', items: ['Quarterly business reviews', 'Technology roadmaps', 'IT budget planning', 'Business continuity planning', 'Vendor and application selection', 'Risk assessment'] },
+          ],
+          values: ['A predictable, fixed monthly fee', '24/7/365 monitoring', 'Enterprise-level support, cost-effectively', 'Less downtime', 'No more break-fix: problems prevented, not just fixed'],
+        },
         groups: [
           { title: 'Cloud systems support', items: ['User and resource administration', 'Storage and network administration', 'System hardening and performance tuning', 'Backup management and upgrades'] },
           { title: 'Hosting and SaaS support', items: ['Provisioning and performance monitoring', 'Security and vulnerability monitoring, patching', 'SLA-based response and resolution', 'Disaster recovery and high availability'] },
