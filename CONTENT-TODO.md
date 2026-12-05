@@ -96,6 +96,8 @@ Agreed 2026-12-04: use the old site's claims, keep the drafted steps for now, an
 - [ ] OK to name the apps Yoppo, Maskn and Jawhara on the mobile page? (You'll confirm later.)
 - [ ] The screens on these pages are illustrations. Fine, or do you have real (anonymised) ones?
 - [ ] A DevOps, testing or staff augmentation case study or client quote (those pages have none)
+- [ ] Application maintenance shows the old site's Solve / Optimize / Grow support model. The old graphic promised
+      "unlimited" helpdesk, remote, chat and on-site support; the page leaves "unlimited" out. Is it part of the offer?
 
 ### Homepage
 - [x] Testimonials: searched review sites on 2026-12-04. Added the verified GoodFirms review from Gregory Humphrey
