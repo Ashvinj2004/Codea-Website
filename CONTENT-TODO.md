@@ -66,8 +66,8 @@ anything unconfirmed is either left out or marked in the code with `TODO_CONFIRM
 The hub and six service pages use what the old site's security pages say. Please check these claims:
 - [ ] In-house 24/7 SOC, or delivered with a partner? (The SOC page says "our security operations team" and 24/7, as the old site did.)
 - [x] Certifications: from the security lead's LinkedIn (2026-12-05): EC-Council ECSA and AC|CISO (also PMP and
-      MCSD, not security). The hub, its FAQ and the VAPT page say the practice is "led by" an ECSA. His name isn't shown.
-- [ ] Any company accreditations (e.g. CREST, ISO 27001), or other certified team members?
+      MCSD, not security). The hub, its FAQ and the VAPT page describe the team as EC-Council certified (more than one person, confirmed). No names shown.
+- [ ] Any company accreditations (e.g. CREST, ISO 27001)?
 - [ ] Frameworks: the pages name ISO 27001, NIST, OWASP, CVSS and MITRE ATT&CK (hub), ISO 27001, NIST and RBI (assessment),
       and ISO 27001/27701, SOC 2, PCI DSS, HIPAA and RBI/NBFC (compliance). All from the old site; still accurate? GDPR?
 - [ ] SIEM platforms: Splunk, IBM QRadar, Elastic and Microsoft Sentinel (from the old site). Still right?

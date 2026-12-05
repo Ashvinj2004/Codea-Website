@@ -5,8 +5,8 @@
  * cloud-security-services) and the VAPT scope Codea confirmed on 2026-12-03.
  * TODO_CONFIRM: frameworks, SIEM platforms and compliance standards are as listed on the old site;
  * SOC in-house vs partner is still open. Retesting stays as a general promise with no terms (Codea, 2026-12-05).
- * Certifications are the security lead's, from his LinkedIn profile (2026-12-05): EC-Council ECSA and AC|CISO.
- * They belong to one person, so the copy says the practice is "led by" a certified analyst, not that the team is certified.
+ * Certifications (2026-12-05): EC-Council ECSA and AC|CISO, from the security lead's LinkedIn profile. The maintainer
+ * confirmed more than one team member is certified, so the copy speaks of the team.
  * The screens are illustrations, not real client data.
  */
 import type { Screen } from './fr8';
@@ -111,7 +111,7 @@ export const services: CyberService[] = [
       id: 'methods',
       nav: 'Methods',
       title: 'Manual expertise, proven methods',
-      lead: 'Tools find the obvious issues. Our testers, led by an EC-Council Certified Security Analyst (ECSA), find the ones tools miss, such as flaws in business logic and chained attacks.',
+      lead: 'Tools find the obvious issues. Our EC-Council certified testers (ECSA) find the ones tools miss, such as flaws in business logic and chained attacks.',
       items: [
         { name: 'OWASP', text: 'Web, API and mobile testing follows OWASP guidance.' },
         { name: 'NIST', text: 'Testing and reporting aligned with NIST practice.' },
@@ -602,7 +602,7 @@ export const service = (slug: string) => {
 
 /* ---------------------------------------------------------------- hub page */
 export const hub = {
-  credential: 'Our security practice is led by an EC-Council Certified Security Analyst (ECSA) who also holds EC-Council’s Associate CISO (AC|CISO) certification.',
+  credential: 'Our security team holds EC-Council certifications, including Certified Security Analyst (ECSA) and Associate CISO (AC|CISO).',
   approach: [
     { title: 'Assess', text: 'We find the risks and gaps across your systems and set a baseline.' },
     { title: 'Test', text: 'We simulate real attacks to check your defenses and controls.' },
@@ -640,7 +640,7 @@ export const hub = {
     { q: 'Where should we start?', a: 'Most organizations start with a security assessment or a penetration test to find out where they stand. We then help you fix what we find and decide whether ongoing monitoring makes sense.' },
     { q: 'Do startups need cybersecurity?', a: 'Yes. Building security in early protects customer trust, avoids costly fixes later and helps you pass the security reviews that larger customers and investors run.' },
     { q: 'How often should we test our security?', a: 'At least once a year, and after any major system change, release or deployment.' },
-    { q: 'Is your security team certified?', a: 'Our security practice is led by an EC-Council Certified Security Analyst (ECSA), a certification in penetration testing methodology, who also holds EC-Council’s Associate CISO (AC|CISO) certification in security governance and program management.' },
+    { q: 'Is your security team certified?', a: 'Yes. Our security specialists hold EC-Council certifications, including Certified Security Analyst (ECSA) for penetration testing methodology and Associate CISO (AC|CISO) for security governance and program management.' },
     { q: 'Which industries do you work with?', a: 'Any organization that handles sensitive data, including SaaS and technology, fintech, healthcare, e-commerce and startups.' },
     { q: 'How much do your services cost?', a: 'It depends on what is in scope and how complex it is. Tell us what you need and we will send a quote.' },
   ],
