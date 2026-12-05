@@ -1,8 +1,11 @@
 ---
-/** Navy call-to-action band, used at the end of case study and industry pages. */
+/** Navy call-to-action band, used at the end of case study and industry pages. `bg` (a path under
+ *  src/assets/images/) puts a photo faintly behind it (BandPhoto). */
+import BandPhoto from '../BandPhoto.astro';
 interface Link { label: string; href: string }
-interface Props { title?: string; text?: string; primary?: Link; secondary?: Link }
+interface Props { title?: string; text?: string; primary?: Link; secondary?: Link; bg?: string }
 const {
+  bg,
   title = 'Have a project like these?',
   text = 'Tell us what you need. We reply within one business day.',
   primary = { label: 'Book a consultation', href: '/contact/' },
@@ -12,6 +15,7 @@ const {
 <section class="section-tight" aria-labelledby="cta-title">
   <div class="container">
     <div class="cs-cta">
+      {bg && <BandPhoto src={bg} />}
       <div>
         <h2 class="h3" id="cta-title">{title}</h2>
         <p>{text}</p>

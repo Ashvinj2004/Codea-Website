@@ -20,7 +20,7 @@
   .cs-empty .btn { margin-top: 14px; }
   .case-client { font-size: 13px; font-weight: 600; color: var(--faint); }
 
-  .cs-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(28px, 4vw, 44px); border-radius: var(--radius-xl); background: var(--navy-deep); color: #fff; }
+  .cs-cta { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(28px, 4vw, 44px); border-radius: var(--radius-xl); background: var(--navy-deep); color: #fff; }
   .cs-cta .h3 { color: #fff; }
   .cs-cta p { margin-top: 6px; color: var(--on-navy-muted); }
 
