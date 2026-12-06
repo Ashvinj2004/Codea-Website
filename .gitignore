@@ -30,3 +30,6 @@ mocks/
 # lines) when it arrives. Without the file the F1 slide falls back to its animated photo scene.
 public/video/f1.mp4
 public/video/f1-poster.jpg
+
+# Working documents for Codea (questions, answers): kept locally, never pushed to the public repo
+*.docx
